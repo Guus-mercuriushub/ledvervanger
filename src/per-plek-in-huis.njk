@@ -1,0 +1,38 @@
+---
+layout: base.njk
+permalink: /per-plek-in-huis/
+title: "Per plek in huis: welke lamp zit er meestal en wat vervang je hem door"
+description: "Garage, schuur, zolder, keuken, badkamer, gang en hobbyruimte: welke oude lamp zit er vaak, welke LED past en wat je bespaart met het aantal dat jij hebt."
+scripts: ["setcalc.js"]
+---
+<div class="container">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> / Per plek in huis</nav>
+  <header class="article-head">
+    <h1>Per plek in huis</h1>
+    <p>Welke lamp zit er meestal, wat vervang je hem door, en hoeveel heb je er? Vul je aantal in en zie wat je bespaart.</p>
+  </header>
+  {% set plekken = [
+    ["garage", "Garage", "Vaak TL-armaturen met een T8-buis van 120 cm.", "T8 120 cm, 36 W", 36, 18, "/tl-vervangen-door-led/"],
+    ["schuur", "Schuur", "Vaak één of twee TL-armaturen met T8 van 60 of 120 cm.", "T8 60 cm, 18 W", 18, 9, "/tl-vervangen-door-led/"],
+    ["zolder", "Zolder", "Vaak een TL-armatuur, soms een gewone lamp met E27.", "T8 120 cm, 36 W", 36, 18, "/tl-vervangen-door-led/"],
+    ["keuken", "Keuken, onderbouw", "Vaak dunne T5-buisjes of halogeenspotjes op 12 V.", "GU5.3 12 V, 20 W", 20, 4, "/halogeen-vervangen-door-led/#trafo"],
+    ["badkamer", "Badkamer", "Vaak inbouwspots: GU10 op 230 V of GU5.3 op 12 V.", "GU10, 50 W", 50, 5, "/halogeen-vervangen-door-led/"],
+    ["gang", "Gang en hal", "Vaak een plafondlamp met een PL-lamp met 2 pinnen.", "PL-C G24d-2, 18 W", 18, 6.5, "/pl-lamp-vervangen-door-led/"],
+    ["hobby", "Hobbyruimte", "Vaak TL-armaturen, voor veel licht op de werkbank.", "T8 120 cm, 36 W", 36, 18, "/tl-vervangen-door-led/"]
+  ] %}
+  <div class="places" style="padding-bottom: var(--space-8)">
+    {% for p in plekken %}
+    <section class="place" id="{{ p[0] }}" aria-labelledby="h-{{ p[0] }}">
+      <h3 id="h-{{ p[0] }}">{{ p[1] }}</h3>
+      <p>{{ p[2] }}</p>
+      <p>Rekenvoorbeeld: <span class="mono">{{ p[3] }}</span> naar LED van <span class="mono">{{ p[5] | replace(".", ",") }} W</span>.</p>
+      <div class="setcalc" data-old="{{ p[4] }}" data-new="{{ p[5] }}">
+        <label class="field">Hoeveel heb je er?<input type="number" min="1" max="50" value="2" inputmode="numeric"></label>
+        <output aria-live="polite">Vul je aantal in.</output>
+      </div>
+      <a href="{{ p[6] }}">Zo vervang je hem</a>
+    </section>
+    {% endfor %}
+  </div>
+  <p class="hero__note" style="padding-bottom: var(--space-7)">Besparing gerekend met 3 uur per dag en € 0,30 per kWh. Lux-metingen per plek volgen zodra we ze gedaan hebben.</p>
+</div>

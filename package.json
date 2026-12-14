@@ -1,0 +1,15 @@
+{
+  "name": "ledvervanger",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ledvervanger.nl: vind in 1 minuut de LED die past in je oude lamp. Een initiatief van Gloeilampgoedkoop.",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.2",
+    "@fontsource/archivo": "5.2.5",
+    "@fontsource/ibm-plex-mono": "5.2.5"
+  }
+}

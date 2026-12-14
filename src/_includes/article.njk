@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+<div class="container">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> / <a href="{{ hub.href }}">{{ hub.label }}</a> / {{ crumb or title }}</nav>
+  <header class="article-head">
+    <h1>{{ heading or title }}</h1>
+    {% if intro %}<p>{{ intro }}</p>{% endif %}
+    {% if answer %}<div class="answer"><h2>Kort antwoord</h2><ul>{% for a in answer %}<li>{{ a | safe }}</li>{% endfor %}</ul></div>{% endif %}
+  </header>
+  <div class="article">
+    <div class="article__body">{{ content | safe }}</div>
+    <aside class="article__aside">
+      {% if toc %}<nav class="toc" aria-label="Op deze pagina"><b>Op deze pagina</b>{% for t in toc %}<a href="#{{ t[0] }}">{{ t[1] }}</a>{% endfor %}</nav>{% endif %}
+      <a class="btn btn--ghost" href="/#wijzer">Naar de vervangwijzer</a>
+    </aside>
+  </div>
+  {% if related %}<section class="section"><div class="section__head"><h2>Lees ook</h2></div><div class="related measure">{% for r in related %}<a href="{{ r[0] }}">{{ r[1] }}<span aria-hidden="true">→</span></a>{% endfor %}</div></section>{% endif %}
+</div>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}{% if page.url != "/" %} | Ledvervanger{% endif %}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#F3F1EB">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:locale" content="nl_NL">
+  <link rel="preload" href="/fonts/archivo-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+  <div class="owner">
+    <div class="container">
+      <span>Een initiatief van <a href="/over-ons/">Gloeilampgoedkoop</a>. Je koopt via onze links bij hun webshop.</span>
+      <span class="hide-s">Advies voor thuis, geen installateur</span>
+    </div>
+  </div>
+  <header class="header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="Ledvervanger, naar de homepage"><img src="/assets/logo/ledvervanger-logo.svg" alt="Ledvervanger" width="208" height="34"></a>
+      <nav aria-label="Hoofdmenu">
+        <div class="nav">{% for item in site.nav %}<a href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</div>
+        <details class="menu"><summary>Menu</summary><div class="nav">{% for item in site.nav %}<a href="{{ item.href }}">{{ item.label }}</a>{% endfor %}</div></details>
+      </nav>
+    </div>
+  </header>
+  <main id="inhoud">
+    {{ content | safe }}
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <img src="/assets/logo/ledvervanger-logo-inverse.svg" alt="Ledvervanger" width="208" height="34">
+          <p>Ledvervanger is een initiatief van Gloeilampgoedkoop (Mercuriushub, Nijmegen). We adviseren over lampen uit het eigen assortiment en zeggen dat er ook bij. Koop je via een knop, dan gaat dat naar gloeilampgoedkoop.nl.</p>
+        </div>
+        <div>
+          <h2>Vervangen</h2>
+          <ul>
+            <li><a href="/tl-vervangen-door-led/">TL vervangen door LED</a></li>
+            <li><a href="/pl-lamp-vervangen-door-led/">PL-lamp vervangen door LED</a></li>
+            <li><a href="/halogeen-vervangen-door-led/">Halogeen vervangen door LED</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Hulp</h2>
+          <ul>
+            <li><a href="/fittingen/">Welke fitting heb ik?</a></li>
+            <li><a href="/per-plek-in-huis/">Per plek in huis</a></li>
+            <li><a href="/over-ons/">Over ons en onze methode</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__base">Werk je aan een lamp, haal dan eerst de stroom eraf. Twijfel je over de bedrading, laat het een installateur doen.</p>
+    </div>
+  </footer>
+  {% if scripts %}{% for s in scripts %}<script src="/js/{{ s }}" defer></script>{% endfor %}{% endif %}
+</body>
+</html>

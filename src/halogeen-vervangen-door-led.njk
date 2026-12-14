@@ -1,0 +1,66 @@
+---
+layout: article.njk
+permalink: /halogeen-vervangen-door-led/
+title: "Halogeen vervangen door LED: GU10, GU5.3, de 12V-trafo en dimmen"
+heading: "Halogeen vervangen door LED"
+crumb: "Halogeen vervangen door LED"
+hub: { label: "Vervangen", href: "/vervangen/" }
+description: "Vervang je halogeenspots door LED: herken GU10 en GU5.3, zie of je 12V-trafo met LED werkt en of je kunt dimmen. Met de besparing per jaar in euro's."
+intro: "Een halogeenspot van 50 W gaat naar een LED van een paar watt. Bij GU10 is het draaien en klaar. Bij 12 V let je op de trafo."
+answer:
+  - "<b>GU10 (230 V):</b> draaien, eruit, LED erin. Geen trafo."
+  - "<b>GU5.3 (12 V):</b> past, als je trafo met LED overweg kan. Anders kan hij flikkeren."
+  - "<b>Dimmen:</b> kies een dimbare LED en een dimmer die geschikt is voor LED."
+toc: [["herkennen", "GU10 of GU5.3?"], ["trafo", "De 12V-trafo"], ["vergelijk", "LED of halogeen?"], ["kopen", "Passende LED-spots"], ["vragen", "Vragen"]]
+related: [["/fittingen/", "Welke fitting heb ik?"], ["/per-plek-in-huis/", "Spots in keuken en badkamer"], ["/tl-vervangen-door-led/", "TL vervangen door LED"]]
+---
+{% from "macros.njk" import fitting, safety, slot, product %}
+<section id="herkennen">
+  <h2>GU10 of GU5.3?</h2>
+  <div class="fittings">
+    <div class="fitting fitting--wide" id="gu10">{{ fitting("GU10") | safe }}<b>GU10</b><span>Twee dikke pinnen met knopjes. Draai een kwartslag. Direct op 230 V.</span></div>
+    <div class="fitting fitting--wide" id="gu53">{{ fitting("GU5.3") | safe }}<b>GU5.3</b><span>Twee dunne rechte pinnen. Trek recht eruit. Op 12 V, met een trafo.</span></div>
+  </div>
+  <p>Een steeklampje (G4, G9) of een staaflamp (R7s)? Daarvoor heeft Gloeilampgoedkoop een <a href="{{ site.glgBlogHalogeen }}" rel="noopener">aparte uitleg op hun blog</a>.</p>
+</section>
+
+<section id="trafo">
+  <h2>De 12V-trafo</h2>
+  <p>Oude elektronische halogeentrafo's hebben vaak een minimale belasting, bijvoorbeeld 20 W. Een LED-spot verbruikt minder, en dan kan de trafo niet goed regelen: de spot flikkert of gaat uit en aan.</p>
+  <ol class="steps">
+    <li>Zoek de trafo. Meestal ligt hij boven het plafond naast de spot.</li>
+    <li>Lees het etiket. Staat er LED op, of een minimum van 0 W? Dan past een LED direct.</li>
+    <li>Staat er een minimum, tel dan het verbruik van alle LED-spots op die trafo op.</li>
+    <li>Kom je onder het minimum, dan heb je een LED-driver nodig. Laat die aansluiten door een installateur.</li>
+  </ol>
+  {{ safety("Let op de spanning. ", "Bij Gloeilampgoedkoop zijn er GU5.3-spots op 12 V en op 24 V. Kies 12 V voor een halogeentrafo.") | safe }}
+</section>
+
+<section id="vergelijk">
+  <h2>LED of halogeen?</h2>
+  <div class="compare">
+    <div><h3>Halogeen 50 W</h3>
+      <dl><dt>Licht</dt><dd>Warm wit</dd><dt>Warmte</dt><dd>Wordt zo heet dat je je eraan brandt</dd><dt>Dimmen</dt><dd>Op vrijwel elke dimmer</dd><dt>Stroom per jaar</dt><dd class="mono">€ 16,43</dd></dl>
+    </div>
+    <div><h3>LED 5 W</h3>
+      <dl><dt>Licht</dt><dd>Kies warm wit voor dezelfde sfeer</dd><dt>Warmte</dt><dd>Wordt warm, niet heet</dd><dt>Dimmen</dt><dd>Alleen een dimbare LED, met een LED-dimmer</dd><dt>Stroom per jaar</dt><dd class="mono">€ 1,64</dd></dl>
+    </div>
+  </div>
+  <p><small>Berekening: 3 uur per dag, € 0,30 per kWh, per spot. Wil je toch halogeen? Bijvoorbeeld voor een oude dimmer: dat verkoopt Gloeilampgoedkoop ook.</small></p>
+  {{ slot("Meting volgt: halogeen en LED naast elkaar", "Lux op 1 meter en temperatuur van de spot na 15 minuten") | safe }}
+</section>
+
+<section id="kopen">
+  <h2>Passende LED-spots</h2>
+  <div class="products">
+    {{ product({ id: "gu10", name: "LED-spot GU10, 50 mm", path: "led/gu10-spots/gu10-50mm.html", specs: [["Verbruik", "3,5 tot 5,5 W"], ["Spanning", "230 V"], ["Trafo", "Niet nodig"]] }, "halogeen") | safe }}
+    {{ product({ id: "gu53", name: "LED-spot GU5.3, 50 mm", path: "led/inbouwspots-12v-gu4-gu5-3/gu5-3-50mm.html", specs: [["Verbruik", "3 tot 7 W"], ["Spanning", "12 V of 24 V"], ["Trafo", "Check het minimum"]], note: "Kies 12 V bij een halogeentrafo." }, "halogeen") | safe }}
+  </div>
+</section>
+
+<section id="vragen">
+  <h2>Vragen</h2>
+  <div class="faq">
+    <details><summary>Waarom flikkert mijn LED-spot?</summary><p>Bij 12 V meestal door de trafo (te weinig belasting), bij 230 V vaak door een dimmer die niet voor LED is. Kijk bij <a href="#trafo">de trafo</a>.</p></details>
+  </div>
+</section>

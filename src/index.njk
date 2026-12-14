@@ -1,0 +1,123 @@
+---
+layout: base.njk
+title: "Halogeen, TL of PL vervangen door LED: vind in 1 minuut de LED die past"
+description: "Kies je oude lamp en zie welke LED past, of je moet ombouwen en wat je per jaar bespaart. Voor halogeen, TL en PL. Een initiatief van Gloeilampgoedkoop."
+scripts: ["vervangwijzer.js"]
+---
+{% from "macros.njk" import fitting, safety, slot %}
+<section class="hero">
+  <div class="container">
+    <div>
+      <h1>Welke LED past in je oude lamp?</h1>
+      <p class="hero__lead">Kies je lamp. Je ziet de passende LED en wat je bespaart.</p>
+    </div>
+    <p class="hero__note">Halogeen vervangen door LED, of een TL-buis of PL-lamp? De wijzer zegt ook eerlijk wanneer je moet ombouwen.</p>
+
+    <form class="tool" id="wijzer" aria-label="Vervangwijzer" novalidate>
+      <div class="tool__steps" aria-hidden="true"><span data-step="1" aria-current="step">1 Lamp</span><span data-step="2">2 Maat</span><span data-step="3">3 Je LED</span></div>
+
+      <fieldset data-panel="1">
+        <legend>Wat voor lamp heb je in je hand?</legend>
+        <div class="picks">
+          <label class="pick"><input type="radio" name="type" value="halogeen">{{ fitting("GU10", "Halogeenspot") | safe }}<strong>Halogeen</strong><small>Spotjes, GU10 of GU5.3</small></label>
+          <label class="pick"><input type="radio" name="type" value="tl">{{ fitting("T8", "TL-buis") | safe }}<strong>TL-buis</strong><small>Garage, schuur, keuken</small></label>
+          <label class="pick"><input type="radio" name="type" value="pl">{{ fitting("G24d", "PL-lamp") | safe }}<strong>PL-lamp</strong><small>Insteeklamp met pinnen</small></label>
+          <a class="pick" href="/fittingen/">{{ fitting("E27", "Lamp met onbekende voet") | safe }}<strong>Weet ik niet</strong><small>Herken je lamp aan de voet</small></a>
+        </div>
+        <noscript><p class="hero__note">De wijzer werkt met JavaScript. Kies anders direct: <a href="/halogeen-vervangen-door-led/">halogeen</a>, <a href="/tl-vervangen-door-led/">TL</a> of <a href="/pl-lamp-vervangen-door-led/">PL</a>.</p></noscript>
+      </fieldset>
+
+      <fieldset data-panel="2" hidden>
+        <legend id="vraag2">Welke maat?</legend>
+        <div class="picks picks--3 picks--opts" id="opties"></div>
+        <div class="tool__q" id="starterq" hidden>
+          <p><b>Zit er een starter in de armatuur?</b> Een klein bolletje van een paar centimeter, vaak blauw of wit, naast de buis.</p>
+          <div class="picks picks--3 picks--opts" style="margin-top: var(--space-3)">
+            <label class="pick"><input type="radio" name="starter" value="ja"><strong>Ja</strong></label>
+            <label class="pick"><input type="radio" name="starter" value="nee"><strong>Nee</strong></label>
+            <label class="pick"><input type="radio" name="starter" value="onbekend"><strong>Weet ik niet</strong></label>
+          </div>
+        </div>
+        <div class="tool__nav"><button type="button" class="tool__back" data-back>Terug</button></div>
+      </fieldset>
+
+      <div data-panel="3" hidden aria-live="polite">
+        <div id="resultaat"></div>
+        <div class="tool__nav"><button type="button" class="tool__back" data-back>Andere lamp kiezen</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>Herken je lamp aan de voet</h2>
+      <p>De voet bepaalt welke LED past.</p>
+    </div>
+    <div class="fittings">
+      {% set rij = [["GU10","Halogeenspot 230 V","/halogeen-vervangen-door-led/#gu10"],["GU5.3","Halogeenspot 12 V","/halogeen-vervangen-door-led/#gu53"],["T8","TL-buis, 26 mm dik","/tl-vervangen-door-led/"],["T5","TL-buis, 16 mm dik","/tl-vervangen-door-led/#t5"],["G24d","PL-C, 2 pinnen","/pl-lamp-vervangen-door-led/"],["2G11","PL-L, 4 pinnen","/pl-lamp-vervangen-door-led/#vier-pinnen"]] %}
+      {% for f in rij %}<a class="fitting" href="{{ f[2] }}">{{ fitting(f[0]) | safe }}<b>{{ f[0] }}</b><span>{{ f[1] }}</span></a>{% endfor %}
+    </div>
+    <p style="margin-top: var(--space-5)"><a href="/fittingen/">Alle fittingen bekijken</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>Oud eruit, LED erin</h2>
+      <p>Uit de productgegevens van Gloeilampgoedkoop.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Je oude lamp</th><th scope="col">Vervangen door</th><th scope="col">Ombouwen?</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">T8 120 cm, 36 W</td><td class="mono">LED T8, 18 W</td><td>Nee, als er een starter in zit</td></tr>
+          <tr><td class="mono">T5 115 cm, 28 W</td><td class="mono">LED T5, 18 W</td><td>Ja</td></tr>
+          <tr><td class="mono">PL-C G24d-3, 26 W</td><td class="mono">LED PL-C, 9 W</td><td>Nee</td></tr>
+          <tr><td class="mono">GU10, 50 W</td><td class="mono">LED GU10, 3,5 tot 5,5 W</td><td>Nee</td></tr>
+          <tr><td class="mono">GU5.3 12 V, 35 W</td><td class="mono">LED GU5.3 12 V, 3 tot 7 W</td><td>Soms, check de trafo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="pillars">
+      <div class="pillar">{{ fitting("GU5.3") | safe }}<h3><a href="/halogeen-vervangen-door-led/">Halogeen vervangen door LED</a></h3><p>Spotjes op 230 V of 12 V, dimmen en de trafo.</p></div>
+      <div class="pillar">{{ fitting("T8") | safe }}<h3><a href="/tl-vervangen-door-led/">TL vervangen door LED</a></h3><p>Met of zonder starter, de maten en wanneer je ombouwt.</p></div>
+      <div class="pillar">{{ fitting("2G11") | safe }}<h3><a href="/pl-lamp-vervangen-door-led/">PL-lamp vervangen door LED</a></h3><p>Twee of vier pinnen, en welke voet je hebt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink">
+  <div class="container">
+    <div class="section__head">
+      <h2>Zelf vervangen, veilig</h2>
+      <p>Meestal is het eruit en erin.</p>
+    </div>
+    <ol class="steps measure">
+      <li>Schakelaar uit. Moet je in de armatuur, dan ook de groep in de meterkast.</li>
+      <li>Laat een halogeenlamp eerst afkoelen. Die wordt erg heet.</li>
+      <li>Vergelijk voet en maat met de nieuwe LED.</li>
+      <li>Bedrading aanpassen? Laat dat een installateur doen.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>We meten het zelf</h2>
+      <p>Elke vervanger testen we in een armatuur. Foto’s en lux-metingen van voor en na volgen hier.</p>
+    </div>
+    <div class="proof">
+      {{ slot("Foto volgt: oude en nieuwe lamp naast elkaar", "Eigen foto, 4:3, op werkpapier") | safe }}
+      {{ slot("Meting volgt: lux voor en na", "Op 1 meter onder de armatuur, met onze luxmeter") | safe }}
+    </div>
+  </div>
+</section>

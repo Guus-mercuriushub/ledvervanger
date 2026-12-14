@@ -1,0 +1,41 @@
+---
+layout: base.njk
+permalink: /over-ons/
+title: "Over Ledvervanger: wie we zijn en hoe we werken"
+description: "Ledvervanger is een initiatief van Gloeilampgoedkoop. Lees wie erachter zit, hoe we adviseren en meten, en hoe de links naar de webshop werken."
+---
+{% from "macros.njk" import slot %}
+<div class="container">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> / Over ons</nav>
+  <header class="article-head">
+    <h1>Over Ledvervanger</h1>
+    <p>Ledvervanger is een initiatief van Gloeilampgoedkoop, onderdeel van Mercuriushub in Nijmegen. We helpen je de LED te vinden die past in je oude lamp.</p>
+  </header>
+  <div class="article" style="grid-template-columns: minmax(0, 1fr)">
+    <div class="article__body">
+      <section>
+        <h2>Van wie is deze site?</h2>
+        <p>Van Gloeilampgoedkoop. We adviseren over lampen uit hun assortiment, en elke knop naar een product gaat naar gloeilampgoedkoop.nl. Daar zijn we open over: we zijn geen onafhankelijke vergelijker.</p>
+        <p>Past iets niet, of heeft Gloeilampgoedkoop geen goede vervanger? Dan zeggen we dat ook. Zo staat bij de T8-buis van 150 cm en de G24q-lamp dat er nu geen LED-vervanger is.</p>
+      </section>
+      <section>
+        <h2>Wie schrijft er?</h2>
+        {{ slot("Auteursprofiel volgt", "Naam, foto en ervaring van de schrijver. Nog in te vullen.") | safe }}
+      </section>
+      <section>
+        <h2>Hoe we werken</h2>
+        <ol class="steps">
+          <li>Gegevens als wattage, voet en spanning halen we uit de productgegevens van Gloeilampgoedkoop.</li>
+          <li>Besparingen rekenen we uit met de aannames ernaast, die je zelf kunt aanpassen.</li>
+          <li>We testen vervangers zelf in een armatuur: foto voor en na, en lux op 1 meter afstand.</li>
+          <li>Een plek met "Meting volgt" is nog niet gemeten. We vullen nooit iets in zonder meting.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Links naar de webshop</h2>
+        <p>Links naar Gloeilampgoedkoop zijn gemarkeerd als gesponsord en bevatten een code waaraan de webshop ziet dat je via Ledvervanger kwam. We gebruiken daarvoor geen cookies van advertentienetwerken.</p>
+        <p>Vragen over een bestelling? Die beantwoordt de klantenservice van <a href="https://gloeilampgoedkoop.nl/" rel="noopener">Gloeilampgoedkoop</a>.</p>
+      </section>
+    </div>
+  </div>
+</div>

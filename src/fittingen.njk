@@ -1,0 +1,35 @@
+---
+layout: base.njk
+permalink: /fittingen/
+title: "Welke fitting heb ik? Herken je lamp aan de voet"
+description: "Herken je lampvoet: E27, E14, B22, GU10, GU5.3, G4, G9, R7s, T8, T5, G23, G24d en 2G11. Met tekening en wat je eraan herkent."
+---
+{% from "macros.njk" import fitting %}
+<div class="container">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> / Welke fitting?</nav>
+  <header class="article-head">
+    <h1>Welke fitting heb ik?</h1>
+    <p>Draai of trek de lamp eruit en kijk naar de voet. Vaak staat de code er ook op. De tekeningen zijn schematisch.</p>
+  </header>
+  {% set lijst = [
+    ["E27", "Grote schroefdraad, 27 mm", "Volgt"],
+    ["E14", "Kleine schroefdraad, 14 mm", "Volgt"],
+    ["B22", "Insteek met twee nokjes", "Volgt"],
+    ["GU10", "Spot, dikke pinnen met knopjes, 230 V", "/halogeen-vervangen-door-led/#gu10"],
+    ["GU5.3", "Spot, dunne pinnen, 12 V", "/halogeen-vervangen-door-led/#gu53"],
+    ["G4", "Steeklampje, rechte pinnen", site.glgBlogHalogeen],
+    ["G9", "Steeklampje, gebogen pinnen", site.glgBlogHalogeen],
+    ["R7s", "Staaflamp, aan beide kanten een contact", site.glgBlogHalogeen],
+    ["T8", "TL-buis, 26 mm dik", "/tl-vervangen-door-led/"],
+    ["T5", "TL-buis, 16 mm dik", "/tl-vervangen-door-led/#t5"],
+    ["G23", "PL-S, 2 pinnen", "/pl-lamp-vervangen-door-led/#voet"],
+    ["G24d", "PL-C, 2 pinnen", "/pl-lamp-vervangen-door-led/#voet"],
+    ["2G11", "PL-L, 4 pinnen", "/pl-lamp-vervangen-door-led/#vier-pinnen"]
+  ] %}
+  <div class="fittings" style="padding-bottom: var(--space-8)">
+    {% for f in lijst %}
+      {% if f[2] == "Volgt" %}<div class="fitting">{{ fitting(f[0]) | safe }}<b>{{ f[0] }}</b><span>{{ f[1] }}</span><span class="tag">Uitleg volgt</span></div>
+      {% else %}<a class="fitting" href="{{ f[2] }}"{% if f[2].startsWith('http') %} rel="noopener"{% endif %}>{{ fitting(f[0]) | safe }}<b>{{ f[0] }}</b><span>{{ f[1] }}</span></a>{% endif %}
+    {% endfor %}
+  </div>
+</div>

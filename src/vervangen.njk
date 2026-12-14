@@ -1,0 +1,30 @@
+---
+layout: base.njk
+permalink: /vervangen/
+title: "Oude lamp vervangen door LED: TL, PL en halogeen"
+description: "Alle uitleg over een oude lamp vervangen door LED: TL-buizen, PL-lampen en halogeenspots. Kies je lamp en zie wat past."
+---
+{% from "macros.njk" import fitting %}
+<div class="container">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> / Vervangen</nav>
+  <header class="article-head">
+    <h1>Vervangen door LED</h1>
+    <p>Begin bij wat je in je hand hebt. Elke uitleg zegt of de LED direct past of dat je moet ombouwen.</p>
+  </header>
+  <div class="fittings" style="margin-bottom: var(--space-7)">
+    <a class="fitting" href="/halogeen-vervangen-door-led/">{{ fitting("GU10") | safe }}<b>Halogeen</b><span>GU10 en GU5.3</span></a>
+    <a class="fitting" href="/tl-vervangen-door-led/">{{ fitting("T8") | safe }}<b>TL-buis</b><span>T8 en T5</span></a>
+    <a class="fitting" href="/pl-lamp-vervangen-door-led/">{{ fitting("G24d") | safe }}<b>PL-lamp</b><span>G23, G24d, 2G11</span></a>
+    <a class="fitting" href="/fittingen/">{{ fitting("E27") | safe }}<b>Weet ik niet</b><span>Herken de voet</span></a>
+  </div>
+  <section class="section">
+    <div class="section__head"><h2>Alle artikelen</h2></div>
+    <div class="hub-list">
+      <a class="hub-item" href="/halogeen-vervangen-door-led/"><h3>Halogeen vervangen door LED</h3><p>De 12V-trafo, dimmen en wat je bespaart.</p></a>
+      <a class="hub-item" href="/tl-vervangen-door-led/"><h3>TL vervangen door LED</h3><p>Met of zonder starter, de maten en ombouwen.</p></a>
+      <a class="hub-item" href="/pl-lamp-vervangen-door-led/"><h3>PL-lamp vervangen door LED</h3><p>2 of 4 pinnen, en welke voet je hebt.</p></a>
+      <div class="hub-item hub-item--soon"><span class="tag">Volgt</span><h3>Gloeilamp vervangen door LED</h3><p>Welke LED geeft hetzelfde licht als je 40 of 60 W.</p></div>
+      <div class="hub-item hub-item--soon"><span class="tag">Volgt</span><h3>Spaarlamp vervangen door LED</h3><p>E27 en E14, en het verschil in licht.</p></div>
+    </div>
+  </section>
+</div>
