@@ -1,0 +1,25 @@
+{
+  "moments": [
+    {
+      "id": "word-highlight",
+      "at": "2026-12-14T10:33:17.043Z",
+      "seed": "269feb85"
+    },
+    {
+      "id": "pinned-chapters",
+      "at": "2026-12-14T10:33:17.043Z",
+      "seed": "269feb85"
+    }
+  ],
+  "palettes": [
+    "swap-pastels"
+  ],
+  "types": [
+    "mona"
+  ],
+  "dealt": [
+    "mona",
+    "bricolage",
+    "instrument-serif"
+  ]
+}

@@ -2,3 +2,9 @@ node_modules
 _site
 .hallmark
 .vercel
+.photo-raw
+.claude
+.taste-skill/chrome-*
+.taste-skill/*.jpg
+.taste-skill/*.png
+shots

@@ -1,10 +1,10 @@
 # ledvervanger.nl
 
-Adviessite: vind in 1 minuut de LED die past in je oude lamp. Een initiatief van Gloeilampgoedkoop (Mercuriushub).
+Adviessite: zie in een minuut welke LED in je oude halogeen-, TL- of PL-lamp past en wat hij per jaar scheelt. Een initiatief van Gloeilampgoedkoop (Mercuriushub).
 
-- Huisstijl en tokens: [DESIGN.md](DESIGN.md) (bron voor alle kleuren en fonts, `src/css/tokens.css`)
-- Logo's: `src/assets/logo/`
-- Gebouwd met Eleventy 3, fonts zelf gehost via @fontsource.
+- Huisstijl, tokens en regels: [DESIGN.md](DESIGN.md)
+- Gebouwd met Eleventy 3; Mona Sans zelf gehost in `src/fonts/`.
+- Layout- en motionlaag: de tasteskill-kit in `src/assets/` (niet zelf aanpassen; overschrijf in `src/css/site.css`).
 
 ## Lokaal
 ```
@@ -14,7 +14,14 @@ npm run build  # output in _site/
 ```
 
 ## Structuur
-- `src/_data/lampen.js`: data van de vervangwijzer (uit de productdata van Gloeilampgoedkoop, 14 dec 2026)
-- `src/_includes/base.njk`, `article.njk`: layouts; `macros.njk`: fittingtekeningen, productkaart, veiligheid, bewijsplek
-- Nieuw artikel: kopieer een pijlerpagina, pas front matter (`title`, `description`, `answer`, `toc`, `related`) aan.
+- `src/index.njk`: startpagina (hero, vervangwijzer, fittingen, plekken, stappen, besparing, vergelijker, vragen).
+- `src/*-vervangen-door-led.njk`: gidsen op `src/_includes/article.njk` (front matter `steps` en `faq` vullen ook het HowTo/FAQ-schema).
+- `src/_data/lampen.js`: data van de vervangwijzer; `producten.js`: productkaarten met GLG-packshots in `src/img/shop/`.
+- `src/js/wijzer.js` (vervangwijzer), `src/js/reken.js` (rekenstappers en schuifregelaar).
+- Foto's: `src/img/<naam>-960|1600|2400.webp`, via shortcode `{% foto "naam", "alt", { sizes } %}`. Ruwe bronnen staan buiten git in `.photo-raw/`.
 - Shoplinks: filter `shop(path, campagne, blok)` voegt UTM toe; altijd `rel="sponsored noopener"`.
+- SEO/GEO: JSON-LD via shortcode `jsonld`, `sitemap.xml`, `robots.txt`, `llms.txt`. Zet `live: true` in `src/_data/site.js` zodra ledvervanger.nl live staat; dan komt de canonical erbij.
+
+## Controles
+- tasteskill-gate: `node ~/.claude/skills/design-taste-frontend/scripts/gate.mjs _site/index.html --root _site`
+- Hallmark: `sloplint.mjs _site/index.html src/css/site.css --genre editorial`

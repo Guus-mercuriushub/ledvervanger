@@ -1,79 +1,87 @@
 ---
 layout: article.njk
 permalink: /tl-vervangen-door-led/
-title: "TL vervangen door LED: met of zonder starter, en de maten"
-heading: "TL vervangen door LED"
-crumb: "TL vervangen door LED"
-hub: { label: "Vervangen", href: "/vervangen/" }
-description: "Zo vervang je een TL-buis door een LED-buis: herken T8 of T5, kijk of er een starter in zit en zie wanneer je moet ombouwen. Met de maten en het wattage."
-intro: "Een LED-buis verbruikt ongeveer de helft van een TL-buis. Of je hem zomaar kunt wisselen, hangt af van één onderdeel: de starter."
-answer:
-  - "<b>Met starter (T8):</b> starter eruit, LED-starter erin, buis erin. Geen ombouw."
-  - "<b>Zonder starter:</b> meestal een elektronisch voorschakelapparaat. De armatuur moet om naar netspanning."
-  - "<b>T5-buis:</b> altijd ombouwen, want T5-armaturen zijn elektronisch."
-toc: [["maten", "De maten"], ["starter", "Starter of niet?"], ["vervangen", "Stap voor stap"], ["ombouwen", "Ombouwen"], ["kopen", "Passende LED-buizen"], ["vragen", "Vragen"]]
-related: [["/pl-lamp-vervangen-door-led/", "PL-lamp vervangen door LED"], ["/per-plek-in-huis/", "Garage, schuur en keuken: wat zit er meestal?"], ["/fittingen/", "Welke fitting heb ik?"]]
+title: "TL-buis vervangen door LED: met of zonder starter | Ledvervanger"
+description: "Zo vervang je een TL-buis door een LED-buis: herken T8 of T5, kijk of er een starter in zit en zie wanneer je moet ombouwen. Met maten en wattages."
+h1: "TL-buis vervangen door LED"
+lead: "Een LED-buis verbruikt ongeveer de helft van een TL-buis. Of je hem zomaar kunt wisselen, hangt af van één onderdeel: de starter."
+heroFoto: "garage"
+heroAlt: "Garage met TL-armaturen aan het plafond boven een werkbank"
+heroPos: "50% 35%"
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "TL-buis", href: "/tl-vervangen-door-led/" }]
+kort:
+  - "<strong>T8 met starter:</strong> starter eruit, LED-starter erin, LED-buis erin. Je armatuur blijft zoals het is."
+  - "<strong>Zonder starter, of een T5:</strong> het armatuur heeft een elektronisch voorschakelapparaat en moet om naar netspanning."
+howtoName: "Een T8 TL-buis met starter vervangen door een LED-buis"
+steps:
+  - t: "Stroom eraf"
+    p: "Zet de schakelaar uit en, als je in het armatuur moet, de groep in de meterkast."
+  - t: "Oude buis eruit"
+    p: "Draai de TL-buis een kwartslag en haal hem uit de houders."
+  - t: "Starter eruit"
+    p: "Draai de oude starter linksom uit de houder."
+  - t: "LED-starter erin"
+    p: "Plaats de LED-starter. Kijk in de productinfo of die bij de buis zit."
+  - t: "LED-buis erin en testen"
+    p: "Zet de LED-buis in de houders, draai hem een kwartslag tot hij vastzit en zet de stroom erop."
+faq:
+  - v: "Kan ik een LED-buis in een HF-armatuur zetten?"
+    a: "Alleen met een LED-buis die daarvoor gemaakt is. De buizen op deze pagina werken op een armatuur met starter, of op netspanning na ombouwen."
+  - v: "Wat betekenen 830, 840 en 865?"
+    a: "De lichtkleur. 830 is warm wit, 840 neutraal wit, 865 daglicht. Voor een garage of werkplaats kiezen veel mensen 840 of 865."
+  - v: "Hoeveel scheelt het?"
+    a: "Een T8 van 120 cm gaat van 36 naar 18 W. Bij 3 uur per dag en € 0,30 per kWh is dat € 5,91 per buis per jaar. Reken je eigen situatie uit in de <a href=\"/#wijzer\">vervangwijzer</a>."
+verwant:
+  - { label: "PL-lamp vervangen", href: "/pl-lamp-vervangen-door-led/", foto: "pl-c", line: "2 of 4 pinnen, en welke voet je hebt" }
+  - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "schuur", line: "Garage, schuur en zolder: wat zit er meestal?" }
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
 ---
-{% from "macros.njk" import fitting, safety, slot, product %}
-<section id="maten">
-  <h2>De maten: meet de buis, tel de watt</h2>
-  <p>Op het uiteinde van de buis staat het wattage, bijvoorbeeld 36W. T8 is 26 mm dik (ongeveer een duim), T5 is 16 mm (een pink).</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th scope="col">Buis</th><th scope="col">Lengte</th><th scope="col">TL</th><th scope="col">LED bij Gloeilampgoedkoop</th></tr></thead>
-      <tbody>
-        <tr><td class="mono">T8</td><td class="mono">60 cm</td><td class="mono">18 W</td><td class="mono">9 W</td></tr>
-        <tr><td class="mono">T8</td><td class="mono">120 cm</td><td class="mono">36 W</td><td class="mono">18 W</td></tr>
-        <tr><td class="mono">T8</td><td class="mono">150 cm</td><td class="mono">58 W</td><td>Nog niet in het assortiment</td></tr>
-        <tr id="t5"><td class="mono">T5</td><td class="mono">85 cm</td><td class="mono">21 W</td><td class="mono">12 W</td></tr>
-        <tr><td class="mono">T5</td><td class="mono">115 cm</td><td class="mono">28 W</td><td class="mono">18 W</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+{%- from "macros.njk" import product, veilig %}
+<div class="prose">
+  <h2 id="maten">De maten: meet de buis, lees de watt</h2>
+  <p>Op het uiteinde van de buis staat het wattage, bijvoorbeeld 36W. Een T8 is 26 mm dik, ongeveer een duim. Een T5 is 16 mm, ongeveer een pink.</p>
+</div>
+<div class="tabel-wrap wide">
+  <table class="tabel">
+    <caption>LED-vervangers bij Gloeilampgoedkoop, per maat</caption>
+    <thead><tr><th scope="col">Buis</th><th scope="col">Lengte</th><th scope="col">TL</th><th scope="col">LED</th><th scope="col">Starter in het armatuur</th></tr></thead>
+    <tbody>
+      <tr><td>T8</td><td>60 cm</td><td>18 W</td><td>9 W</td><td>Ja, past direct</td></tr>
+      <tr><td>T8</td><td>120 cm</td><td>36 W</td><td>18 W</td><td>Ja, past direct</td></tr>
+      <tr><td>T8</td><td>150 cm</td><td>58 W</td><td>Nog niet in het aanbod</td><td></td></tr>
+      <tr id="t5"><td>T5</td><td>85 cm</td><td>21 W</td><td>12 W</td><td>Nee, ombouwen</td></tr>
+      <tr><td>T5</td><td>115 cm</td><td>28 W</td><td>18 W</td><td>Nee, ombouwen</td></tr>
+    </tbody>
+  </table>
+</div>
 
-<section id="starter">
-  <h2>Starter of niet?</h2>
-  <p>Een starter is een klein bolletje van een paar centimeter, vaak blauw of wit, dat in een houder naast of onder de buis zit. Draai hem een kwartslag om hem eruit te halen.</p>
-  <div class="fittings">
-    <div class="fitting fitting--wide">{{ fitting("T8") | safe }}<b>Met starter</b><span>Conventioneel voorschakelapparaat. De LED-buis past direct, met een LED-starter.</span></div>
-    <div class="fitting fitting--wide">{{ fitting("T5") | safe }}<b>Zonder starter</b><span>Meestal elektronisch (HF). De LED-buizen van Gloeilampgoedkoop werken daar niet op.</span></div>
+<div class="art-split">
+  <div class="prose">
+    <h2 id="starter">Starter of niet?</h2>
+    <p>Een starter is een busje van een paar centimeter, vaak wit of blauw, in een houder naast of onder de buis. Je draait hem er met een kwartslag uit.</p>
+    <h3>Met starter</h3>
+    <p>Het armatuur heeft een gewoon voorschakelapparaat. De LED-buis past direct; de oude starter maakt plaats voor de LED-starter.</p>
+    <h3>Zonder starter</h3>
+    <p>Dan zit er meestal een elektronisch voorschakelapparaat (HF) in. De LED-buizen van Gloeilampgoedkoop werken daar niet op: het armatuur moet om naar netspanning.</p>
   </div>
-</section>
+  <div class="art-split__img">{% foto "starter", "Hand draait een starter uit een TL-armatuur", { sizes: "(min-width: 1024px) 460px, 100vw", widths: [960, 1600], w: 1856, h: 2304 } %}</div>
+</div>
 
-<section id="vervangen">
-  <h2>Stap voor stap: T8 met starter</h2>
-  {{ safety("Stroom eraf. ", "Zet de schakelaar uit en, als je in de armatuur moet, de groep in de meterkast.") | safe }}
-  <ol class="steps">
-    <li>Draai de TL-buis een kwartslag en haal hem uit de houders.</li>
-    <li>Draai de oude starter linksom uit de houder.</li>
-    <li>Plaats de LED-starter. Kijk in de productinfo of die bij de buis zit.</li>
-    <li>Zet de LED-buis in de houders en draai hem een kwartslag tot hij vastklikt.</li>
-    <li>Stroom erop en testen.</li>
+<div class="prose">
+  <h2 id="vervangen">Stap voor stap: een T8 met starter</h2>
+  {{ veilig("Stroom eraf.", "Zet de schakelaar uit en, als je in het armatuur moet, de groep in de meterkast.") }}
+  <ol class="stappen">
+    {%- for s in steps %}<li><h3>{{ s.t }}</h3><p>{{ s.p }}</p></li>{% endfor %}
   </ol>
-  {{ slot("Video volgt: T8 vervangen in 60 seconden", "Eigen opname, bovenaanzicht, 16:9") | safe }}
-</section>
 
-<section id="ombouwen">
-  <h2>Ombouwen naar netspanning</h2>
-  <p>Zonder starter, of met een T5-buis, haal je het voorschakelapparaat uit de schakeling en zet je netspanning direct op de buis. Dat is werk aan de bedrading. Doe het alleen als je weet wat je doet, of laat een installateur het doen.</p>
-  {{ safety("Twijfel je? ", "Laat het een installateur doen. Een verkeerd aangesloten buis kan kortsluiting geven.") | safe }}
-</section>
+  <h2 id="ombouwen">Ombouwen naar netspanning</h2>
+  <p>Zonder starter, of met een T5-buis, haal je het voorschakelapparaat uit de schakeling en zet je netspanning direct op de buis. Dat is werk aan de bedrading. Doe het alleen als je weet wat je doet.</p>
+  {{ veilig("Twijfel je?", "Laat het een installateur doen. Een verkeerd aangesloten buis kan kortsluiting geven.") }}
 
-<section id="kopen">
-  <h2>Passende LED-buizen</h2>
-  <div class="products">
-    {{ product({ id: "t8-60", name: "LED TL-buis T8, 60 cm", path: "led-tl/t8-led-tl-buizen.html", specs: [["Vervangt", "18 W TL"], ["Verbruik", "9 W"], ["Lichtkleur", "830, 840, 865"], ["Voor", "EM / netspanning"]] }, "tl") | safe }}
-    {{ product({ id: "t8-120", name: "LED TL-buis T8, 120 cm", path: "led-tl/t8-led-tl-buizen.html", specs: [["Vervangt", "36 W TL"], ["Verbruik", "18 W"], ["Lichtkleur", "830, 840, 865"], ["Voor", "EM / netspanning"]] }, "tl") | safe }}
-    {{ product({ id: "t5-115", name: "LED TL-buis T5, 115 cm", path: "led-tl/t5-led-tl-buizen.html", specs: [["Vervangt", "28 W TL"], ["Verbruik", "18 W"], ["Lichtkleur", "830, 840, 865"], ["Voor", "EM / netspanning"]], note: "T5: armatuur ombouwen naar netspanning." }, "tl") | safe }}
-  </div>
-</section>
-
-<section id="vragen">
-  <h2>Vragen</h2>
-  <div class="faq">
-    <details><summary>Kan ik een LED-buis in een HF-armatuur zetten?</summary><p>Alleen met een LED-buis die daarvoor gemaakt is. Die heeft Gloeilampgoedkoop nu niet. De buizen op deze pagina werken op een conventioneel voorschakelapparaat met starter, of op netspanning na ombouwen.</p></details>
-    <details><summary>Wat betekenen 830, 840 en 865?</summary><p>De lichtkleur. 830 is warm wit, 840 koel of neutraal wit, 865 daglicht. Voor een garage of werkplaats kiezen veel mensen 840 of 865.</p></details>
-    <details><summary>Hoeveel bespaar ik?</summary><p>Een T8 van 120 cm gaat van 36 naar 18 W. Reken het voor jouw situatie uit in de <a href="/#wijzer">vervangwijzer</a>.</p></details>
-  </div>
-</section>
+  <h2 id="kopen">Passende LED-buizen</h2>
+  <p>Lichtkleur 830, 840 of 865. De T8-buizen komen met een LED-starter.</p>
+</div>
+<div class="producten wide">
+  {{ product(producten.t8, "tl", "tl-t8") }}
+  {{ product(producten.t5, "tl", "tl-t5") }}
+</div>

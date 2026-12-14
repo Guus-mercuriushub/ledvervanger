@@ -1,0 +1,20 @@
+# Ledvervanger
+
+> Uitleg in het Nederlands over het vervangen van oude lampen door LED: halogeenspots (GU10, GU5.3), TL-buizen (T8, T5) en PL-insteeklampen (G23, G24d, 2G11). Met een vervangwijzer die zegt of de LED direct past en wat hij per jaar scheelt. Een initiatief van Gloeilampgoedkoop (onderdeel van Mercuriushub, Nijmegen); productlinks gaan naar gloeilampgoedkoop.nl en zijn gemarkeerd als gesponsord.
+
+Rekenregel voor besparing op deze site: (oud wattage - LED-wattage) x uren per dag x 365 / 1000 x € 0,30 per kWh. Standaard 3 uur per dag.
+
+## Gidsen
+
+- [TL-buis vervangen door LED](https://ledvervanger.nl/tl-vervangen-door-led/): T8 met starter past direct (starter eruit, LED-starter erin). Zonder starter of bij T5 ombouwen naar netspanning. T8 120 cm: 36 W naar 18 W.
+- [Halogeenspot vervangen door LED](https://ledvervanger.nl/halogeen-vervangen-door-led/): GU10 op 230 V past direct. GU5.3 op 12 V past als de trafo meewerkt; kies 12 V, niet 24 V. Halogeen 50 W kost € 16,43 per jaar, LED 5 W € 1,64 (3 uur per dag).
+- [PL-lamp vervangen door LED](https://ledvervanger.nl/pl-lamp-vervangen-door-led/): 2 pinnen (G23, G24d) past direct, 4 pinnen (2G11) hangt af van het voorschakelapparaat. Nieuwe PL-insteeklampen komen sinds 24 februari 2023 niet meer op de EU-markt.
+
+## Kiezen
+
+- [Welke fitting heb ik?](https://ledvervanger.nl/fittingen/): herken GU10, GU5.3, T8, T5, G23, G24d, 2G11, G4, G9, R7s, E27, E14 en B22.
+- [Per plek in huis](https://ledvervanger.nl/per-plek-in-huis/): welke lamp zit er meestal in garage, schuur, zolder, keuken, badkamer, gang en hobbyruimte, en wat LED daar scheelt.
+
+## Over
+
+- [Over Ledvervanger](https://ledvervanger.nl/over-ons/): van wie de site is, hoe we rekenen en hoe de links werken.

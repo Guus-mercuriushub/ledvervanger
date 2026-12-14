@@ -1,71 +1,81 @@
 ---
 layout: article.njk
 permalink: /pl-lamp-vervangen-door-led/
-title: "PL-lamp vervangen door LED: 2 of 4 pinnen, G23, G24d en 2G11"
-heading: "PL-lamp vervangen door LED"
-crumb: "PL-lamp vervangen door LED"
-hub: { label: "Vervangen", href: "/vervangen/" }
-description: "Herken je PL-lamp aan de pinnen en de voet (G23, G24d, 2G11) en zie welke LED past. Bij 2 pinnen wissel je hem zonder ombouw."
-intro: "Nieuwe PL-spaarlampen met insteekvoet worden in de EU sinds 24 februari 2023 niet meer verkocht. Een LED-versie met dezelfde voet is de vervanger."
-answer:
-  - "<b>2 pinnen (G23, G24d):</b> de starter zit in de voet. LED erin, klaar."
-  - "<b>4 pinnen (2G11, G24q):</b> eerst checken of de LED op je voorschakelapparaat werkt."
-  - "Kijk op de voet: daar staan de code en het wattage."
-toc: [["pinnen", "2 of 4 pinnen"], ["voet", "Welke voet?"], ["vervangen", "Stap voor stap"], ["kopen", "Passende LED-PL"], ["vragen", "Vragen"]]
-related: [["/tl-vervangen-door-led/", "TL vervangen door LED"], ["/fittingen/", "Welke fitting heb ik?"], ["/per-plek-in-huis/", "Gang en badkamer: wat zit er meestal?"]]
+title: "PL-lamp vervangen door LED: G23, G24d en 2G11 | Ledvervanger"
+description: "Herken je PL-lamp aan de pinnen en de voet (G23, G24d, 2G11) en zie welke LED past. Met 2 pinnen wissel je hem zonder ombouw."
+h1: "PL-lamp vervangen door LED"
+lead: "Nieuwe PL-spaarlampen met insteekvoet komen sinds 24 februari 2023 niet meer op de EU-markt. Een LED-versie met dezelfde voet is de vervanger."
+heroFoto: "gang"
+heroAlt: "Hal met trap, kapstok en een bolle plafondlamp"
+heroPos: "50% 30%"
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "PL-lamp", href: "/pl-lamp-vervangen-door-led/" }]
+kort:
+  - "<strong>2 pinnen (G23, G24d):</strong> de starter zit in de voet. LED-PL erin en klaar."
+  - "<strong>4 pinnen (2G11, G24q):</strong> kijk eerst of de LED op je voorschakelapparaat werkt."
+  - "De code en het wattage staan op de voet van de lamp."
+howtoName: "Een PL-lamp met 2 pinnen vervangen door een LED-PL"
+steps:
+  - t: "Stroom eraf"
+    p: "Zet de schakelaar uit en laat de lamp even afkoelen."
+  - t: "Lamp eruit"
+    p: "Pak de lamp bij de voet, niet bij de buisjes, en trek hem recht uit de houder."
+  - t: "Lees de voet"
+    p: "Lees de code op de voet, bijvoorbeeld G24d-2, en het wattage."
+  - t: "LED-PL erin en testen"
+    p: "Druk de LED-PL met dezelfde code recht in de houder tot hij klikt, en zet de stroom erop."
+faq:
+  - v: "Mag ik nog een gewone PL-spaarlamp kopen?"
+    a: "Nieuwe PL-lampen met insteekvoet mogen sinds 24 februari 2023 niet meer in de EU op de markt komen. Wat nog in een winkel ligt, mag verkocht worden zolang de voorraad strekt."
+  - v: "Mijn lamp heeft 4 pinnen. Moet ik ombouwen?"
+    a: "Niet altijd. Het hangt af van het voorschakelapparaat. In de productinfo van de LED staat op welke voorschakelapparaten hij werkt."
+verwant:
+  - { label: "TL-buis vervangen", href: "/tl-vervangen-door-led/", foto: "tl-led-aan", line: "Met of zonder starter" }
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+  - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "gang", line: "Gang en badkamer: wat zit er meestal?" }
 ---
-{% from "macros.njk" import fitting, safety, slot, product %}
-<section id="pinnen">
-  <h2>Tel de pinnen</h2>
-  <div class="fittings">
-    <div class="fitting fitting--wide">{{ fitting("G24d") | safe }}<b>2 pinnen</b><span>Conventioneel. De starter zit in de voet van de lamp. De LED past direct.</span></div>
-    <div class="fitting fitting--wide" id="vier-pinnen">{{ fitting("2G11") | safe }}<b>4 pinnen</b><span>Elektronisch voorschakelapparaat of losse starter. Controleer of de LED daarop werkt.</span></div>
+{%- from "macros.njk" import product, veilig %}
+<div class="art-split">
+  <div class="prose">
+    <h2 id="pinnen">Tel de pinnen</h2>
+    <h3>2 pinnen</h3>
+    <p>Een gewoon voorschakelapparaat; de starter zit in de voet van de lamp. De LED-PL past direct.</p>
+    <h3 id="vier-pinnen">4 pinnen</h3>
+    <p>Een elektronisch voorschakelapparaat of een losse starter. Kijk of de LED daarop werkt voordat je hem bestelt.</p>
   </div>
-</section>
+  <div class="art-split__img">{% foto "pl-c", "Een PL-C insteeklamp met twee pinnen, van dichtbij", { sizes: "(min-width: 1024px) 460px, 100vw", widths: [960, 1600], w: 1856, h: 2304 } %}</div>
+</div>
 
-<section id="voet">
-  <h2>Welke voet?</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th scope="col">Voet</th><th scope="col">Type</th><th scope="col">Pinnen</th><th scope="col">LED bij Gloeilampgoedkoop</th></tr></thead>
-      <tbody>
-        <tr><td class="mono">G23</td><td>PL-S, één dubbele buis</td><td class="mono">2</td><td class="mono">7 W → 3,5 W, 9 W → 5 W</td></tr>
-        <tr><td class="mono">G24d-1</td><td>PL-C, twee dubbele buizen</td><td class="mono">2</td><td class="mono">10 W → 4,5 W, 13 W → 6,5 W</td></tr>
-        <tr><td class="mono">G24d-2</td><td>PL-C</td><td class="mono">2</td><td class="mono">18 W → 6,5 W</td></tr>
-        <tr><td class="mono">G24d-3</td><td>PL-C</td><td class="mono">2</td><td class="mono">26 W → 9 W</td></tr>
-        <tr><td class="mono">2G11</td><td>PL-L, lange platte lamp</td><td class="mono">4</td><td class="mono">18 W → 8 W tot 55 W → 24 W</td></tr>
-        <tr><td class="mono">G24q</td><td>PL-C</td><td class="mono">4</td><td>Nog niet in het assortiment</td></tr>
-      </tbody>
-    </table>
-  </div>
+<div class="prose">
+  <h2 id="voet">Welke voet?</h2>
   <p>Het getal achter G24d zegt hoe de nokjes op de voet staan. Een G24d-1 past niet in een G24d-3-houder.</p>
-</section>
+</div>
+<div class="tabel-wrap wide">
+  <table class="tabel">
+    <caption>LED-vervangers bij Gloeilampgoedkoop, per voet</caption>
+    <thead><tr><th scope="col">Voet</th><th scope="col">Type</th><th scope="col">Pinnen</th><th scope="col">Oud naar LED</th></tr></thead>
+    <tbody>
+      <tr><td>G23</td><td>PL-S, één dubbele buis</td><td>2</td><td>7 W naar 3,5 W, 9 W naar 5 W</td></tr>
+      <tr><td>G24d-1</td><td>PL-C, twee dubbele buizen</td><td>2</td><td>10 W naar 4,5 W, 13 W naar 6,5 W</td></tr>
+      <tr><td>G24d-2</td><td>PL-C</td><td>2</td><td>18 W naar 6,5 W</td></tr>
+      <tr><td>G24d-3</td><td>PL-C</td><td>2</td><td>26 W naar 9 W</td></tr>
+      <tr><td>2G11</td><td>PL-L, lange platte lamp</td><td>4</td><td>18 W naar 8 W tot 55 W naar 24 W</td></tr>
+      <tr><td>G24q</td><td>PL-C</td><td>4</td><td>Nog niet in het aanbod</td></tr>
+    </tbody>
+  </table>
+</div>
 
-<section id="vervangen">
-  <h2>Stap voor stap</h2>
-  {{ safety("Stroom eraf. ", "Zet de schakelaar uit en laat de lamp even afkoelen.") | safe }}
-  <ol class="steps">
-    <li>Pak de lamp bij de voet, niet bij de buisjes, en trek hem recht uit de houder.</li>
-    <li>Lees de code op de voet, bijvoorbeeld G24d-2, en het wattage.</li>
-    <li>Druk de LED-PL met dezelfde code recht in de houder tot hij klikt.</li>
-    <li>Stroom erop en testen.</li>
+<div class="prose">
+  <h2 id="vervangen">Stap voor stap</h2>
+  {{ veilig("Stroom eraf.", "Zet de schakelaar uit en laat de lamp even afkoelen.") }}
+  <ol class="stappen">
+    {%- for s in steps %}<li><h3>{{ s.t }}</h3><p>{{ s.p }}</p></li>{% endfor %}
   </ol>
-  {{ slot("Foto volgt: G24d-voet van dichtbij", "Eigen foto, de code op de voet leesbaar") | safe }}
-</section>
 
-<section id="kopen">
-  <h2>Passende LED-PL</h2>
-  <div class="products">
-    {{ product({ id: "pl-s", name: "LED PL-S, G23", path: "led-pl/led-pl-s-lampen.html", specs: [["Vervangt", "7 tot 12 W"], ["Verbruik", "3,5 tot 6,5 W"], ["Pinnen", "2"]] }, "pl") | safe }}
-    {{ product({ id: "pl-c", name: "LED PL-C, G24d-1, -2, -3", path: "led-pl/led-pl-c-lampen.html", specs: [["Vervangt", "10 tot 26 W"], ["Verbruik", "4,5 tot 9 W"], ["Pinnen", "2"]] }, "pl") | safe }}
-    {{ product({ id: "pl-l", name: "LED PL-L, 2G11", path: "led-pl/led-pl-l-lampen.html", specs: [["Vervangt", "18 tot 55 W"], ["Verbruik", "8 tot 24 W"], ["Pinnen", "4"]], note: "Check in de productinfo of hij op jouw voorschakelapparaat werkt." }, "pl") | safe }}
-  </div>
-</section>
-
-<section id="vragen">
-  <h2>Vragen</h2>
-  <div class="faq">
-    <details><summary>Mag ik nog een gewone PL-spaarlamp kopen?</summary><p>Nieuwe PL-lampen met insteekvoet mogen sinds 24 februari 2023 niet meer in de EU op de markt komen. Wat nog in een winkel ligt, mag verkocht worden zolang de voorraad strekt.</p></details>
-    <details><summary>Mijn lamp heeft 4 pinnen. Moet ik ombouwen?</summary><p>Niet altijd. Het hangt af van het voorschakelapparaat. Kijk in de productinfo van de LED voor welke voorschakelapparaten hij geschikt is.</p></details>
-  </div>
-</section>
+  <h2 id="kopen">Passende LED-PL</h2>
+  <p>Bij 2G11 staat in de productinfo op welke voorschakelapparaten hij werkt.</p>
+</div>
+<div class="producten wide">
+  {{ product(producten.plS, "pl", "pl-s") }}
+  {{ product(producten.plC, "pl", "pl-c") }}
+  {{ product(producten.plL, "pl", "pl-l") }}
+</div>

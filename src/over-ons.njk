@@ -1,41 +1,36 @@
 ---
 layout: base.njk
+mainClass: read
 permalink: /over-ons/
-title: "Over Ledvervanger: wie we zijn en hoe we werken"
-description: "Ledvervanger is een initiatief van Gloeilampgoedkoop. Lees wie erachter zit, hoe we adviseren en meten, en hoe de links naar de webshop werken."
+title: "Over Ledvervanger: van wie de site is en hoe we werken | Ledvervanger"
+description: "Ledvervanger is een initiatief van Gloeilampgoedkoop. Lees wie erachter zit, hoe we adviseren en rekenen, en hoe de links naar de webshop werken."
+crumbs: [{ name: "Over ons", href: "/over-ons/" }]
 ---
-{% from "macros.njk" import slot %}
-<div class="container">
-  <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> / Over ons</nav>
-  <header class="article-head">
+{%- from "macros.njk" import kruimels %}
+<article class="wrap">
+  {{ kruimels(crumbs) }}
+  <header class="art-head">
     <h1>Over Ledvervanger</h1>
-    <p>Ledvervanger is een initiatief van Gloeilampgoedkoop, onderdeel van Mercuriushub in Nijmegen. We helpen je de LED te vinden die past in je oude lamp.</p>
+    <p class="t-lead">Ledvervanger is een initiatief van Gloeilampgoedkoop, onderdeel van Mercuriushub in Nijmegen. We helpen je de LED te vinden die in je oude lamp past.</p>
   </header>
-  <div class="article" style="grid-template-columns: minmax(0, 1fr)">
-    <div class="article__body">
-      <section>
-        <h2>Van wie is deze site?</h2>
-        <p>Van Gloeilampgoedkoop. We adviseren over lampen uit hun assortiment, en elke knop naar een product gaat naar gloeilampgoedkoop.nl. Daar zijn we open over: we zijn geen onafhankelijke vergelijker.</p>
-        <p>Past iets niet, of heeft Gloeilampgoedkoop geen goede vervanger? Dan zeggen we dat ook. Zo staat bij de T8-buis van 150 cm en de G24q-lamp dat er nu geen LED-vervanger is.</p>
-      </section>
-      <section>
-        <h2>Wie schrijft er?</h2>
-        {{ slot("Auteursprofiel volgt", "Naam, foto en ervaring van de schrijver. Nog in te vullen.") | safe }}
-      </section>
-      <section>
-        <h2>Hoe we werken</h2>
-        <ol class="steps">
-          <li>Gegevens als wattage, voet en spanning halen we uit de productgegevens van Gloeilampgoedkoop.</li>
-          <li>Besparingen rekenen we uit met de aannames ernaast, die je zelf kunt aanpassen.</li>
-          <li>We testen vervangers zelf in een armatuur: foto voor en na, en lux op 1 meter afstand.</li>
-          <li>Een plek met "Meting volgt" is nog niet gemeten. We vullen nooit iets in zonder meting.</li>
-        </ol>
-      </section>
-      <section>
-        <h2>Links naar de webshop</h2>
-        <p>Links naar Gloeilampgoedkoop zijn gemarkeerd als gesponsord en bevatten een code waaraan de webshop ziet dat je via Ledvervanger kwam. We gebruiken daarvoor geen cookies van advertentienetwerken.</p>
-        <p>Vragen over een bestelling? Die beantwoordt de klantenservice van <a href="https://gloeilampgoedkoop.nl/" rel="noopener">Gloeilampgoedkoop</a>.</p>
-      </section>
+  <div class="art-split">
+    <div class="prose">
+      <h2>Van wie is deze site?</h2>
+      <p>Van Gloeilampgoedkoop. We adviseren over lampen uit hun aanbod, en elke knop naar een product gaat naar gloeilampgoedkoop.nl. Daar zijn we open over: we zijn geen vergelijkingssite.</p>
+      <p>Past iets niet, of heeft Gloeilampgoedkoop geen goede vervanger? Dan zeggen we dat ook. Zo staat bij de T8-buis van 150 cm en de G24q-lamp dat er nu geen LED-vervanger is.</p>
+
+      <h2 id="werkwijze">Hoe we werken</h2>
+      <ol class="stappen">
+        <li><h3>Gegevens uit de productdata</h3><p>Wattage, voet en spanning halen we uit de productgegevens van Gloeilampgoedkoop.</p></li>
+        <li><h3>Rekenen met aannames die je ziet</h3><p>Besparingen rekenen we met 3 uur per dag en € 0,30 per kWh. Waar het kan, pas je die zelf aan.</p></li>
+        <li><h3>Zelf testen in een armatuur</h3><p>We testen vervangers in een armatuur: een foto voor en na, en lux op 1 meter afstand.</p></li>
+        <li><h3>Niets invullen zonder meting</h3><p>Een meting die we nog niet gedaan hebben, staat er niet. We vullen nooit iets in zonder meting.</p></li>
+      </ol>
+
+      <h2>Links naar de webshop</h2>
+      <p>Links naar Gloeilampgoedkoop zijn gemarkeerd als gesponsord en hebben een code waaraan de webshop ziet dat je via Ledvervanger kwam. We gebruiken daarvoor geen cookies van advertentienetwerken.</p>
+      <p>Vragen over een bestelling? Die beantwoordt de klantenservice van <a href="https://gloeilampgoedkoop.nl/" rel="noopener">Gloeilampgoedkoop</a>.</p>
     </div>
+    <div class="art-split__img">{% foto "woonkamer-spots", "Woonkamer in de avond met warm licht uit inbouwspots in het plafond", { sizes: "(min-width: 1024px) 460px, 100vw", widths: [960, 1600] } %}</div>
   </div>
-</div>
+</article>

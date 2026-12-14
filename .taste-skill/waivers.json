@@ -1,0 +1,3 @@
+[
+  { "check": "hero-lines", "target": "section.hero h1", "reason": "De h1 is definitief: hij noemt halogeen, TL en PL voor zoekmachines; drie regels op 1440 passen ruim in de hero, knop en foto blijven boven de vouw." }
+]

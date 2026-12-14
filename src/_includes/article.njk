@@ -1,19 +1,49 @@
 ---
 layout: base.njk
+mainClass: read
+ogType: article
 ---
-<div class="container">
-  <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> / <a href="{{ hub.href }}">{{ hub.label }}</a> / {{ crumb or title }}</nav>
-  <header class="article-head">
-    <h1>{{ heading or title }}</h1>
-    {% if intro %}<p>{{ intro }}</p>{% endif %}
-    {% if answer %}<div class="answer"><h2>Kort antwoord</h2><ul>{% for a in answer %}<li>{{ a | safe }}</li>{% endfor %}</ul></div>{% endif %}
+{%- from "macros.njk" import kruimels %}
+<article class="wrap">
+  {{ kruimels(crumbs) }}
+  <header class="art-head">
+    <h1>{{ h1 }}</h1>
+    <p class="t-lead">{{ lead }}</p>
+    <p class="art-meta">Bijgewerkt op 14 december 2026 door de redactie van Ledvervanger, een initiatief van Gloeilampgoedkoop.</p>
   </header>
-  <div class="article">
-    <div class="article__body">{{ content | safe }}</div>
-    <aside class="article__aside">
-      {% if toc %}<nav class="toc" aria-label="Op deze pagina"><b>Op deze pagina</b>{% for t in toc %}<a href="#{{ t[0] }}">{{ t[1] }}</a>{% endfor %}</nav>{% endif %}
-      <a class="btn btn--ghost" href="/#wijzer">Naar de vervangwijzer</a>
-    </aside>
+  {%- if heroFoto %}
+  <div class="art-hero" style="--pos: {{ heroPos or '50% 50%' }}">{% foto heroFoto, heroAlt, { eager: true, sizes: "(min-width: 1440px) 1280px, 100vw" } %}</div>
+  {%- endif %}
+  {%- if kort %}
+  <section class="kort" aria-label="Kort antwoord">
+    <p class="t-label">Kort antwoord</p>
+    {%- for k in kort %}<p>{{ k | safe }}</p>{% endfor %}
+  </section>
+  {%- endif %}
+
+  {{ content | safe }}
+
+  {%- if faq %}
+  <section class="prose" aria-labelledby="vragen">
+    <h2 id="vragen">Vragen</h2>
+  </section>
+  <div class="faq">
+    {%- for q in faq %}<div class="faq__item"><h3>{{ q.v }}</h3><p>{{ q.a | safe }}</p></div>{% endfor %}
   </div>
-  {% if related %}<section class="section"><div class="section__head"><h2>Lees ook</h2></div><div class="related measure">{% for r in related %}<a href="{{ r[0] }}">{{ r[1] }}<span aria-hidden="true">→</span></a>{% endfor %}</div></section>{% endif %}
-</div>
+  {%- endif %}
+
+  {%- if verwant %}
+  <section class="verwant" aria-labelledby="verwant-h">
+    <h2 id="verwant-h">Lees ook</h2>
+    <div class="verwant__grid">
+      {%- for r in verwant %}
+      <a class="verwant__card" href="{{ r.href }}">
+        <div class="verwant__img">{% foto r.foto, "", { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960] } %}</div>
+        <span class="kop-kaart">{{ r.label }}</span>
+        <span class="t-small muted">{{ r.line }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</article>

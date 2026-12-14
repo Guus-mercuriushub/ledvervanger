@@ -1,0 +1,130 @@
+// De vervangwijzer: soort lamp -> maat (en bij T8 de starter) -> uitkomst met besparing en de LED bij Gloeilampgoedkoop.
+// De regels zijn die van de eerste versie van de site; de data komt uit src/_data/lampen.js.
+const root = document.querySelector('[data-wijzer]');
+if (root) {
+  const data = JSON.parse(document.getElementById('wijzer-data').textContent);
+  const prod = JSON.parse(document.getElementById('wijzer-producten').textContent);
+  const $ = (s) => root.querySelector(s);
+  const steps = { type: $('[data-step="type"]'), optie: $('[data-step="optie"]'), uitkomst: $('[data-step="uitkomst"]') };
+  const PRIJS = 0.3;
+  const BLOG = 'https://gloeilampgoedkoop.nl/blog/halogeen-vervangen-door-led';
+  const GIDS = { tl: '/tl-vervangen-door-led/', pl: '/pl-lamp-vervangen-door-led/', halogeen: '/halogeen-vervangen-door-led/' };
+  const st = { type: null, optie: null, starter: null, aantal: 1, uren: 3 };
+
+  const w = (n) => String(n).replace('.', ',') + ' W';
+  const euro = (n) => '€ ' + n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const shop = (path, id) => `https://gloeilampgoedkoop.nl/${path}?utm_source=ledvervanger&utm_medium=referral&utm_campaign=vervangwijzer&utm_content=wijzer-${id}`;
+
+  function show(name) {
+    for (const [k, el] of Object.entries(steps)) el.hidden = k !== name;
+    const order = ['type', 'optie', 'uitkomst'];
+    root.querySelectorAll('[data-path]').forEach((li) => {
+      const i = order.indexOf(li.dataset.path), cur = order.indexOf(name);
+      li.toggleAttribute('aria-current', i === cur);
+      if (i === cur) li.setAttribute('aria-current', 'step');
+      li.classList.toggle('is-done', i < cur);
+    });
+  }
+  function focusFirst(el) { const f = el.querySelector('input, button, a'); if (f) f.focus({ preventScroll: true }); }
+
+  // stap 1: soort lamp
+  root.querySelectorAll('input[name="type"]').forEach((r) => r.addEventListener('change', () => {
+    st.type = r.value; st.optie = null; st.starter = null;
+    const groep = data[st.type];
+    $('[data-vraag]').textContent = groep.vraag;
+    const box = $('[data-opties]');
+    box.replaceChildren(...groep.opties.map((o) => {
+      const l = document.createElement('label'); l.className = 'opt';
+      const sub = o.oudW ? `${o.maat}, ${w(o.oudW)}` : o.maat;
+      l.innerHTML = `<input type="radio" name="optie" value="${o.id}"><span><b>${o.code}</b> ${sub}</span>`;
+      l.querySelector('input').addEventListener('change', () => kiesOptie(o));
+      return l;
+    }));
+    $('[data-starter]').hidden = true;
+    root.querySelectorAll('input[name="starter"]').forEach((s) => { s.checked = false; });
+    show('optie'); focusFirst(box);
+  }));
+
+  // stap 2: maat, en bij een T8 de starter
+  function kiesOptie(o) {
+    st.optie = o;
+    if (st.type === 'tl' && o.starter && o.nieuwW) {
+      $('[data-starter]').hidden = false;
+      focusFirst($('[data-starter]'));
+      return;
+    }
+    $('[data-starter]').hidden = true;
+    uitkomst();
+  }
+  root.querySelectorAll('input[name="starter"]').forEach((s) => s.addEventListener('change', () => { st.starter = s.value; uitkomst(); }));
+
+  // de uitkomst, met dezelfde regels als de eerste versie
+  function oordeel(o) {
+    if (o.blog) return { tag: 'Lees verder', titel: 'Steeklampjes en staaflampen', tekst: 'Voor G4, G9 en R7s heeft Gloeilampgoedkoop een eigen uitleg op zijn blog: welke LED past en waar je op let.', blog: true };
+    if (!o.nieuwW) return { tag: 'Nog niet leverbaar', titel: 'Nog geen passende LED bij Gloeilampgoedkoop', tekst: `Voor een ${o.code} van ${w(o.oudW)} is er nu geen LED die direct past. Kijk in de gids wat je wel kunt doen.`, geen: true };
+    if (st.type === 'tl' && o.code === 'T5') return { tag: 'Ombouwen', titel: 'Past na ombouw naar netspanning', tekst: 'Een T5-armatuur heeft een elektronisch voorschakelapparaat. De LED-buis werkt op netspanning; dan gaat dat apparaat eruit. Twijfel je, laat het een installateur doen.' };
+    if (st.type === 'tl' && st.starter === 'nee') return { tag: 'Ombouwen', titel: 'Past na ombouw naar netspanning', tekst: 'Zonder starter heeft je armatuur een HF-voorschakelapparaat. De LED-buis werkt dan op netspanning, na ombouw. Twijfel je, laat het een installateur doen.' };
+    if (st.type === 'tl' && st.starter === 'onbekend') return { tag: 'Eerst kijken', titel: 'Kijk eerst naar de starter', tekst: 'Zit er een klein busje aan de zijkant, dan past de LED-buis direct. Zit er geen, dan is het ombouwen. Stroom eraf voordat je kijkt.' };
+    if (st.type === 'tl') return { tag: 'Past direct', titel: `Past direct: ${o.nieuw}`, tekst: 'De oude starter gaat eruit en de LED-starter die erbij zit erin. Je armatuur blijft zoals het is.', ok: true };
+    if (o.check) return { tag: 'Past waarschijnlijk', titel: `Past waarschijnlijk: ${o.nieuw}`, tekst: 'Bij 2G11 hangt het af van het voorschakelapparaat in je armatuur. Kijk op de productpagina welke apparaten werken.' };
+    if (st.type === 'pl') return { tag: 'Past direct', titel: `Past direct: ${o.nieuw}`, tekst: 'Trek de oude lamp uit de voet en steek de LED-PL erin. Bij de meeste armaturen met een G23- of G24d-voet hoeft er niets om.', ok: true };
+    if (o.trafo) return { tag: 'Past, met de juiste trafo', titel: 'Past, als je trafo meewerkt', tekst: 'Kies een LED-spot van 12 V, niet van 24 V. Flikkert hij, dan haalt je trafo zijn minimum niet: een LED-driver lost dat op.' };
+    return { tag: 'Past direct', titel: `Past direct: ${o.nieuw}`, tekst: 'GU10 werkt op 230 V. Draai de halogeenspot los en druk en draai de LED-spot erin.', ok: true };
+  }
+
+  function productVoor(o) {
+    if (st.type === 'tl') return o.code === 'T5' ? prod.t5 : prod.t8;
+    if (st.type === 'pl') return o.code === 'G23' ? prod.plS : o.code === '2G11' ? prod.plL : prod.plC;
+    return o.code === 'GU5.3' ? prod.gu53 : prod.gu10;
+  }
+
+  function reken() {
+    const o = st.optie;
+    if (!o || !o.nieuwW) return;
+    const v = (o.oudW - o.nieuwW) * st.uren * 365 / 1000 * PRIJS * st.aantal;
+    $('[data-euro]').textContent = euro(v);
+    $('[data-aantal]').textContent = st.aantal;
+    $('[data-aanname]').textContent = `${st.aantal} ${st.aantal === 1 ? 'lamp' : 'lampen'}, ${st.uren} uur per dag, € 0,30 per kWh${o.schatting ? '. Het LED-wattage is een gemiddelde van het aanbod' : ''}.`;
+  }
+
+  function uitkomst() {
+    const o = st.optie, r = oordeel(o);
+    $('[data-tag]').textContent = r.tag;
+    $('[data-tag]').dataset.ok = r.ok ? '1' : r.geen || r.blog ? '0' : 'half';
+    $('[data-titel]').textContent = r.titel;
+    $('[data-tekst]').textContent = r.tekst;
+    const calc = $('[data-calc]'), shopBox = $('[data-shop]'), link = $('[data-shoplink]');
+    calc.hidden = !o.nieuwW;
+    if (o.nieuwW) { $('[data-oud]').textContent = w(o.oudW); $('[data-nieuw]').textContent = w(o.nieuwW); reken(); }
+    if (r.blog) {
+      shopBox.hidden = false;
+      $('[data-shopimg]').hidden = true;
+      $('[data-product]').textContent = 'Uitleg op het blog van Gloeilampgoedkoop';
+      link.href = BLOG; link.rel = 'noopener'; link.firstChild.textContent = 'Lees de uitleg';
+    } else {
+      const p = productVoor(o);
+      shopBox.hidden = false;
+      const img = $('[data-shopimg]');
+      img.hidden = false; img.src = `/img/shop/${p.foto}.webp`; img.alt = p.naam;
+      $('[data-product]').textContent = r.geen ? 'Het hele aanbod bij Gloeilampgoedkoop' : (o.nieuw || p.naam);
+      link.href = shop(o.path, o.id); link.rel = 'sponsored noopener';
+      link.firstChild.textContent = r.geen ? 'Bekijk het aanbod' : st.type === 'tl' ? 'Bekijk de LED-buis' : st.type === 'pl' ? 'Bekijk de LED-PL' : 'Bekijk de LED-spot';
+    }
+    $('[data-gids]').href = GIDS[st.type];
+    show('uitkomst');
+    $('[data-titel]').setAttribute('tabindex', '-1');
+    $('[data-titel]').focus({ preventScroll: true });
+  }
+
+  // aantal en uren
+  $('[data-plus]').addEventListener('click', () => { st.aantal = Math.min(st.aantal + 1, 50); reken(); });
+  $('[data-min]').addEventListener('click', () => { st.aantal = Math.max(st.aantal - 1, 1); reken(); });
+  $('[data-uren]').addEventListener('change', (e) => { st.uren = Number(e.target.value); reken(); });
+
+  // terug en opnieuw
+  root.querySelectorAll('[data-terug], [data-opnieuw]').forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; });
+    st.type = st.optie = st.starter = null;
+    show('type'); focusFirst(steps.type);
+  }));
+}

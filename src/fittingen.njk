@@ -1,35 +1,43 @@
 ---
 layout: base.njk
+mainClass: read
 permalink: /fittingen/
-title: "Welke fitting heb ik? Herken je lamp aan de voet"
-description: "Herken je lampvoet: E27, E14, B22, GU10, GU5.3, G4, G9, R7s, T8, T5, G23, G24d en 2G11. Met tekening en wat je eraan herkent."
+title: "Welke fitting heb ik? Herken je lamp aan de voet | Ledvervanger"
+description: "Herken je lampvoet: GU10, GU5.3, G4, G9, R7s, T8, T5, G23, G24d, 2G11, E27, E14 en B22. Wat je eraan herkent en welke uitleg erbij hoort."
+crumbs: [{ name: "Fittingen", href: "/fittingen/" }]
 ---
-{% from "macros.njk" import fitting %}
-<div class="container">
-  <nav class="crumbs" aria-label="Kruimelpad"><a href="/">Home</a> / Welke fitting?</nav>
-  <header class="article-head">
+{%- from "macros.njk" import kruimels %}
+{%- set lijst = [
+  { code: "GU10", wat: "Spot met twee korte pinnen met een dikke kop. Drukken en draaien. 230 V.", href: "/halogeen-vervangen-door-led/#gu10" },
+  { code: "GU5.3", wat: "Spot met twee dunne rechte pinnen. Recht eruit trekken. 12 V met een trafo.", href: "/halogeen-vervangen-door-led/#gu53" },
+  { code: "T8", wat: "TL-buis van 26 mm dik, 60 tot 150 cm lang. Meestal met starter.", href: "/tl-vervangen-door-led/" },
+  { code: "T5", wat: "TL-buis van 16 mm dik, zonder starter.", href: "/tl-vervangen-door-led/#t5" },
+  { code: "G23", wat: "PL-S: één dubbele buis op een plastic voet met 2 pinnen.", href: "/pl-lamp-vervangen-door-led/#voet" },
+  { code: "G24d", wat: "PL-C: twee dubbele buizen op een voet met 2 pinnen. Het getal erachter (1, 2, 3) zegt hoe de nokjes staan.", href: "/pl-lamp-vervangen-door-led/#voet" },
+  { code: "2G11", wat: "PL-L: lange platte lamp met 4 pinnen op een rij.", href: "/pl-lamp-vervangen-door-led/#vier-pinnen" },
+  { code: "G4", wat: "Steeklampje met twee dunne rechte pinnen.", href: site.glgBlogHalogeen, extern: true },
+  { code: "G9", wat: "Steeklampje met twee gebogen lusjes.", href: site.glgBlogHalogeen, extern: true },
+  { code: "R7s", wat: "Staaflamp met aan beide kanten een contact.", href: site.glgBlogHalogeen, extern: true },
+  { code: "E27", wat: "Grote schroefdraad van 27 mm.", href: null },
+  { code: "E14", wat: "Kleine schroefdraad van 14 mm.", href: null },
+  { code: "B22", wat: "Insteek met twee nokjes, een kwartslag draaien.", href: null }
+] %}
+<article class="wrap">
+  {{ kruimels(crumbs) }}
+  <header class="art-head">
     <h1>Welke fitting heb ik?</h1>
-    <p>Draai of trek de lamp eruit en kijk naar de voet. Vaak staat de code er ook op. De tekeningen zijn schematisch.</p>
+    <p class="t-lead">Draai of trek de lamp eruit en kijk naar de voet. Vaak staat de code er ook op.</p>
   </header>
-  {% set lijst = [
-    ["E27", "Grote schroefdraad, 27 mm", "Volgt"],
-    ["E14", "Kleine schroefdraad, 14 mm", "Volgt"],
-    ["B22", "Insteek met twee nokjes", "Volgt"],
-    ["GU10", "Spot, dikke pinnen met knopjes, 230 V", "/halogeen-vervangen-door-led/#gu10"],
-    ["GU5.3", "Spot, dunne pinnen, 12 V", "/halogeen-vervangen-door-led/#gu53"],
-    ["G4", "Steeklampje, rechte pinnen", site.glgBlogHalogeen],
-    ["G9", "Steeklampje, gebogen pinnen", site.glgBlogHalogeen],
-    ["R7s", "Staaflamp, aan beide kanten een contact", site.glgBlogHalogeen],
-    ["T8", "TL-buis, 26 mm dik", "/tl-vervangen-door-led/"],
-    ["T5", "TL-buis, 16 mm dik", "/tl-vervangen-door-led/#t5"],
-    ["G23", "PL-S, 2 pinnen", "/pl-lamp-vervangen-door-led/#voet"],
-    ["G24d", "PL-C, 2 pinnen", "/pl-lamp-vervangen-door-led/#voet"],
-    ["2G11", "PL-L, 4 pinnen", "/pl-lamp-vervangen-door-led/#vier-pinnen"]
-  ] %}
-  <div class="fittings" style="padding-bottom: var(--space-8)">
-    {% for f in lijst %}
-      {% if f[2] == "Volgt" %}<div class="fitting">{{ fitting(f[0]) | safe }}<b>{{ f[0] }}</b><span>{{ f[1] }}</span><span class="tag">Uitleg volgt</span></div>
-      {% else %}<a class="fitting" href="{{ f[2] }}"{% if f[2].startsWith('http') %} rel="noopener"{% endif %}>{{ fitting(f[0]) | safe }}<b>{{ f[0] }}</b><span>{{ f[1] }}</span></a>{% endif %}
-    {% endfor %}
+  <div class="art-hero" style="--pos: 50% 50%">{% foto "lampen", "Een TL-buis, een starter, een PL-lamp en een halogeenspot naast elkaar op een eiken tafel", { eager: true, sizes: "(min-width: 1440px) 1280px, 100vw" } %}</div>
+  <div class="tabel-wrap wide">
+    <table class="tabel">
+      <caption>Fittingen en waar je ze aan herkent</caption>
+      <thead><tr><th scope="col">Code</th><th scope="col">Waar je hem aan herkent</th><th scope="col">Uitleg</th></tr></thead>
+      <tbody>
+        {%- for f in lijst %}
+        <tr id="{{ f.code | lower | replace('.', '') }}"><td>{{ f.code }}</td><td>{{ f.wat }}</td><td>{% if f.href %}<a class="link" href="{{ f.href }}"{% if f.extern %} rel="noopener"{% endif %}>{% if f.extern %}Blog Gloeilampgoedkoop{% else %}Lees de gids{% endif %}</a>{% else %}<span class="muted">Uitleg volgt</span>{% endif %}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
   </div>
-</div>
+</article>
