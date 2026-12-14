@@ -1,8 +1,8 @@
 export default {
   name: "Ledvervanger",
-  // Het eigen domein. Zolang het nog niet live staat, blijft canonical uit (live: false).
-  url: "https://ledvervanger.nl",
-  live: false,
+  // Het eigen domein. www is het hoofdadres; ledvervanger.nl stuurt in Vercel door naar www.
+  url: "https://www.ledvervanger.nl",
+  live: true,
   owner: "Gloeilampgoedkoop",
   ownerUrl: "https://gloeilampgoedkoop.nl",
   parent: "Mercuriushub",

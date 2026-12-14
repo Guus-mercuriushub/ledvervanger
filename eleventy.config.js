@@ -33,7 +33,7 @@ export default function (cfg) {
 
   // JSON-LD voor zoekmachines en AI-antwoorden: organisatie, website, en per pagina artikel, stappen, FAQ en kruimelpad
   cfg.addShortcode("jsonld", (url, title, description, faq, steps, crumbs, ogType, howtoName) => {
-    const base = "https://ledvervanger.nl";
+    const base = "https://www.ledvervanger.nl";
     const org = {
       "@type": "Organization", "@id": `${base}/#organisatie`, name: "Ledvervanger", url: `${base}/`, logo: `${base}/favicon.svg`,
       description: "Uitleg over het vervangen van halogeen-, TL- en PL-lampen door LED. Een initiatief van Gloeilampgoedkoop.",

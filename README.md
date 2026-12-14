@@ -20,7 +20,7 @@ npm run build  # output in _site/
 - `src/js/wijzer.js` (vervangwijzer), `src/js/reken.js` (rekenstappers en schuifregelaar).
 - Foto's: `src/img/<naam>-960|1600|2400.webp`, via shortcode `{% foto "naam", "alt", { sizes } %}`. Ruwe bronnen staan buiten git in `.photo-raw/`.
 - Shoplinks: filter `shop(path, campagne, blok)` voegt UTM toe; altijd `rel="sponsored noopener"`.
-- SEO/GEO: JSON-LD via shortcode `jsonld`, `sitemap.xml`, `robots.txt`, `llms.txt`. Zet `live: true` in `src/_data/site.js` zodra ledvervanger.nl live staat; dan komt de canonical erbij.
+- SEO/GEO: JSON-LD via shortcode `jsonld`, `sitemap.xml`, `robots.txt`, `llms.txt`. Canonical en alle absolute links wijzen naar https://www.ledvervanger.nl (ledvervanger.nl stuurt in Vercel door naar www).
 
 ## Controles
 - tasteskill-gate: `node ~/.claude/skills/design-taste-frontend/scripts/gate.mjs _site/index.html --root _site`
