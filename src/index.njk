@@ -25,7 +25,7 @@ faq:
       <div class="btn-row"><a class="btn btn--primary" href="#wijzer">Vind je LED<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#fittingen">Herken je fitting</a></div>
     </div>
     <div class="hero__stage">
-      {% foto "hero", "Twee handen houden een oude halogeenspot GU10 met glazen reflector en een witte LED-spot GU10 naast elkaar", { eager: true, sizes: "(max-width: 639px) 800px, (min-width: 1440px) 1440px, 100vw", style: "--ly-pos: 50% 46%", extra: 'data-source="shoot" data-subject="een halogeenspot en een LED-spot GU10 in twee handen"' } %}
+      <picture><source media="(min-width: 1000px)" srcset="/img/hero-dicht-960.webp 960w, /img/hero-dicht-1600.webp 1600w" sizes="100vw">{% foto "hero", "Twee handen houden een oude halogeenspot GU10 met glazen reflector en een witte LED-spot GU10 naast elkaar", { eager: true, sizes: "(max-width: 639px) 800px, (min-width: 1440px) 1440px, 100vw", style: "--ly-pos: 50% 46%", extra: 'data-source="shoot" data-subject="een halogeenspot en een LED-spot GU10 in twee handen"' } %}</picture>
     </div>
   </div></div>
 </section>
@@ -36,6 +36,7 @@ faq:
       <h2 id="wijzer-h">Welke LED past in jouw lamp?</h2>
       <p class="t-lead">Kies wat er nu in zit. Je ziet of de LED direct past, wat je armatuur eventueel nodig heeft en wat hij per jaar scheelt.</p>
       <p class="t-small">Stroom eraf voordat je iets losdraait. Twijfel je? Laat een installateur het doen.</p>
+      <div class="wijzer-img">{% foto "hobby", "Hobbyruimte met een werkbank en gereedschapswand onder twee brandende TL-buizen", { sizes: "(min-width: 1024px) 640px, 100vw", cls: "wijzer-img__foto" } %}</div>
     </div>
     <div class="wijzer span-6 start-7" data-wijzer>
       <script type="application/json" id="wijzer-data">{{ lampen | json | safe }}</script>
@@ -194,8 +195,8 @@ faq:
 
 <section class="section statement ground-brand" id="bespaar" data-moment="word-highlight" aria-label="Rekenvoorbeeld">
   <div class="wrap">
-    <p class="t-label">Rekenvoorbeeld uit de garage</p>
     <p class="mo-wh__text">Een TL-buis van 36 watt wordt een LED-buis van 18 watt. Hetzelfde armatuur, dezelfde houders en <strong>de helft</strong> van de stroom. Alleen de starter wissel je mee.</p>
+    <p class="t-label">Rekenvoorbeeld uit de garage</p>
   </div>
 </section>
 
@@ -225,12 +226,12 @@ faq:
   <div class="wrap grid grid--top">
     <div class="span-6 vragen-kop">
       <h2 id="faq-h">Vragen over LED vervangen</h2>
-      <div class="frame frame--photo vragen-img">{% foto "lampen", "Een TL-buis, een starter, een PL-lamp en een halogeenspot naast elkaar op een eiken tafel", { sizes: "(min-width: 1024px) 900px, 100vw", cls: "frame__img" } %}</div>
-    </div>
-    <div class="faq span-6 start-7">
+      <div class="faq">
       {%- for q in faq %}
       <div class="faq__item"><h3>{{ q.v }}</h3><p>{{ q.a }}</p></div>
       {%- endfor %}
+      </div>
     </div>
+    <div class="frame frame--photo span-6 start-7 vragen-img">{% foto "lampen", "Een TL-buis, een starter, een PL-lamp en een halogeenspot naast elkaar op een eiken tafel", { sizes: "(min-width: 1024px) 640px, 100vw", cls: "frame__img" } %}</div>
   </div>
 </section>
