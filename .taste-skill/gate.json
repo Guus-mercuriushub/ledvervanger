@@ -1,30 +1,30 @@
 {
- "start": "2026-12-14T10:33:20.596Z",
+ "start": "2026-12-14T14:16:54.886Z",
  "round": 3,
  "idle": 0,
  "errors": 0,
  "status": "open",
  "history": [
   {
-   "at": "2026-12-14T13:25:16.200Z",
+   "at": "2026-12-14T14:19:09.377Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 51,
+   "fails": 7,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-14T13:28:05.677Z",
+   "at": "2026-12-14T14:21:37.976Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 26,
+   "fails": 7,
    "round": 2,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-14T13:33:15.341Z",
+   "at": "2026-12-14T14:24:21.866Z",
    "mode": "manual",
    "status": "open",
    "fails": 6,
@@ -36,21 +36,21 @@
  "max": 3,
  "marker": {
   "page": "_site/index.html",
-  "dir": "C:\\Users\\GuusMercuriushub\\Projects\\ledvervanger",
-  "kind": "product",
-  "start": "2026-12-14T10:33:20.596Z",
-  "by": "start.mjs",
   "url": null,
   "root": "_site",
-  "category": "LED-vervangers voor oude lampen",
-  "primary": "Vind je LED"
+  "kind": "product",
+  "category": "LED-vervangers voor halogeen, TL en PL",
+  "primary": "Vind je LED",
+  "rounds": 3,
+  "start": "2026-12-14T14:16:54.886Z",
+  "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "65e80a1c26b4e512:000c2bc0",
+ "roundKey": "9d718d31cefb5cff:000c2bc0",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "65e80a1c26b4e512",
+ "fp": "9d718d31cefb5cff",
  "page": "_site/index.html",
  "found": {
   "fails": [
@@ -233,8 +233,8 @@
    },
    {
     "check": "copy-headings",
-    "where": "h2#verg-h \"Wat een halogeenspot per jaar kost\"",
-    "msg": "\"Wat een halogeenspot per jaar kost\" names no product, part, place or section (the one brand line a page may have)",
+    "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > h3 \"Stroom eraf, oude buis eruit\"",
+    "msg": "\"Stroom eraf, oude buis eruit\" names no product, part, place or section (the one brand line a page may have)",
     "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
      1440
@@ -253,9 +253,19 @@
     "from": "consistency"
    },
    {
+    "check": "section-gaps",
+    "where": "section#vragen / footer#contact",
+    "msg": "uneven space at the edge of a band: 72px outside its edge, 112px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "photo-set",
     "where": "div.wrap > div.closing__cta.close--photo > div.close__media > img \"woonkamer-1600.webp\"",
-    "msg": "7 photographs in more than one look: lightness from 0.23 to 0.65; saturation from 0.19 to 0.55; the odd one out is woonkamer-1600.webp",
+    "msg": "7 photographs in more than one look: lightness from 0.23 to 0.65; saturation from 0.19 to 0.54; the odd one out is woonkamer-1600.webp",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      1440
@@ -264,7 +274,7 @@
    },
    {
     "check": "nav-labels",
-    "where": "header.nav > div.wrap.nav__bar > a.skip-link \"Naar de inhoud\"",
+    "where": "header.nav.nav--tone > div.wrap.nav__bar > a.skip-link \"Naar de inhoud\"",
     "msg": "\"Naar de inhoud\" opens a section headed \"LED voor je oude halogeen-, TL- of PL-lamp\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
@@ -274,18 +284,17 @@
    },
    {
     "check": "label-centre",
-    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Vind je LED\"",
+    "where": "header.nav.nav--tone > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Vind je LED\"",
     "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
     "fix": "centre the label in its button, or fill the empty side with an icon",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
    {
     "check": "action-repeat",
-    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"vind je led\"",
+    "where": "header.nav.nav--tone > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"vind je led\"",
     "msg": "\"vind je led\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
     "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
     "widths": [
@@ -300,16 +309,6 @@
     "fix": "start the text on the container's left, or on the one split line every split shares",
     "widths": [
      1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "nav",
-    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
-    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
-    "fix": "start the nav's first item and end its last on the content's two edges",
-    "widths": [
-     390
     ],
     "from": "consistency"
    },
@@ -356,7 +355,7 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 130,
+   "consistency": 129,
    "layout": 4
   }
  },
@@ -480,6 +479,6 @@
   }
  ],
  "warnCount": 18,
- "at": "2026-12-14T13:33:15.342Z",
+ "at": "2026-12-14T14:24:21.867Z",
  "openTold": true
 }

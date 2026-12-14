@@ -1,20 +1,22 @@
-# ledvervanger.nl, huisstijl (v2, december 2026)
+# ledvervanger.nl, huisstijl (v3, december 2026)
 
-Vervangt de eerdere teal/Archivo-stijl volledig. Bron van waarheid voor kleuren en fonts: de `:root`-tokens bovenaan `src/css/site.css`.
+Vervangt de blauwe v2-stijl (lichtblauw en petrol, ringlogo) volledig. Bron van waarheid voor kleuren en fonts: de `:root`-tokens bovenaan `src/css/site.css`.
 
 ## Idee
-Een rustige werkplaatsgids in het blauwe uur: koel licht blauw als grond, warm lamplicht in de foto's, één diep petrol als actiekleur. Geen schaduwen, geen gradients, geen glans. De vervangwijzer is het middelpunt van de site.
+Nacht, wit en limoen. De nacht waarin je het licht aanknipt, wit papier voor het lezen en een limoen vonk op het moment dat de LED aangaat. Twee tegenpolen (nacht en wit) en één accent (limoen). Geen schaduwen, geen gradients, geen glans. De vervangwijzer is het middelpunt van de site.
 
 ## Kleur
 | Token | Waarde | Gebruik |
 |---|---|---|
-| `--p-bg` | `#c3d7e5` | paginagrond |
-| `--p-surface` | `#d0e0eb` | kaarten, wijzer, velden |
-| `--p-ink` | `#141414` | tekst, koppen |
-| `--p-muted` | `#4a5068` | labels en bijschriften (niet voor lopende tekst) |
-| `--p-accent` / `--p-action` | `#0f5257` | knoppen, accenten, merkband |
-| `--p-paper` | `#ffffff` | alleen achter de packshots van de winkel |
+| `--p-bg` | `#ffffff` | paginagrond |
+| `--p-surface` | `#f1f3f5` | kaarten, wijzer, velden |
+| `--p-ink` | `#0f1720` | tekst, koppen, knoppen op wit |
+| `--p-muted` | `#4a5562` | labels en bijschriften |
+| `--p-inv-bg` | `#0f1720` | nacht: nav, hero, merkband, footer |
+| `--p-lime` | `#c8f04d` | accent: knoppen op nacht, bliksem, gemarkeerd woord, balken |
+| `--p-lime-deep` | `#3d5a00` | limoen als tekst of lijn op wit (contrast) |
 
+Regels: limoen nooit als tekstkleur op wit (te licht, gebruik `--accent-text`), en niet als groot vlak. Op nacht is limoen het accent, op wit is nacht de actiekleur.
 Nooit: GLG-oranje of -blauw, violet, gradients, schaduwen onder kaarten.
 
 ## Typografie
@@ -23,12 +25,15 @@ Nooit: GLG-oranje of -blauw, violet, gradients, schaduwen onder kaarten.
 - Geen eyebrows, geen kapitalen met spatiëring, geen cursief woord in een kop.
 
 ## Logo
-Een ring met een gevulde stip: een inbouwspot van onderaf gezien. Ring in tekstkleur, stip in petrol, woordmerk "ledvervanger" in Mona Sans 500, 112% breed. Favicon: petrol vierkant met lichtblauwe ring en witte stip (`src/favicon.svg`).
+Een abstracte bliksem uit twee schuine, afgeronde parallellogrammen: de bovenste in wit (of nacht op wit), de onderste in limoen, iets naar rechts verschoven. Woordmerk "LEDvervanger.nl" in Mona Sans 600, 108% breed, met ".nl" in limoen (op wit: `#3d5a00`).
+- In de site: `src/_includes/logo.njk` (inline SVG, kleurt mee met de grond).
+- Losse bestanden in `src/merk/`: `beeldmerk.svg` (op nacht), `beeldmerk-los.svg` (transparant, voor wit), `beeldmerk-512.png`, `logo-donker.svg` en `logo-licht.svg` (met tekst; tekst valt buiten de site terug op Helvetica/Arial, zet hem om naar paden voor drukwerk).
+- Favicon: de bliksem op een nachtvierkant (`src/favicon.svg`, `src/apple-touch-icon.png`).
 
 ## Vorm en ritme
 - Hoeken zacht (`data-radius="soft"`), knoppen met pijl (`data-buttons="arrow"`).
 - Eén sectie per scherm; de hero staat alleen op het eerste scherm.
-- Ritme: lichtblauwe grond, één petrol merkband (de besparingszin), foto's als contrast.
+- Ritme: nacht bovenin (nav en hero), witte secties, één nachtband met het limoen woord (de besparingszin), nacht in de afsluiting.
 - Navigatie: kaartenmenu onder "Vervangen". Afsluiting: foto-slot met kolommen eronder.
 
 ## Beeld

@@ -1,11 +1,11 @@
 {
  "page": "_site/index.html",
- "dir": "C:\\Users\\GuusMercuriushub\\Projects\\ledvervanger",
- "kind": "product",
- "start": "2026-12-14T10:33:20.596Z",
- "by": "start.mjs",
  "url": null,
  "root": "_site",
- "category": "LED-vervangers voor oude lampen",
- "primary": "Vind je LED"
+ "kind": "product",
+ "category": "LED-vervangers voor halogeen, TL en PL",
+ "primary": "Vind je LED",
+ "rounds": 3,
+ "start": "2026-12-14T14:16:54.886Z",
+ "by": "gate.mjs --start"
 }
