@@ -3,6 +3,8 @@ export default {
   // Het eigen domein. www is het hoofdadres; ledvervanger.nl stuurt in Vercel door naar www.
   url: "https://www.ledvervanger.nl",
   live: true,
+  // Supabase: backend voor de metingen (tabel public.events). De publishable key mag in de pagina; de tabel laat alleen toevoegen toe.
+  supabase: { url: "https://nsmlavwfthnaclusuqpq.supabase.co", key: "sb_publishable_wepdoFpYSEa7_XtF_b9I7A_5napMVAh" },
   owner: "Gloeilampgoedkoop",
   ownerUrl: "https://gloeilampgoedkoop.nl",
   parent: "Mercuriushub",

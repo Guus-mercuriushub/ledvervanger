@@ -30,6 +30,7 @@ if (root) {
   // stap 1: soort lamp
   root.querySelectorAll('input[name="type"]').forEach((r) => r.addEventListener('change', () => {
     st.type = r.value; st.optie = null; st.starter = null;
+    window.lvTrack?.('wijzer_type', { type: st.type });
     const groep = data[st.type];
     $('[data-vraag]').textContent = groep.vraag;
     const box = $('[data-opties]');
@@ -48,6 +49,7 @@ if (root) {
   // stap 2: maat, en bij een T8 de starter
   function kiesOptie(o) {
     st.optie = o;
+    window.lvTrack?.('wijzer_optie', { type: st.type, optie: o.id });
     if (st.type === 'tl' && o.starter && o.nieuwW) {
       $('[data-starter]').hidden = false;
       focusFirst($('[data-starter]'));
@@ -111,6 +113,7 @@ if (root) {
       link.firstChild.textContent = r.geen ? 'Bekijk het aanbod' : st.type === 'tl' ? 'Bekijk de LED-buis' : st.type === 'pl' ? 'Bekijk de LED-PL' : 'Bekijk de LED-spot';
     }
     $('[data-gids]').href = GIDS[st.type];
+    window.lvTrack?.('wijzer_uitkomst', { type: st.type, optie: o.id, starter: st.starter, oordeel: r.ok ? 'past' : r.geen ? 'geen' : r.blog ? 'blog' : 'aanpassen', product: r.blog ? 'blog' : (productVoor(o)?.naam || null) });
     show('uitkomst');
     $('[data-titel]').setAttribute('tabindex', '-1');
     $('[data-titel]').focus({ preventScroll: true });
@@ -123,6 +126,7 @@ if (root) {
 
   // terug en opnieuw
   root.querySelectorAll('[data-terug], [data-opnieuw]').forEach((b) => b.addEventListener('click', () => {
+    window.lvTrack?.('wijzer_opnieuw', { vanaf: st.type });
     root.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; });
     st.type = st.optie = st.starter = null;
     show('type'); focusFirst(steps.type);

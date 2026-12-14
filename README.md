@@ -25,3 +25,10 @@ npm run build  # output in _site/
 ## Controles
 - tasteskill-gate: `node ~/.claude/skills/design-taste-frontend/scripts/gate.mjs _site/index.html --root _site`
 - Hallmark: `sloplint.mjs _site/index.html src/css/site.css --genre editorial`
+
+## Metingen (Supabase)
+- Project `ledvervanger` (ref `nsmlavwfthnaclusuqpq`, Frankfurt) in de organisatie Mercuriushub.
+- `src/js/track.js` stuurt gebeurtenissen naar de tabel `public.events`: pageview, wijzer_type, wijzer_optie, wijzer_uitkomst, wijzer_opnieuw, shop_klik, uitgaand, cta_klik, reken, scroll, tijd_op_pagina, fitting_bekeken. Andere scripts melden iets met `window.lvTrack('naam', { ... })`; een nieuwe naam moet ook in de check `event_bekend` van de tabel.
+- Geen cookies, geen IP: een willekeurige sessie-id in sessionStorage. Do Not Track en GPC worden gerespecteerd. Op localhost wordt niets verstuurd, behalve met `?lv-test` in de adresregel.
+- De site (publishable key) mag alleen toevoegen. Lezen kan alleen in het Supabase-dashboard.
+- Overzichten in het schema `rapport`: `per_dag`, `paginas_30_dagen`, `herkomst_30_dagen`, `wijzer_trechter_30_dagen`, `wijzer_uitkomsten_30_dagen`, `shop_kliks_30_dagen`, `apparaten_30_dagen`, `live`.
