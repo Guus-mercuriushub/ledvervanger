@@ -32,8 +32,9 @@ verwant:
   - { label: "TL-buis vervangen", href: "/tl-vervangen-door-led/", foto: "tl-led-aan", line: "Met of zonder starter" }
   - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
   - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "gang", line: "Gang en badkamer: wat zit er meestal?" }
+scripts: ["/js/kaart.js"]
 ---
-{%- from "macros.njk" import product, veilig %}
+{%- from "macros.njk" import kaart, veilig %}
 <div class="art-split">
   <div class="prose">
     <h2 id="pinnen">Tel de pinnen</h2>
@@ -75,7 +76,7 @@ verwant:
   <p>Bij 2G11 staat in de productinfo op welke voorschakelapparaten hij werkt.</p>
 </div>
 <div class="producten wide">
-  {{ product(producten.plS, "pl", "pl-s") }}
-  {{ product(producten.plC, "pl", "pl-c") }}
-  {{ product(producten.plL, "pl", "pl-l") }}
+  {{ kaart(kaarten.sets["g23-9"], "pl", "pl-s", kaarten.datum, "LED PL-S, G23") }}
+  {{ kaart(kaarten.sets["g24d1-13"], "pl", "pl-c", kaarten.datum, "LED PL-C, G24d") }}
+  {{ kaart(kaarten.sets["2g11-18"], "pl", "pl-l", kaarten.datum, "LED PL-L, 2G11") }}
 </div>

@@ -16,7 +16,6 @@ ogType: article
   {%- endif %}
   {%- if kort %}
   <section class="kort" aria-label="Kort antwoord">
-    <p class="t-label">Kort antwoord</p>
     {%- for k in kort %}<p>{{ k | safe }}</p>{% endfor %}
   </section>
   {%- endif %}

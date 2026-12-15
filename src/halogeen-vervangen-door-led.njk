@@ -34,8 +34,9 @@ verwant:
   - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "badkamer", line: "Spots in keuken en badkamer" }
   - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
   - { label: "TL-buis vervangen", href: "/tl-vervangen-door-led/", foto: "tl-led-aan", line: "Met of zonder starter" }
+scripts: ["/js/kaart.js"]
 ---
-{%- from "macros.njk" import product, veilig %}
+{%- from "macros.njk" import kaart, veilig %}
 <div class="art-split">
   <div class="prose">
     <h2 id="herkennen">GU10 of GU5.3?</h2>
@@ -76,6 +77,6 @@ verwant:
   <p>Beide in 50 mm, de maat van een gewone inbouwspot.</p>
 </div>
 <div class="producten wide">
-  {{ product(producten.gu10, "halogeen", "halogeen-gu10") }}
-  {{ product(producten.gu53, "halogeen", "halogeen-gu53") }}
+  {{ kaart(kaarten.sets["gu10"], "halogeen", "halogeen-gu10", kaarten.datum, "LED-spots GU10") }}
+  {{ kaart(kaarten.sets["gu53"], "halogeen", "halogeen-gu53", kaarten.datum, "LED-spots GU5.3") }}
 </div>

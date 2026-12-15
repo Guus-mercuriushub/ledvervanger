@@ -35,8 +35,9 @@ verwant:
   - { label: "PL-lamp vervangen", href: "/pl-lamp-vervangen-door-led/", foto: "pl-c", line: "2 of 4 pinnen, en welke voet je hebt" }
   - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "schuur", line: "Garage, schuur en zolder: wat zit er meestal?" }
   - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+scripts: ["/js/kaart.js"]
 ---
-{%- from "macros.njk" import product, veilig %}
+{%- from "macros.njk" import kaart, veilig %}
 <div class="prose">
   <h2 id="maten">De maten: meet de buis, lees de watt</h2>
   <p>Op het uiteinde van de buis staat het wattage, bijvoorbeeld 36W. Een T8 is 26 mm dik, ongeveer een duim. Een T5 is 16 mm, ongeveer een pink.</p>
@@ -82,6 +83,6 @@ verwant:
   <p>Lichtkleur 830, 840 of 865. De T8-buizen komen met een LED-starter.</p>
 </div>
 <div class="producten wide">
-  {{ product(producten.t8, "tl", "tl-t8") }}
-  {{ product(producten.t5, "tl", "tl-t5") }}
+  {{ kaart(kaarten.sets["t8-120"], "tl", "tl-t8", kaarten.datum, "LED TL-buizen T8, 120 cm") }}
+  {{ kaart(kaarten.sets["t5-115"], "tl", "tl-t5", kaarten.datum, "LED TL-buizen T5, 115 cm") }}
 </div>

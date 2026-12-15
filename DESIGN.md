@@ -16,8 +16,8 @@ Nacht, wit en limoen. De nacht waarin je het licht aanknipt, wit papier voor het
 | `--p-lime` | `#c8f04d` | accent: knoppen op nacht, bliksem, gemarkeerd woord, balken |
 | `--p-lime-deep` | `#3d5a00` | limoen als tekst of lijn op wit (contrast) |
 
-Regels: limoen nooit als tekstkleur op wit (te licht, gebruik `--accent-text`), en niet als groot vlak. Op nacht is limoen het accent, op wit is nacht de actiekleur.
-Nooit: GLG-oranje of -blauw, violet, gradients, schaduwen onder kaarten.
+Regels: limoen nooit als tekstkleur op wit (te licht, gebruik `--accent-text`), en niet als groot vlak. Limoen is de actiekleur op wit en op nacht, met nacht als tekst.
+Kaarten zijn wit, los van de grond door één schaduw in drie lagen (`--shadow-kaart`). Nooit: GLG-oranje of -blauw, violet, gradients, grijze kaarten.
 
 ## Typografie
 - Mona Sans (variabel, zelf gehost), gewicht 400 voor koppen, 500 voor kaartkoppen, 400 voor tekst.
@@ -31,8 +31,9 @@ Een abstracte bliksem uit twee schuine, afgeronde parallellogrammen: de bovenste
 - Favicon: de bliksem op een nachtvierkant (`src/favicon.svg`, `src/apple-touch-icon.png`).
 
 ## Vorm en ritme
-- Hoeken zacht (`data-radius="soft"`), knoppen met pijl (`data-buttons="arrow"`).
-- Eén sectie per scherm; de hero staat alleen op het eerste scherm.
+- Hoeken zacht (`data-radius="soft"`). Knoppen en links zonder pijl; geen bolletjes, pills, eyebrows of gekleurde linkerranden.
+- Secties zo hoog als hun inhoud, met overal dezelfde ruimte ertussen (`--sectie`).
+- De hero staat alleen op het eerste scherm.
 - Ritme: nacht bovenin (nav en hero), witte secties, één nachtband met het limoen woord (de besparingszin), nacht in de afsluiting.
 - Navigatie: kaartenmenu onder "Vervangen". Afsluiting: foto-slot met kolommen eronder.
 

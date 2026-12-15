@@ -15,10 +15,10 @@
 {% endmacro %}
 
 {#- Productkaart: tot drie LED's om doorheen te swipen. set komt uit src/_data/kaarten.js (live prijs en voorraad van GLG). -#}
-{% macro kaart(set, campagne, blok, datum, label) %}
+{% macro kaart(set, campagne, blok, datum, label, plat) %}
 {%- if set and set.items.length %}
 {%- set n = set.items.length %}
-<article class="pkaart" data-kaart aria-roledescription="carrousel" aria-label="{{ label or 'Passende LED' }}">
+<article class="pkaart{% if plat %} pkaart--plat{% endif %}" data-kaart aria-roledescription="carrousel" aria-label="{{ label or 'Passende LED' }}">
   <div class="pkaart__beeld" data-kaart-veeg>
     {%- for p in set.items %}
     <div class="pkaart__foto{% if loop.first %} is-on{% else %} is-na{% endif %}" data-i="{{ loop.index0 }}"{% if not loop.first %} aria-hidden="true"{% endif %}><img src="{{ p.foto }}" alt="{{ p.naam }}" width="240" height="240" loading="lazy" decoding="async" draggable="false"></div>

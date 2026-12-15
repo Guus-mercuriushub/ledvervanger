@@ -5,7 +5,7 @@
 /* ---------------------------------------------------------------- tokens (start.mjs css, swap-pastels + Mona Sans) */
 :root {
   --p-bg: #ffffff; --p-surface: #f1f3f5; --p-ink: #0f1720; --p-muted: #4a5562;
-  --p-accent: #c8f04d; --p-accent-ink: #0f1720; --p-action: #0f1720; --p-action-ink: #ffffff;
+  --p-accent: #c8f04d; --p-accent-ink: #0f1720; --p-action: #c8f04d; --p-action-ink: #0f1720;
   --p-inv-bg: #0f1720; --p-inv-surface: #18222e; --p-inv-ink: #ffffff; --p-inv-muted: #a9b3be;
   --p-inv-accent: #c8f04d; --p-inv-accent-ink: #0f1720; --p-inv-action: #c8f04d; --p-inv-action-ink: #0f1720;
   /* limoen is licht: als tekst of lijn op wit gebruiken we de diepe variant */
@@ -22,7 +22,7 @@
 h1, h2, h3, .t-h1, .t-h2 { font-stretch: var(--display-stretch); text-wrap: balance; }
 html, body { overflow-x: clip; }
 .kop-kaart { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: -0.01em; }
-:where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+:where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 h1 { letter-spacing: var(--display-tracking-xl); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -44,7 +44,7 @@ legend { padding: 0; }
   color: var(--ink); font: 500 var(--t-body)/1 var(--font-text); appearance: none; cursor: pointer;
 }
 .field--inline { display: inline-flex; align-items: center; gap: var(--s-3); font-size: var(--t-small); font-weight: 400; color: var(--muted); white-space: nowrap; }
-:is(.field, .field--inline) select:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+:is(.field, .field--inline) select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* a stepper: minus, the count, plus */
 .stepper { display: inline-flex; align-items: center; gap: var(--s-3); }
@@ -56,7 +56,7 @@ legend { padding: 0; }
 }
 .stepper button:hover { background: color-mix(in oklab, var(--bg) 92%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
 .stepper button:active { transform: scale(.94); }
-.stepper button:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.stepper button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .stepper output { min-width: 2.5ch; text-align: center; font: 500 var(--t-lead)/1 var(--font-text); font-variant-numeric: tabular-nums; }
 
 /* ---------------------------------------------------------------- the vervangwijzer */
@@ -93,7 +93,7 @@ legend { padding: 0; }
   background: none; border: 0; border-radius: inherit; cursor: pointer;
 }
 .opt input { border-radius: var(--r-btn); }
-.choice input:focus-visible, .opt input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.choice input:focus-visible, .opt input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .choice__img { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
 .choice__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease); }
 .choice__name { padding: var(--s-4) var(--s-4) 0; font-weight: 500; font-size: var(--t-card); }
@@ -118,7 +118,7 @@ legend { padding: 0; }
   text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
 }
 .wijzer__back:hover { color: var(--ink); text-decoration-color: currentColor; }
-.wijzer__back:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.wijzer__back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .result { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s-6); align-items: start; }
 .result__main { display: grid; gap: var(--s-4); align-content: start; }
@@ -171,7 +171,7 @@ legend { padding: 0; }
 .range__top { display: flex; justify-content: space-between; font-size: var(--t-small); font-weight: 500; }
 .range__top output { font-variant-numeric: tabular-nums; }
 .range input { display: block; width: 100%; margin: 0; accent-color: var(--ink); height: var(--btn-h); cursor: pointer; }
-.range input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.range input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .bars { display: grid; gap: var(--s-4); margin: 0; }
 .bar { display: grid; gap: var(--s-2); }
 .bar dt { font-size: var(--t-small); color: var(--muted); }
@@ -358,7 +358,6 @@ legend { padding: 0; }
 
 /* ---------------------------------------------------------------- secties met productkaarten groeien mee met hun inhoud
    (de rest van de pagina houdt het ritme van één scherm per sectie) */
-main > #wijzer, main > #fittingen, main > #plekken { height: auto; min-height: 100vh; min-height: 100svh; }
 #fittingen .grid.fill, #plekken .grid.fill { flex: none; }
 /* de wijzer zonder lege vlakte: hij is zo hoog als de stap die je ziet */
 .wijzer { min-height: 0; }
@@ -371,9 +370,6 @@ main > #wijzer, main > #fittingen, main > #plekken { height: auto; min-height: 1
 /* fittingen: rechts de kaart van de fitting die je aanwijst */
 .fit-kaarten { display: grid; justify-items: stretch; align-content: start; }
 .fit-kaart[hidden] { display: none; }
-/* per plek: de rekenkaart en daaronder de passende LED */
-.plek-kolom { display: grid; gap: var(--s-5); align-content: start; justify-items: stretch; }
-.plek-kolom .pkaart { max-width: none; }
 .plekken .plek__img { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
 .faq__item .link { display: inline-block; margin-top: var(--s-2); }
 #vergelijk .btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
@@ -398,3 +394,67 @@ main > #wijzer, main > #fittingen, main > #plekken { height: auto; min-height: 1
   .hero--product .hero__head > .hero__trust { grid-column: 7 / -1; }
 }
 @media (max-width: 1023px) { .hero__head > .hero__trust { grid-column: 1 / -1; } }
+
+
+/* ================================================================ sitebreed: één ritme, witte kaarten, geen AI-patronen (dec 2026)
+   - secties zo hoog als hun inhoud, met overal dezelfde ruimte ertussen (64 + 64 op desktop, 48 + 48 op de telefoon)
+   - kaarten wit op wit, los door een schaduw in drie lagen, zoals de productkaart
+   - geen pijlen achter knoppen en links, geen bolletjes, pills, eyebrows of gekleurde linkerranden
+   - de primaire knop is limoen met nacht-tekst, op wit en op nacht */
+:root { --shadow-kaart: 0 1px 2px rgba(15, 23, 32, .06), 0 6px 16px -4px rgba(15, 23, 32, .08), 0 24px 48px -12px rgba(15, 23, 32, .14); --sectie: var(--s-9); }
+@media (max-width: 639px) { :root { --sectie: var(--s-8); } }
+main > :is(section, .section):not(.hero) { height: auto; min-height: 0; padding: var(--sectie) 0 calc(var(--sectie) + var(--bar)); scroll-margin-top: var(--nav); }
+main > :is(section, .section):not(.hero) > :is(.wrap, .container) { height: auto; }
+main > :is(section, .section):not(.hero) > .wrap > .fill, main > :is(section, .section) .grid.fill { flex: none; }
+/* twee witte secties na elkaar delen hun ruimte: alleen de onderkant van de eerste telt */
+main > :is(section, .section):not(.hero, .ground-brand, .ground-inverse) + :is(section, .section):not(.hero, .ground-brand, .ground-inverse) { padding-top: 0; }
+footer.closing { height: auto; padding-top: var(--sectie); }
+.section-head { margin-bottom: var(--s-7); }
+@media (max-width: 639px) { .section-head { margin-bottom: var(--s-6); } }
+
+/* knoppen en links zonder pijl */
+.link::after { content: none; }
+:is(.btn--primary, .btn--secondary)::after { content: none; }
+.btn--primary { background: var(--action); color: var(--action-ink); }
+
+/* geen pills, bolletjes of eyebrows */
+.result__tag { height: auto; padding: 0; border-radius: 0; background: none !important; color: var(--accent-text); font-size: var(--t-small); }
+.result__tag::before { content: none; }
+.result__tag[data-ok="half"], .result__tag[data-ok="0"] { color: var(--muted); }
+[data-peek-to] .rows__name::after { content: none; display: none; }
+
+/* witte kaarten met schaduw in plaats van grijze vlakken */
+.wijzer { background: var(--p-bg); box-shadow: var(--shadow-kaart); border-radius: var(--r-md); }
+.result__anders { background: var(--p-surface); }
+.kort { background: var(--p-bg); box-shadow: var(--shadow-kaart); border-radius: var(--r-md); max-width: 720px; }
+.let-op { border-left: 0; border-radius: var(--r-md); background: var(--p-surface); padding: var(--s-5); }
+.plek { background: var(--p-bg); box-shadow: var(--shadow-kaart); border-radius: var(--r-md); }
+.plek__img { border-radius: 0; }
+.plek__product { padding: var(--s-5); border-top: 1px solid var(--line); }
+.pkaart--plat { max-width: none; padding: 0; box-shadow: none; border-radius: 0; background: none; }
+.pkaart--plat .pkaart__beeld { height: 200px; }
+@media (hover: hover) and (pointer: fine) { .plek:hover .plek__img img { transform: none; } }
+
+/* de stappen: drie foto's naast elkaar, geen vastgezet scrolmoment */
+.stap-rij { list-style: none; margin: 0; padding: 0; row-gap: var(--s-7); }
+.stap-rij li { display: grid; gap: var(--s-3); align-content: start; }
+.stap-rij__foto { aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; margin-bottom: var(--s-2); }
+.stap-rij__foto img { width: 100%; height: 100%; object-fit: cover; }
+.stap-rij p { color: var(--muted); max-width: 44ch; }
+
+/* de besparingszin zonder scrolanimatie: het ene woord dat telt in limoen */
+.statement .mo-wh__text strong { color: var(--p-lime); font-weight: inherit; }
+
+/* gidsen: productkaarten in een rij, de korte samenvatting even breed als de tekst */
+.producten { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--s-6); align-items: start; }
+.producten .pkaart { max-width: none; }
+
+/* kopjes, tekst en beeld op dezelfde lijnen: foto's in een rij krijgen de kaartradius */
+:is(.frame--photo, .verwant__img, .art-hero, .art-split__img, .stap-rij__foto) { border-radius: var(--r-md); }
+
+/* per plek: de knoppen van de drie kaarten op één lijn, onderaan */
+.plek__product { flex: 1 1 auto; display: flex; }
+.pkaart--plat { flex: 1 1 auto; }
+.pkaart--plat .pkaart__acties { margin-top: auto; padding-top: var(--s-3); }
+/* overzicht van de gidsen: vier naast elkaar op desktop, geen losse kaart op een eigen rij */
+.hub-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }

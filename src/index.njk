@@ -3,7 +3,6 @@ layout: base.njk
 title: "LED voor je oude halogeen-, TL- of PL-lamp | Ledvervanger"
 ogTitle: "Ledvervanger: welke LED past in je oude lamp"
 description: "Kies je halogeenspot, TL-buis of PL-lamp en zie of de LED direct past, wat je armatuur nodig heeft en wat hij per jaar scheelt."
-moments: ["word-highlight", "pinned-chapters"]
 scripts: ["/js/kaart.js", "/js/wijzer.js", "/js/reken.js"]
 faq:
   - v: "Past een LED-buis in mijn oude TL-armatuur?"
@@ -29,7 +28,7 @@ faq:
         <h1 id="hero-h">LED voor je oude halogeen-, TL- of PL-lamp</h1>
         <p class="hero__lead">Kies wat er nu in zit en zie of de LED direct past. Een halogeenspot van 50 W wordt een LED-spot van 5 W.</p>
       </div>
-      <div class="btn-row"><a class="btn btn--primary" href="#wijzer">Vind je LED<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#fittingen">Herken je fitting</a></div>
+      <div class="btn-row"><a class="btn btn--primary" href="#wijzer">Vind je LED</a><a class="btn btn--secondary" href="#fittingen">Herken je fitting</a></div>
       <ul class="hero__trust" aria-label="Zo werkt Ledvervanger">
         <li>Geen account en geen cookies</li>
         <li>Elke berekening met zichtbare aannames</li>
@@ -107,7 +106,7 @@ faq:
             <div data-kaart-plek></div>
             <div class="result__anders" data-anders hidden>
               <p class="result__product" data-product></p>
-              <a class="btn btn--primary" data-shoplink href="{{ 'led-tl.html' | shop('vervangwijzer', 'wijzer-aanbod') }}" rel="sponsored noopener">Bekijk het aanbod<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+              <a class="btn btn--primary" data-shoplink href="{{ 'led-tl.html' | shop('vervangwijzer', 'wijzer-aanbod') }}" rel="sponsored noopener">Bekijk het aanbod</a>
             </div>
             {%- for id, set in kaarten.sets %}
             <template data-kaart-set="{{ id }}">{{ macros.kaart(set, "vervangwijzer", "wijzer-" ~ id, kaarten.datum, "Passende LED's voor je lamp") }}</template>
@@ -160,8 +159,7 @@ faq:
         { id: "badkamer", naam: "Badkamer", foto: "badkamer", alt: "Badkamer met inbouwspots in het plafond boven een inloopdouche", n: 4, wat: "spot GU10 in het plafond", oud: 50, nieuw: 5, set: "gu10" }
       ] %}
       {%- for p in plekken %}
-      <div class="plek-kolom span-4">
-      <article class="plek card" data-reken data-oud="{{ p.oud }}" data-nieuw="{{ p.nieuw }}">
+      <article class="plek card span-4" data-reken data-oud="{{ p.oud }}" data-nieuw="{{ p.nieuw }}">
         <div class="plek__img">{% foto p.foto, p.alt, { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}</div>
         <div class="plek__body">
           <h3 class="kop-kaart">{{ p.naam }}</h3>
@@ -176,44 +174,42 @@ faq:
             <p class="plek__euro"><span data-euro>€ {{ p.oud | besparing(p.nieuw, p.n) | euro }}</span><span class="t-small muted">per jaar te veel</span></p>
           </div>
         </div>
+        <div class="plek__product">{{ macros.kaart(kaarten.sets[p.set], "home", "plek-" ~ p.id, kaarten.datum, "Passende LED voor de " ~ (p.naam | lower), true) }}</div>
       </article>
-      {{ macros.kaart(kaarten.sets[p.set], "home", "plek-" ~ p.id, kaarten.datum, "Passende LED voor de " ~ (p.naam | lower)) }}
-      </div>
       {%- endfor %}
     </div>
   </div>
 </section>
 
-<section class="section" id="stappen" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="stap-h">
-  <div class="wrap mo-pc__grid">
-    <div class="mo-pc__text">
-      <h2 id="stap-h">Een TL-buis vervangen in drie stappen</h2>
-      <ol class="mo-pc__steps">
-        <li class="mo-pc__step">
-          <h3>Stroom eraf, oude buis eruit</h3>
-          <p>Zet de schakelaar en de groep in de meterkast uit. Draai de buis een kwartslag en laat hem uit de houders zakken.</p>
-          <figure class="mo-pc__visual">{% foto "tl-eruit", "Twee handen draaien een TL-buis uit een armatuur aan het plafond", { sizes: "(min-width: 1024px) 640px, 100vw", widths: [960, 1600], w: 1856, h: 2304 } %}</figure>
-        </li>
-        <li class="mo-pc__step">
-          <h3>Starter eruit, LED-starter erin</h3>
-          <p>Draai de oude starter linksom los. De LED-starter die bij de buis zit, gaat op dezelfde plek erin.</p>
-          <figure class="mo-pc__visual">{% foto "starter", "Hand draait een starter uit een TL-armatuur", { sizes: "(min-width: 1024px) 640px, 100vw", widths: [960, 1600], w: 1856, h: 2304 } %}</figure>
-        </li>
-        <li class="mo-pc__step">
-          <h3>LED-buis erin en aan</h3>
-          <p>Zet de buis in de houders, draai een kwartslag en zet de stroom erop. Het armatuur blijft zoals het was.</p>
-          <figure class="mo-pc__visual">{% foto "tl-led-aan", "Brandende LED-buis in een armatuur aan een betonnen plafond", { sizes: "(min-width: 1024px) 640px, 100vw", widths: [960, 1600], w: 1856, h: 2304 } %}</figure>
-        </li>
-      </ol>
+<section class="section" id="stappen" aria-labelledby="stap-h">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div><h2 id="stap-h">Een TL-buis vervangen in drie stappen</h2><p>Zet de stroom eraf voordat je begint. Het armatuur blijft zoals het was.</p></div>
+      <a class="link" href="/tl-vervangen-door-led/">Lees de hele gids</a>
     </div>
-    <div class="mo-pc__visuals frame"></div>
+    <ol class="grid stap-rij">
+      <li class="span-4">
+        <div class="stap-rij__foto">{% foto "tl-eruit", "Twee handen draaien een TL-buis uit een armatuur aan het plafond", { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}</div>
+        <h3 class="kop-kaart">Stroom eraf, oude buis eruit</h3>
+        <p>Zet de schakelaar en de groep in de meterkast uit. Draai de buis een kwartslag en laat hem uit de houders zakken.</p>
+      </li>
+      <li class="span-4">
+        <div class="stap-rij__foto">{% foto "starter", "Hand draait een starter uit een TL-armatuur", { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}</div>
+        <h3 class="kop-kaart">Starter eruit, LED-starter erin</h3>
+        <p>Draai de oude starter linksom los. De LED-starter die bij de buis zit, gaat op dezelfde plek erin.</p>
+      </li>
+      <li class="span-4">
+        <div class="stap-rij__foto">{% foto "tl-led-aan", "Brandende LED-buis in een armatuur aan een betonnen plafond", { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}</div>
+        <h3 class="kop-kaart">LED-buis erin en aan</h3>
+        <p>Zet de buis in de houders, draai een kwartslag en zet de stroom erop. Het armatuur blijft zoals het was.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section class="section statement ground-brand" id="bespaar" data-moment="word-highlight" aria-label="Rekenvoorbeeld">
+<section class="section statement ground-brand" id="bespaar" aria-label="Rekenvoorbeeld uit de garage">
   <div class="wrap">
     <p class="mo-wh__text">Een TL-buis van 36 watt wordt een LED-buis van 18 watt. Hetzelfde armatuur, dezelfde houders en <strong>de helft</strong> van de stroom. Alleen de starter wissel je mee.</p>
-    <p class="t-label">Rekenvoorbeeld uit de garage</p>
   </div>
 </section>
 
