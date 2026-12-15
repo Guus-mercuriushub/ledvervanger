@@ -1,0 +1,78 @@
+---
+layout: article.njk
+permalink: /gloeilamp/
+cluster: gloeilamp
+paginatype: uitleg
+keyword: "gloeilamp"
+updated: "2026-12-15"
+title: "Gloeilamp: fitting, vorm en wattage kiezen | Ledvervanger"
+description: "Welke gloeilamp past in je lamp? Kies op fitting (E27, E14, B22d), vorm en wattage. Met wat een gloeilamp per jaar aan stroom kost, naast de LED."
+h1: "Gloeilamp: zo kies je de juiste"
+lead: "Een gloeilamp kies je op drie dingen: de fitting, de vorm en het wattage. Hieronder zie je wat er te koop is en wat elk wattage per jaar aan stroom kost."
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "Gloeilamp", href: "/gloeilamp-vervangen-door-led/" }, { name: "Gloeilamp", href: "/gloeilamp/" }]
+kort:
+  - "<strong>Fitting:</strong> E27 is de grote schroefdraad, E14 de kleine en B22d heeft twee nokjes. De fitting van de nieuwe lamp moet gelijk zijn."
+  - "<strong>Vorm:</strong> standaardlamp, kogellamp, kaarslamp, globelamp of kooldraadlamp. Kies dezelfde vorm als je oude lamp."
+  - "<strong>Wattage:</strong> staat op het glas of op de voet. Ga niet boven het maximale wattage van je armatuur."
+faq:
+  - v: "Wat is een gloeilamp?"
+    a: "Een gloeilamp is een lamp met een dunne draad in het glas. Door die draad loopt stroom, de draad wordt heet en geeft licht. Daarom wordt een gloeilamp ook zelf heet: laat hem eerst afkoelen voordat je hem uit de fitting draait."
+  - v: "Welke gloeilamp past in mijn lamp?"
+    a: "Kijk naar de voet van je oude lamp: de fitting (E27, E14 of B22d) moet gelijk zijn. Kies dan dezelfde vorm, zodat hij in de kap of het armatuur past, en hetzelfde wattage. Staat het wattage er niet meer op, kijk dan in de handleiding."
+  - v: "Kan ik nog gloeilampen kopen?"
+    a: "Ja. Gloeilampgoedkoop verkoopt gloeilampen met een E27-, E14- en B22d-fitting, als standaardlamp, kogellamp, kaarslamp, globelamp en kooldraadlamp. Bij elke gloeilamp staat het wattage in de naam. Je kiest de vorm en de fitting en bestelt de lamp in de webshop."
+  - v: "Wat kost een gloeilamp per jaar aan stroom?"
+    a: "Dat hangt af van het wattage en de uren. Bij 3 uur per dag en € 0,30 per kWh kost een gloeilamp van 40 W € 13,14 per jaar aan stroom. Een LED-filamentlamp van 4 W, die hem volgens Gloeilampgoedkoop vervangt, kost € 1,31 per jaar."
+  - v: "Mag ik een gloeilamp met meer watt in mijn lamp draaien?"
+    a: "Nee, blijf onder het maximale wattage van de lamp of het armatuur. Dat maximum staat op het armatuur zelf of in de handleiding. Weet je het maximum niet, kies dan het wattage van je oude lamp. Staat dat er niet meer op, vraag dan de fabrikant van het armatuur."
+verwant:
+  - { label: "LED-filamentlamp", href: "/led-filament-lamp/", foto: "gloeilamp-filament", line: "Dezelfde vorm als je gloeilamp, op LED" }
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+  - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "woonkamer", line: "Wat je lampen per plek kosten" }
+scripts: ["/js/reken.js"]
+---
+{%- from "macros.njk" import vergelijk as vergelijkBlok, veilig %}
+<section class="prose" aria-labelledby="fitting-h">
+  <h2 id="fitting-h">Welke fitting heeft je gloeilamp?</h2>
+  <p>Draai de lamp eruit en kijk naar de voet. Het getal achter de E is de dikte van de schroefdraad in millimeter.</p>
+  <ul>
+    <li><strong>E27, grote fitting:</strong> de gewone schroefdraad van de meeste plafond- en hanglampen.</li>
+    <li><strong>E14, kleine fitting:</strong> een dunne schroefdraad, vaak bij kaarslampen en kogellampen in kroonluchters en wandlampen.</li>
+    <li><strong>B22d, bajonetfitting:</strong> geen schroefdraad maar twee nokjes. Je drukt en draait.</li>
+  </ul>
+  <p><a class="link" href="/fittingen/">Meer over fittingen herkennen</a></p>
+</section>
+
+<section class="prose" aria-labelledby="vorm-h">
+  <h2 id="vorm-h">Welke vormen en wattages zijn er?</h2>
+  <p>Gloeilampgoedkoop heeft de gloeilamp in vijf vormen. Het wattage staat bij elke lamp in de naam. Een gloeilamp koop je bij de vorm van je oude lamp.</p>
+  <table>
+    <thead><tr><th scope="col">Vorm</th><th scope="col">Fitting</th><th scope="col">Wattages</th><th scope="col">Bekijk</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Standaardlamp, helder</th><td>E27 en B22d</td><td>E27 van 15 tot 200 W, B22d van 15 tot 100 W</td><td><a class="link" href="{{ 'gloeilampen/standaardlampen.html' | shop('gloeilamp', 'tabel-standaard') }}" rel="sponsored noopener">Bekijk de standaardlampen</a></td></tr>
+      <tr><th scope="row">Kaarslamp</th><td>E14 en E27</td><td>E14 van 15 tot 60 W, E27 van 25 en 40 W</td><td><a class="link" href="{{ 'gloeilampen/kaarslampen.html' | shop('gloeilamp', 'tabel-kaars') }}" rel="sponsored noopener">Bekijk de kaarslampen</a></td></tr>
+      <tr><th scope="row">Kogellamp</th><td>E27 en E14</td><td>10, 15, 25, 40 en 60 W</td><td><a class="link" href="{{ 'gloeilampen/kogellampen.html' | shop('gloeilamp', 'tabel-kogel') }}" rel="sponsored noopener">Bekijk de kogellampen</a></td></tr>
+      <tr><th scope="row">Globelamp</th><td>E27</td><td>25, 40 en 100 W</td><td><a class="link" href="{{ 'gloeilampen/globelampen.html' | shop('gloeilamp', 'tabel-globe') }}" rel="sponsored noopener">Bekijk de globelampen</a></td></tr>
+      <tr><th scope="row">Kooldraadlamp</th><td>E27 en E14</td><td>25, 40 en 60 W</td><td><a class="link" href="{{ 'gloeilampen/kooldraadlampen.html' | shop('gloeilamp', 'tabel-kooldraad') }}" rel="sponsored noopener">Bekijk de kooldraadlampen</a></td></tr>
+    </tbody>
+  </table>
+  <p class="t-small muted">Wattages uit de productnamen van Gloeilampgoedkoop, 15 december 2026. Standaardlampen en kaarslampen zijn er in helder en mat, kogellampen ook. Niet elk wattage is er in elke uitvoering.</p>
+</section>
+
+<section class="prose" aria-labelledby="naast-h">
+  <h2 id="naast-h">Wat kost een gloeilamp per jaar aan stroom?</h2>
+  <p>Links de gloeilamp, rechts de LED-filamentlamp met dezelfde fitting en vorm. Schuif met de uren en zie wat elk per jaar aan stroom kost. Bij een gloeilamp van 75 W is het verschil het grootst.</p>
+</section>
+{{ vergelijkBlok(vergelijk.paren["e27-75"], "gloeilamp", "gloeilamp-e27-75", vergelijk.datum) }}
+{{ vergelijkBlok(vergelijk.paren["e14k-25"], "gloeilamp", "gloeilamp-e14k-25", vergelijk.datum) }}
+
+<section class="prose" aria-labelledby="veilig-h">
+  <h2 id="veilig-h">Waar let je op bij het wisselen?</h2>
+  {{ veilig("Eerst uitschakelen.", "Zet de lamp uit en laat de gloeilamp afkoelen. Hij wordt heet.") }}
+  <ul>
+    <li><strong>Controleer de spanning.</strong> Lampen van 12, 24, 42 of 130 V horen niet in een gewone fitting op 230 V. De spanning staat bij Gloeilampgoedkoop in de productnaam.</li>
+    <li><strong>Blijf onder het maximale wattage</strong> van je armatuur. Dat staat op het armatuur of in de handleiding.</li>
+    <li><strong>Werk je aan vaste bedrading of aan het armatuur zelf?</strong> Laat dat aan een installateur over.</li>
+  </ul>
+  <p>Wil je ook weten wat een LED met dezelfde fitting en vorm oplevert? Lees <a class="link" href="/gloeilamp-vervangen-door-led/">gloeilamp vervangen door LED</a> of bekijk de <a class="link" href="/led-filament-lamp/">LED-filamentlamp</a>.</p>
+</section>

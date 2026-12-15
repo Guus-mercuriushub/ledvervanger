@@ -22,6 +22,11 @@ Rekenregel voor besparing op deze site: (oud wattage - LED-wattage) x uren per d
 - [Nieuw armatuur of alleen de buis?](https://www.ledvervanger.nl/led-tl-armatuur-of-buis/): wanneer een compleet LED-armatuur slimmer is.
 - [TL-buis weggooien](https://www.ledvervanger.nl/tl-buis-weggooien/): kwik, inzamelpunten en het verbod sinds 24 augustus 2023.
 
+## Gloeilamp
+
+- [Gloeilamp kiezen](https://www.ledvervanger.nl/gloeilamp/): kies op fitting (E27, E14, B22d), vorm en wattage. Wat een gloeilamp per jaar aan stroom kost, naast de LED.
+- [LED-filamentlamp](https://www.ledvervanger.nl/led-filament-lamp/): lijkt op een gloeilamp en past in dezelfde fitting. Welk wattage welke gloeilamp vervangt, volgens Gloeilampgoedkoop.
+
 ## Kiezen
 
 - [Welke fitting heb ik?](https://www.ledvervanger.nl/fittingen/): herken GU10, GU5.3, T8, T5, G23, G24d, 2G11, G4, G9, R7s, E27, E14 en B22.
