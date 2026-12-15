@@ -39,7 +39,10 @@ export default {
   gloeilamp: {
     naam: "gloeilamp",
     hub: { label: "Gloeilamp vervangen door LED", href: "/gloeilamp-vervangen-door-led/" },
-    artikelen: [],
+    artikelen: [
+      { label: "Gloeilamp kiezen", href: "/gloeilamp/", line: "Fitting, vorm en wattage van de gloeilamp", foto: "woonkamer" },
+      { label: "LED-filamentlamp", href: "/led-filament-lamp/", line: "Lijkt op een gloeilamp, past in dezelfde fitting", foto: "gloeilamp-filament" }
+    ],
     footer: []
   }
 };
