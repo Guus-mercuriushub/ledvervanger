@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TL naar LED, scrolly-prototype | Ledvervanger</title>
+<style>
+@font-face { font-family: "Mona Sans"; src: url("mona-sans-latin.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+@property --w { syntax: "<integer>"; inherits: true; initial-value: 18; }
+:root {
+  --p-bg: #ffffff; --p-surface: #f1f3f5; --p-ink: #0f1720; --p-muted: #4a5562;
+  --p-inv-bg: #0f1720; --p-inv-surface: #18222e; --p-inv-ink: #ffffff; --p-inv-muted: #a9b3be;
+  --p-lime: #c8f04d; --p-lime-deep: #3d5a00;
+  --font: "Mona Sans", system-ui, sans-serif;
+  --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --r: 8px; --btn-h: 48px; --gutter: 16px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { font: 400 16px/1.55 var(--font); color: var(--p-ink); background: var(--p-bg); }
+h1, h2, h3 { font-weight: 400; font-stretch: 104%; text-wrap: balance; margin: 0; line-height: 1.04; }
+h1 { font-size: clamp(2.4rem, 8vw, 5.4rem); letter-spacing: -0.04em; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); letter-spacing: -0.03em; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.nacht { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+.muted { color: var(--p-muted); }
+.nacht .muted { color: var(--p-inv-muted); }
+.sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.kop { padding-block: var(--s-7) var(--s-6); }
+.kop h1 { max-inline-size: 11ch; }
+.antwoord { margin-top: var(--s-5); max-inline-size: 52ch; font-size: 1.125rem; }
+
+/* ---- basis: zonder animatie. Alles staat onder elkaar, beide buizen zichtbaar. ---- */
+.spoor { background: var(--p-inv-bg); color: var(--p-inv-ink); padding-block: var(--s-7); }
+.podium { display: grid; gap: var(--s-6); }
+.podium .bord { grid-area: auto; }
+.bord h3 { font-size: .875rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; color: var(--p-inv-muted); margin-bottom: var(--s-2); }
+.buis { display: block; inline-size: 100%; block-size: auto; }
+.buis .glas { fill: #e6ebef; }
+.buis .rand { fill: none; stroke: #5f6c7a; stroke-width: .8; }
+.buis .dop { fill: #5f6c7a; }
+.buis .pin { fill: #a9b3be; }
+.buis .chip { fill: #5f6c7a; }
+.buis--led .glas { fill: #2a3745; }
+.buis--led .licht { fill: var(--p-lime); }
+.buis text { font: 400 7px var(--font); fill: #a9b3be; }
+.buis .maat line { stroke: #5f6c7a; stroke-width: .6; }
+.onder { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-2); font-variant-numeric: tabular-nums; }
+.groot { font-size: clamp(4rem, 12vw, 8.5rem); font-weight: 400; font-stretch: 104%; letter-spacing: -0.05em; line-height: .9; font-variant-numeric: tabular-nums; }
+.groot small { font-size: .28em; letter-spacing: -0.02em; margin-inline-start: .15em; color: var(--p-inv-muted); }
+.groot .tel { display: none; }
+.hoofdstukken { display: grid; gap: var(--s-6); margin-top: var(--s-7); }
+.hoofdstuk { max-inline-size: 44ch; }
+.hoofdstuk h3 { font-size: 1.5rem; letter-spacing: -0.03em; margin-bottom: var(--s-3); }
+.hoofdstuk p { color: var(--p-inv-muted); }
+.hoofdstuk strong { color: var(--p-inv-ink); font-weight: 500; }
+.voortgang { display: none; }
+
+.wit { padding-block: var(--s-8); }
+.prose { max-inline-size: 62ch; }
+.prose h2 { margin-bottom: var(--s-4); }
+.bron { margin-top: var(--s-5); font-size: .875rem; color: var(--p-muted); max-inline-size: 62ch; }
+.knop { display: inline-flex; align-items: center; min-height: var(--btn-h); padding-inline: var(--s-5); margin-top: var(--s-5); border-radius: var(--r); background: var(--p-lime); color: var(--p-inv-bg); font-weight: 500; text-decoration: none; }
+.knop:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---- scrolly: alleen breder dan 768 px, zonder reduced-motion en met ondersteuning ---- */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+    .spoor { padding-block: 0; block-size: 320svh; view-timeline: --spoor block; }
+    .toneel { position: sticky; top: 0; block-size: 100svh; display: grid; align-content: center; gap: var(--s-6);
+      grid-template-columns: 5fr 7fr; grid-template-areas: "tekst beeld" "getal beeld"; column-gap: var(--s-8); }
+    .podium { grid-area: beeld; display: grid; align-self: center; }
+    .podium .bord { grid-area: 1 / 1; }
+    .hoofdstukken { grid-area: tekst; display: grid; margin: 0; align-self: end; }
+    .hoofdstuk { grid-area: 1 / 1; opacity: 0; }
+    .getal { grid-area: getal; align-self: start; }
+    .groot .echt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .groot .tel { display: inline; counter-reset: w var(--w); }
+    .groot .tel::before { content: counter(w); }
+    .groot { animation: tel linear both; animation-timeline: --spoor; animation-range: contain 0% contain 100%; }
+    .voortgang { display: block; position: absolute; inset: auto 0 var(--s-5) 0; block-size: 3px; background: var(--p-lime); transform-origin: left; transform: scaleX(0);
+      animation: voortgang linear both; animation-timeline: --spoor; animation-range: contain 0% contain 100%; }
+    .bord--tl { animation: tl-weg linear both; animation-timeline: --spoor; animation-range: contain 0% contain 100%; }
+    .bord--led { opacity: 0; animation: led-in linear both; animation-timeline: --spoor; animation-range: contain 0% contain 100%; }
+    .buis--led .licht { opacity: 0; animation: aan linear both; animation-timeline: --spoor; animation-range: contain 0% contain 100%; }
+    .hoofdstuk:nth-child(1) { animation: h1 linear both; animation-timeline: --spoor; animation-range: contain 0% contain 100%; }
+    .hoofdstuk:nth-child(2) { animation: h2 linear both; animation-timeline: --spoor; animation-range: contain 0% contain 100%; }
+    .hoofdstuk:nth-child(3) { animation: h3 linear both; animation-timeline: --spoor; animation-range: contain 0% contain 100%; }
+  }
+}
+@keyframes tel { 0%, 38% { --w: 36; } 62%, 100% { --w: 18; } }
+@keyframes voortgang { to { transform: scaleX(1); } }
+@keyframes tl-weg { 0%, 30% { transform: translateX(0); opacity: 1; } 48%, 100% { transform: translateX(-60%); opacity: 0; } }
+@keyframes led-in { 0%, 34% { transform: translateX(60%); opacity: 0; } 52%, 100% { transform: translateX(0); opacity: 1; } }
+@keyframes aan { 0%, 70% { opacity: 0; } 80%, 100% { opacity: 1; } }
+@keyframes h1 { 0%, 24% { opacity: 1; transform: none; } 32%, 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes h2 { 0%, 30% { opacity: 0; transform: translateY(12px); } 38%, 62% { opacity: 1; transform: none; } 70%, 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes h3 { 0%, 68% { opacity: 0; transform: translateY(12px); } 78%, 100% { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<header class="nacht">
+  <div class="wrap kop">
+    <h1>Van TL naar LED</h1>
+    <p class="antwoord muted">Een TL-buis van 120 cm is een 36 W buis. De LED-buis van dezelfde lengte is 18 W. Hij past in dezelfde fitting, G13 met twee pinnen aan elk uiteinde..</p>
+  </div>
+</header>
+
+<main>
+  <section class="spoor" aria-labelledby="spoor-kop">
+    <div class="wrap toneel">
+      <h2 class="sr" id="spoor-kop">Wat verandert er als je een TL-buis van 120 cm vervangt</h2>
+
+      <div class="podium">
+        <figure class="bord bord--tl" style="margin:0">
+          <h3>TL-buis T8, 120 cm</h3>
+          <svg class="buis buis--tl" viewBox="-12 0 330 56" role="img" aria-label="Uiteinde van een TL-buis, op schaal, uitsnede van 30 cm">
+            <rect class="glas" x="14" y="15" width="304" height="26" rx="2"/>
+            <rect class="rand" x="14" y="15" width="304" height="26"/>
+            <rect class="dop" x="0" y="13" width="14" height="30" rx="2"/>
+            <rect class="pin" x="-9" y="22" width="9" height="3"/><rect class="pin" x="-9" y="31" width="9" height="3"/>
+            <g class="maat"><line x1="14" y1="50" x2="314" y2="50"/><line x1="14" y1="47" x2="14" y2="53"/><line x1="314" y1="47" x2="314" y2="53"/></g>
+            <text x="14" y="9">uitsnede 30 cm van 120 cm, op schaal</text>
+          </svg>
+        </figure>
+        <figure class="bord bord--led" style="margin:0">
+          <h3>LED-buis, 120 cm</h3>
+          <svg class="buis buis--led" viewBox="-12 0 330 56" role="img" aria-label="Uiteinde van een LED-buis, op schaal, uitsnede van 30 cm">
+            <rect class="glas" x="14" y="15" width="304" height="26" rx="2"/>
+            <rect class="licht" x="14" y="15" width="304" height="26" rx="2"/>
+            <g class="chip" id="chips"></g>
+            <rect class="rand" x="14" y="15" width="304" height="26"/>
+            <rect class="dop" x="0" y="13" width="14" height="30" rx="2"/>
+            <rect class="pin" x="-9" y="22" width="9" height="3"/><rect class="pin" x="-9" y="31" width="9" height="3"/>
+            <g class="maat"><line x1="14" y1="50" x2="314" y2="50"/><line x1="14" y1="47" x2="14" y2="53"/><line x1="314" y1="47" x2="314" y2="53"/></g>
+            <text x="14" y="9">uitsnede 30 cm van 120 cm, op schaal, schematisch</text>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="getal">
+        <p class="groot"><span class="echt">18</span><span class="tel" aria-hidden="true"></span><small>W</small></p>
+      </div>
+
+      <div class="hoofdstukken">
+        <div class="hoofdstuk">
+          <h3>Dit zit erin</h3>
+          <p>Een TL-buis T8 van 120 cm. Fitting <strong>G13</strong>, vaak met een starter in het armatuur. De buis neemt <strong>36 W</strong>.</p>
+        </div>
+        <div class="hoofdstuk">
+          <h3>Dit gaat erin</h3>
+          <p>Een LED-buis van dezelfde lengte, met dezelfde twee pinnen aan elk uiteinde. Hij neemt <strong>18 W</strong>.</p>
+        </div>
+        <div class="hoofdstuk">
+          <h3>Dit scheelt het</h3>
+          <p>Het verschil is <strong>18 W</strong>. Bij 3 uur per dag en € 0,30 per kWh is dat € 5,91 per jaar, per buis.</p>
+        </div>
+      </div>
+      <div class="voortgang" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="wit">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Welke maat heb jij?</h2>
+        <p>Meet de lengte van uiteinde tot uiteinde en lees het wattage op de buis. Dan weet je welke LED-buis erbij hoort.</p>
+        <a class="knop" href="#">Bekijk de LED-buis</a>
+      </div>
+      <p class="bron">Bron: lengte, wattage en fitting uit de productgegevens van Gloeilampgoedkoop, stand 15 december 2026. Besparing: (36 W min 18 W) maal 3 uur maal 365 dagen maal € 0,30 per kWh. De tekening is schematisch; de afmetingen zijn op schaal.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var g = document.getElementById("chips"), NS = "http://www.w3.org/2000/svg";
+  for (var x = 24; x < 316; x += 10) {
+    var r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", x); r.setAttribute("y", 26); r.setAttribute("width", 5); r.setAttribute("height", 4); g.appendChild(r);
+  }
+  // Meting: één keer per bezoek als de sectie tot het einde is gelezen. Eventnaam 'scrolly' moet nog in event_bekend.
+  var spoor = document.querySelector(".spoor");
+  if (!window.IntersectionObserver || !spoor) return;
+  var klaar = false, s = document.createElement("div");
+  s.style.cssText = "position:absolute;inset:auto 0 0 0;height:1px;pointer-events:none";
+  spoor.style.position = spoor.style.position || "relative"; spoor.appendChild(s);
+  new IntersectionObserver(function (e) {
+    if (!klaar && e[0].isIntersecting) { klaar = true;
+      if (window.lvTrack) try { window.lvTrack("scrolly", { sectie: "tl-naar-led", stand: "einde" }); } catch (err) {} }
+  }).observe(s);
+})();
+</script>
+</body>
+</html>
