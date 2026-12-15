@@ -48,7 +48,8 @@ Een team dat niet in `instellingen.teams_actief` staat, slaat zijn run over (é�
 2. **Branches.** Teams die de site veranderen werken op een branch `nacht/<datum>-<team>`, nooit op `main`. Alleen `docs/` en `labs/` mogen rechtstreeks naar `main` (niet publiek zichtbaar of puur documentatie).
 3. **Review is de enige poort naar `main`.** Het review-team merget wat goedgekeurd is (zie "Controles"). Zo kijkt iemand die het niet schreef.
 4. **Overdracht** gaat altijd via `taken` en `agent_runs`, nooit via aannames over wat een ander team deed.
-5. **Elke sessie** schrijft één rij in `agent_runs` met de eigen dienstnaam, hoogstens 10 regels: wat gedaan, wat blijft liggen, welke beslissingen zijn gevraagd.
+5. **Nachtdatum.** Een nacht hoort bij de kalenderdatum van 19:00. Een sessie na middernacht (development, review) gebruikt de dag ervoor als datum voor `taken.datum`, de innovatiedag en de weekdagroosters.
+6. **Elke sessie** schrijft één rij in `agent_runs` met de eigen dienstnaam, hoogstens 10 regels: wat gedaan, wat blijft liggen, welke beslissingen zijn gevraagd.
 
 ## Wat Guus beslist
 

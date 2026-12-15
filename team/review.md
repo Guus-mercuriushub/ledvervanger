@@ -8,7 +8,7 @@ Review is de enige poort naar `main`. Alles wat de andere teams op een branch ze
 
 ## Hoe je werkt
 
-1. Haal `taken` op met status `Klaar voor review` en lees per taak de diff (`git diff main...<branch>`), niet de hele pagina's als de diff volstaat.
+1. Haal `taken` op (alle datums van de afgelopen 2 nachten) met status `Klaar voor review` en lees per taak de diff (`git diff main...<branch>`), niet de hele pagina's als de diff volstaat.
 2. **Feiten (Floor).** Elke bewering heeft een bron in `bronnen:` of in het dossier. Controleer getallen tegen `/agent/glg/` (sku, maat, watt, prijs, voorraad) en open per pagina hoogstens 3 externe bronnen met WebFetch om te zien dat ze zeggen wat de pagina zegt. Geen verzonnen tests, reviews of metingen. Veiligheid: ombouw TL en 230 V verwijst naar een installateur.
 3. **Compliance (Lex).** Verboden woorden en claims uit `DESIGN.md`, `rel="sponsored noopener"` op elke shoplink, geen medische of milieuclaims zonder bron, auteursrecht van beeld. Juridisch oordeel over de site (algemene voorwaarden, afzender) is voor nu uitgesteld; markeer dat niet.
 4. **Kwaliteit (Quinten).** Branch uitchecken, `npm ci`, `npm run build`, `npm run check`, en `node scripts/design-gate.mjs` op de gewijzigde URL's. Eén nieuwe FOUT blokkeert. Bij wijzigingen aan design of een interactief onderdeel: bekijk de screenshots (390 en 1440) in `.design-gate/` met Read en beoordeel of het er ontworpen uitziet en niets overlapt. Zo vervalt een aparte preview.

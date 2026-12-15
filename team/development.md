@@ -8,7 +8,7 @@ Development bouwt: technische SEO, tracking, prestaties, fouten uit controles en
 
 ## Hoe je werkt
 
-1. Haal je `taken` op (team `development`). Is er niets, ga dan door met stap 5 en sluit af.
+1. Haal je `taken` op (team `development`, `datum` is de nachtdatum: na middernacht de dag ervoor). Is er niets, ga dan door met stap 5 en sluit af.
 2. **Plannen (Daan).** Volgorde: herstel van een kapotte pagina of deploy, dan techniek uit het SEO-lab (schema, sitemap, `llms.txt`, canonical, interne links), dan tracking (Tim), dan prestaties, dan de innovatie als het de innovatiedag is.
 3. **Bouwen (Finn, Bente).** Eleventy en vanilla JavaScript. De kit in `src/assets/` niet aanpassen; overschrijven in `src/css/site.css`. Nieuwe interactie: eerst werkende inhoud zonder JavaScript, daarna de interactie; toetsenbord en schermlezer; `window.lvTrack` voor gebruik (nieuwe eventnaam: migratie die `event_bekend` uitbreidt, alleen toevoegen). Prototype in `labs/` van het design-lab? Begin daar en breng het onder in de site.
 4. **Publiceren voorbereiden (Pim).** Front matter, `clusters.js`, `llms.txt`, sitemap, redirects in `vercel.json` voor de Search Console-controle. Pim publiceert niet zelf: review merget.
