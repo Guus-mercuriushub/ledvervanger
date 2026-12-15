@@ -1,0 +1,79 @@
+---
+layout: article.njk
+permalink: /led-tl-buis-maten/
+cluster: tl
+paginatype: keuzegids
+keyword: "led tl buis 120cm"
+updated: "2026-12-15"
+title: "Maten van TL-buizen: 45, 60, 90, 120 en 150 cm met wattage | Ledvervanger"
+description: "Welke maat TL-buis heb je? De gangbare T8- en T5-lengtes met het wattage erbij, hoe je meet, en welke LED-buis er per maat is."
+h1: "De maten van TL-buizen"
+lead: "Lengte en wattage horen bij elkaar. Ken je er één, dan weet je de ander. Het wattage staat bijna altijd op het uiteinde van de buis."
+heroFoto: "zolder"
+heroAlt: "Zolder met een TL-armatuur tegen het schuine dak"
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "TL-buis", href: "/tl-vervangen-door-led/" }, { name: "Maten", href: "/led-tl-buis-maten/" }]
+kort:
+  - "<strong>T8:</strong> 45 cm is 15 W, 60 cm is 18 W, 90 cm is 30 W, 120 cm is 36 W en 150 cm is 58 W."
+  - "<strong>Een LED-buis</strong> is er nu voor T8 van 60 en 120 cm en voor T5 van 85 en 115 cm."
+faq:
+  - v: "Hoe meet ik een TL-buis?"
+    a: "Meet de buis van uiteinde tot uiteinde en lees het wattage op het uiteinde. Komt de lengte in de buurt van een maat in de tabel en klopt het wattage, dan heb je die maat."
+  - v: "Is er een LED-buis van 150 cm?"
+    a: "In het aanbod staat een LED-buis T8 van 150 cm en 22 W, maar die is nu niet op voorraad. Een compleet LED-armatuur van 150 cm is er wel; zie <a href=\"/led-tl-armatuur-of-buis/\">nieuw armatuur of alleen de buis</a>."
+  - v: "Welke fitting heeft een T8?"
+    a: "G13: twee pinnen aan elk uiteinde."
+bronnen:
+  - { label: "Productgegevens Gloeilampgoedkoop", href: "https://gloeilampgoedkoop.nl/tl.html", wat: "lengtes en wattages uit de productnamen, 15 december 2026" }
+verwant:
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+  - { label: "PL-lamp vervangen", href: "/pl-lamp-vervangen-door-led/", foto: "pl-c", line: "De insteeklamp met 2 of 4 pinnen" }
+scripts: ["/js/kaart.js"]
+---
+{%- from "macros.njk" import kaart %}
+<div class="prose">
+  <h2 id="t8">T8: 26 mm dik</h2>
+  <p>De meest gangbare buis in garage, schuur en zolder. Fitting G13, en meestal een starter in het armatuur.</p>
+</div>
+<div class="tabel-wrap wide">
+  <table class="tabel">
+    <caption>T8-buizen: lengte, wattage en LED-vervanger (stand {{ kaarten.datum }})</caption>
+    <thead><tr><th scope="col">Lengte</th><th scope="col">TL-buis</th><th scope="col">LED-buis</th><th scope="col">Scheelt per jaar</th></tr></thead>
+    <tbody>
+      <tr><td>45 cm</td><td>15 W</td><td>Niet in het aanbod</td><td></td></tr>
+      <tr><td>60 cm</td><td>18 W</td><td>9 W</td><td>€ {{ 18 | besparing(9) | euro }}</td></tr>
+      <tr><td>90 cm</td><td>30 W</td><td>Niet in het aanbod</td><td></td></tr>
+      <tr><td>120 cm</td><td>36 W</td><td>18 W</td><td>€ {{ 36 | besparing(18) | euro }}</td></tr>
+      <tr><td>150 cm</td><td>58 W</td><td>22 W, nu niet op voorraad</td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="prose">
+  <h2 id="t5">T5: 16 mm dik</h2>
+  <p>Dunner, en altijd in een armatuur zonder starter. Een LED-buis werkt daar pas na ombouwen naar netspanning; zie <a href="/t8-of-t5/">T8 of T5</a>.</p>
+</div>
+<div class="tabel-wrap wide">
+  <table class="tabel">
+    <caption>T5-buizen met een LED-vervanger</caption>
+    <thead><tr><th scope="col">Lengte</th><th scope="col">TL-buis</th><th scope="col">LED-buis</th><th scope="col">Scheelt per jaar</th></tr></thead>
+    <tbody>
+      <tr><td>85 cm</td><td>21 W</td><td>12 W</td><td>€ {{ 21 | besparing(12) | euro }}</td></tr>
+      <tr><td>115 cm</td><td>28 W</td><td>18 W</td><td>€ {{ 28 | besparing(18) | euro }}</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="prose">
+  <p class="t-small muted">Besparing per buis bij 3 uur per dag en € 0,30 per kWh. Lengtes en wattages komen uit de productgegevens van Gloeilampgoedkoop.</p>
+
+  <h2 id="meten">Zo meet je</h2>
+  <ol>
+    <li>Lees het wattage op het uiteinde van de buis, bijvoorbeeld 36W of 58W.</li>
+    <li>Meet de lengte van uiteinde tot uiteinde.</li>
+    <li>Meet de dikte: 26 mm is een T8, 16 mm een T5.</li>
+  </ol>
+  <p>Weet je de maat, kies dan de lichtkleur en lichtsterkte bij <a href="/led-tl-buis-kiezen/">LED TL-buis kiezen</a>.</p>
+</div>
+<div class="producten wide">
+  {{ kaart(kaarten.sets["t8-120"], "tl", "maten-t8-120", kaarten.datum, "LED TL-buizen T8, 120 cm") }}
+  {{ kaart(kaarten.sets["t8-60"], "tl", "maten-t8-60", kaarten.datum, "LED TL-buizen T8, 60 cm") }}
+</div>

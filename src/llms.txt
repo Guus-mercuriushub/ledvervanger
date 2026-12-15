@@ -10,11 +10,18 @@ Rekenregel voor besparing op deze site: (oud wattage - LED-wattage) x uren per d
 - [Halogeenspot vervangen door LED](https://www.ledvervanger.nl/halogeen-vervangen-door-led/): GU10 op 230 V past direct. GU5.3 op 12 V past als de trafo meewerkt; kies 12 V, niet 24 V. Halogeen 50 W kost € 16,43 per jaar, LED 5 W € 1,64 (3 uur per dag).
 - [PL-lamp vervangen door LED](https://www.ledvervanger.nl/pl-lamp-vervangen-door-led/): 2 pinnen (G23, G24d) past direct, 4 pinnen (2G11) hangt af van het voorschakelapparaat. Nieuwe PL-insteeklampen komen sinds 24 februari 2023 niet meer op de EU-markt.
 
+## TL-buis
+
+- [TL-buis vervangen](https://www.ledvervanger.nl/tl-buis-vervangen/): in vijf stappen, met of zonder starter.
+- [LED TL-buis kiezen](https://www.ledvervanger.nl/led-tl-buis-kiezen/): lengte, lichtkleur (830, 840, 865) en lumen. T8 60 cm 9 W (990 of 1440 lm), T8 120 cm 18 W (1980 of 2880 lm).
+- [Maten van TL-buizen](https://www.ledvervanger.nl/led-tl-buis-maten/): T8 45 cm 15 W, 60 cm 18 W, 90 cm 30 W, 120 cm 36 W, 150 cm 58 W.
+- [T8 of T5](https://www.ledvervanger.nl/t8-of-t5/): T8 is 26 mm (G13, meestal starter), T5 is 16 mm (G5, elektronisch voorschakelapparaat).
+- [Starter en LED-starter](https://www.ledvervanger.nl/led-starter/): bij een LED-buis vervangt de LED-starter de oude starter.
+- [Voorschakelapparaat](https://www.ledvervanger.nl/voorschakelapparaat/): spoel met starter of elektronisch (HF), en wat dat betekent voor LED.
+- [Nieuw armatuur of alleen de buis?](https://www.ledvervanger.nl/led-tl-armatuur-of-buis/): wanneer een compleet LED-armatuur slimmer is.
+- [TL-buis weggooien](https://www.ledvervanger.nl/tl-buis-weggooien/): kwik, inzamelpunten en het verbod sinds 24 augustus 2023.
+
 ## Kiezen
 
 - [Welke fitting heb ik?](https://www.ledvervanger.nl/fittingen/): herken GU10, GU5.3, T8, T5, G23, G24d, 2G11, G4, G9, R7s, E27, E14 en B22.
 - [Per plek in huis](https://www.ledvervanger.nl/per-plek-in-huis/): welke lamp zit er meestal in garage, schuur, zolder, keuken, badkamer, gang en hobbyruimte, en wat LED daar scheelt.
-
-## Over
-
-- [Over Ledvervanger](https://www.ledvervanger.nl/over-ons/): van wie de site is, hoe we rekenen en hoe de links werken.

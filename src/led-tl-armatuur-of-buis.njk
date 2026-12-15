@@ -1,0 +1,63 @@
+---
+layout: article.njk
+permalink: /led-tl-armatuur-of-buis/
+cluster: tl
+paginatype: vergelijking
+keyword: "led tl armatuur compleet"
+updated: "2026-12-15"
+title: "LED TL-armatuur of alleen de buis vervangen? | Ledvervanger"
+description: "Alleen een LED-buis in je oude armatuur, of een compleet nieuw LED TL-armatuur? Wanneer welke keuze slim is, met wat het kost en wat het vraagt."
+h1: "Nieuw LED-armatuur of alleen de buis?"
+lead: "In een armatuur met starter is alleen de buis wisselen het snelst en het goedkoopst. Een nieuw armatuur is slimmer als het oude geen starter heeft, kapot is of in een vochtige ruimte hangt."
+heroFoto: "garage"
+heroAlt: "Garage met TL-armaturen aan het plafond boven een werkbank"
+heroPos: "50% 35%"
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "TL-buis", href: "/tl-vervangen-door-led/" }, { name: "Armatuur of buis", href: "/led-tl-armatuur-of-buis/" }]
+kort:
+  - "<strong>Alleen de buis:</strong> als het armatuur een starter heeft en nog heel is. Starter eruit, LED-starter erin, LED-buis erin."
+  - "<strong>Nieuw armatuur:</strong> als er geen starter in zit en je niet wilt ombouwen, als het armatuur oud of kapot is, of als het vocht en stof moet weerstaan."
+faq:
+  - v: "Wat betekent IP65?"
+    a: "Het armatuur is beschermd tegen stof en tegen waterstralen. Dat maakt het geschikt voor een vochtige of stoffige ruimte, zoals een schuur, stal of parkeergarage."
+  - v: "Moet ik een nieuw armatuur zelf aansluiten?"
+    a: "Een armatuur sluit je aan op de bedrading. Doe dat alleen als je weet wat je doet; anders laat je het een installateur doen."
+  - v: "Zit bij een LED TL-armatuur een buis?"
+    a: "Dat verschilt. Er zijn losse armaturen en sets met buis. Kijk in de productnaam of er een LED-buis bij zit."
+verwant:
+  - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "schuur", line: "Garage, schuur en zolder: wat zit er meestal?" }
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+scripts: ["/js/kaart.js"]
+---
+{%- from "macros.njk" import kaart, veilig %}
+<div class="tabel-wrap wide">
+  <table class="tabel">
+    <caption>Twee routes naast elkaar</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Alleen de LED-buis</th><th scope="col">Nieuw LED-armatuur</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Wanneer</th><td>Armatuur met starter, nog heel</td><td>Geen starter, oud of kapot, of een vochtige ruimte</td></tr>
+      <tr><th scope="row">Werk</th><td>Buis en starter wisselen, geen gereedschap</td><td>Oud armatuur eraf, nieuw aansluiten</td></tr>
+      <tr><th scope="row">Bedrading</th><td>Blijft zoals hij is</td><td>Opnieuw aansluiten</td></tr>
+      <tr><th scope="row">Kosten</th><td>Alleen de buis</td><td>Armatuur, en de buis als die er niet bij zit</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="prose">
+  <h2 id="buis">Alleen de buis: de snelle route</h2>
+  <p>Heeft je armatuur een starter, dan past een LED T8-buis direct. Een buis van 120 cm gaat van 36 naar 18 W en scheelt € {{ 36 | besparing(18) | euro }} per jaar bij 3 uur per dag en € 0,30 per kWh. Hoe je kiest staat bij <a href="/led-tl-buis-kiezen/">LED TL-buis kiezen</a>.</p>
+</div>
+<div class="producten wide">
+  {{ kaart(kaarten.sets["t8-120"], "tl", "armatuur-buis-t8-120", kaarten.datum, "LED TL-buizen T8, 120 cm") }}
+</div>
+
+<div class="prose">
+  <h2 id="armatuur">Een nieuw armatuur: wanneer het loont</h2>
+  <ul>
+    <li><strong>Geen starter.</strong> Het armatuur heeft een elektronisch <a href="/voorschakelapparaat/">voorschakelapparaat</a>. Ombouwen en een nieuw armatuur aansluiten zijn allebei werk aan de bedrading; met een nieuw armatuur heb je meteen een geheel dat voor LED gemaakt is.</li>
+    <li><strong>Oud of kapot.</strong> Is het armatuur beschadigd of versleten, dan wissel je beter het geheel dan alleen de buis.</li>
+    <li><strong>Vocht en stof.</strong> In een schuur, stal of parkeergarage wil je een waterdicht armatuur, zoals een met IP65.</li>
+    <li><strong>150 cm.</strong> Een losse LED-buis van 150 cm is nu niet op voorraad; een armatuur van 150 cm voor een LED T8-buis wel.</li>
+  </ul>
+  {{ veilig("Aansluiten is werk aan de bedrading.", "Zet de groep in de meterkast uit. Twijfel je, laat het een installateur doen.") }}
+  <p><a class="link" href="{{ 'toebehoren/armaturen/tl-armaturen.html' | shop('tl', 'armatuur-cat') }}" rel="sponsored noopener">Bekijk de TL-armaturen</a></p>
+</div>

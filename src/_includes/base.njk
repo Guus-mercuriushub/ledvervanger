@@ -41,7 +41,7 @@
 <link rel="modulepreload" href="/assets/moments/{{ m }}/moment.js">
 {%- endfor %}
 {%- endif %}
-<script type="application/ld+json">{% jsonld page.url, title, description, faq, steps, crumbs, ogType, howtoName %}</script>
+<script type="application/ld+json">{% jsonld page.url, title, description, faq, steps, crumbs, ogType, howtoName, (updated or site.updated) %}</script>
 </head>
 <body>
 <!-- type: product (een gids voor LED die een webwinkel uitgeeft)
@@ -97,16 +97,15 @@
       <div class="grid">
         <div class="span-4 stack-4">
           {% include "logo.njk" %}
-          <p class="footer__lede">Uitleg over halogeen, TL en PL vervangen door LED. Een initiatief van Gloeilampgoedkoop, onderdeel van Mercuriushub in Nijmegen.</p>
+          <p class="footer__lede">Uitleg over halogeen, TL en PL vervangen door LED.</p>
         </div>
         <div class="span-2 footer__col"><h3>Vervangen</h3><ul>{% for g in site.gidsen %}<li><a href="{{ g.href }}">{{ g.label | replace(" vervangen", "") }}</a></li>{% endfor %}</ul></div>
+        <div class="span-2 footer__col"><h3>TL-buis</h3><ul>{% for a in clusters.tl.footer %}<li><a href="{{ a.href }}">{{ a.label }}</a></li>{% endfor %}</ul></div>
         <div class="span-2 footer__col"><h3>Kiezen</h3><ul><li><a href="/fittingen/">Fittingen</a></li><li><a href="/per-plek-in-huis/">Per plek in huis</a></li><li><a href="/vervangen/">Alle gidsen</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Over</h3><ul><li><a href="/over-ons/">Over ons</a></li><li><a href="/over-ons/#werkwijze">Hoe we werken</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Winkel</h3><ul><li><a href="{{ '' | shop('footer', 'footer-home') }}" rel="sponsored noopener">Gloeilampgoedkoop</a></li><li><a href="{{ site.glgBlogHalogeen }}" rel="noopener">Blog over halogeen</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Over</h3><ul><li><a href="/privacy/">Privacy</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Gloeilampgoedkoop</span>
-        <span class="muted">Productfoto’s: Gloeilampgoedkoop</span>
+        <span>&copy; 2026 Ledvervanger</span>
       </div>
     </div>
   </div>

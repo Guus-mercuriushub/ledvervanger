@@ -1,0 +1,55 @@
+---
+layout: article.njk
+permalink: /voorschakelapparaat/
+cluster: tl
+paginatype: begrip
+keyword: "voorschakelapparaat"
+updated: "2026-12-15"
+title: "Voorschakelapparaat van een TL-armatuur: spoel of HF? | Ledvervanger"
+description: "Wat is een voorschakelapparaat, hoe zie je of je armatuur een spoel of een elektronisch (HF) voorschakelapparaat heeft, en wat betekent dat voor een LED-buis?"
+h1: "Het voorschakelapparaat"
+lead: "Elke TL-buis brandt op een voorschakelapparaat in het armatuur. Welk soort er in zit, bepaalt of een LED-buis direct past."
+heroFoto: "schuur"
+heroAlt: "Schuur met een TL-armatuur boven de werkbank"
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "TL-buis", href: "/tl-vervangen-door-led/" }, { name: "Voorschakelapparaat", href: "/voorschakelapparaat/" }]
+kort:
+  - "<strong>Zit er een starter in het armatuur?</strong> Dan is het een conventioneel voorschakelapparaat (spoel). Een LED T8-buis met LED-starter past direct."
+  - "<strong>Geen starter?</strong> Dan is het meestal een elektronisch (HF) voorschakelapparaat. De LED-buizen in het aanbod werken daar pas op na ombouwen."
+faq:
+  - v: "Wat betekent HF?"
+    a: "Hoogfrequent. Een elektronisch voorschakelapparaat laat de buis op een hoge frequentie branden, zonder starter."
+  - v: "Kan ik het voorschakelapparaat laten zitten bij een LED-buis?"
+    a: "Bij een spoel met starter wel: de LED-starter neemt de plaats van de starter in. Bij een HF-voorschakelapparaat niet met de LED-buizen in het aanbod; die moeten op netspanning."
+  - v: "Waar zit het voorschakelapparaat?"
+    a: "In het armatuur, meestal achter de kap of de reflector, tussen de twee lampvoeten."
+bronnen:
+  - { label: "RVO: vervang ingebouwde plafondarmaturen met TL8-buizen", href: "https://www.rvo.nl/energiemaatregelen/gf14", wat: "T8-armaturen met of zonder starter, T5 als hoogfrequente variant" }
+verwant:
+  - { label: "PL-lamp vervangen", href: "/pl-lamp-vervangen-door-led/", foto: "pl-c", line: "Bij 4 pinnen telt ook het voorschakelapparaat" }
+  - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "garage", line: "Garage, schuur en zolder: wat zit er meestal?" }
+---
+{%- from "macros.njk" import veilig %}
+<div class="tabel-wrap wide">
+  <table class="tabel">
+    <caption>Twee soorten voorschakelapparaat</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Conventioneel (spoel)</th><th scope="col">Elektronisch (HF)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Starter</th><td>Ja</td><td>Nee</td></tr>
+      <tr><th scope="row">Komt voor bij</th><td>T8</td><td>T5, en T8 zonder starter</td></tr>
+      <tr><th scope="row">LED-buis uit het aanbod</th><td>Past direct, met LED-starter</td><td>Na ombouwen naar netspanning</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="prose">
+  <h2 id="herkennen">Zo herken je het</h2>
+  <p>Kijk naar de starter. Een busje van een paar centimeter in een houder naast of onder de buis betekent een spoel. Geen starter betekent meestal een elektronisch voorschakelapparaat. Op het voorschakelapparaat zelf staat vaak ook het type, als je de kap eraf haalt.</p>
+  {{ veilig("Stroom eraf voor je de kap opent.", "Zet de groep in de meterkast uit als je in het armatuur gaat kijken.") }}
+
+  <h2 id="ombouwen">Ombouwen naar netspanning</h2>
+  <p>Bij ombouwen haal je het voorschakelapparaat uit de schakeling en zet je netspanning direct op de LED-buis. Dat is werk aan de bedrading. Doe het alleen als je weet wat je doet, en anders een installateur.</p>
+  <p>Wil je niet aan de bedrading? Dan is een <a href="/led-tl-armatuur-of-buis/">compleet LED-armatuur</a> de andere route.</p>
+
+  <h2 id="verder">Verder lezen</h2>
+  <p>Welke buis je hebt lees je bij <a href="/t8-of-t5/">T8 of T5</a>. Heb je een spoel met starter, dan past een <a class="link" href="{{ 'led-tl/t8-led-tl-buizen.html' | shop('tl', 'vsa-t8-cat') }}" rel="sponsored noopener">LED T8-buis</a> direct. Hoe de starter werkt staat bij <a href="/led-starter/">starter en LED-starter</a>.</p>
+</div>

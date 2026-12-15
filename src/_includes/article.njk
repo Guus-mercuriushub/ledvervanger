@@ -9,7 +9,7 @@ ogType: article
   <header class="art-head">
     <h1>{{ h1 }}</h1>
     <p class="t-lead">{{ lead }}</p>
-    <p class="art-meta">Bijgewerkt op 14 december 2026 door de redactie van Ledvervanger, een initiatief van Gloeilampgoedkoop.</p>
+    <p class="art-meta">Bijgewerkt op <time datetime="{{ updated or site.updated }}">{{ (updated or site.updated) | datumNL }}</time> door de redactie van Ledvervanger, een initiatief van Gloeilampgoedkoop.</p>
   </header>
   {%- if heroFoto %}
   <div class="art-hero" style="--pos: {{ heroPos or '50% 50%' }}">{% foto heroFoto, heroAlt, { eager: true, sizes: "(min-width: 1440px) 1280px, 100vw" } %}</div>
@@ -29,6 +29,24 @@ ogType: article
   <div class="faq">
     {%- for q in faq %}<div class="faq__item"><h3>{{ q.v }}</h3><p>{{ q.a | safe }}</p></div>{% endfor %}
   </div>
+  {%- endif %}
+
+  {%- if bronnen %}
+  <section class="prose bronnen" aria-labelledby="bronnen-h">
+    <h2 id="bronnen-h">Bronnen</h2>
+    <ul>{% for b in bronnen %}<li><a href="{{ b.href }}" rel="noopener">{{ b.label }}</a>{% if b.wat %}: {{ b.wat }}{% endif %}</li>{% endfor %}</ul>
+  </section>
+  {%- endif %}
+
+  {%- if cluster and clusters[cluster] %}
+  {%- set cl = clusters[cluster] %}
+  <nav class="cluster" aria-labelledby="cluster-h">
+    <h2 id="cluster-h">Meer over de {{ cl.naam }}</h2>
+    <ul class="cluster__lijst">
+      {%- if page.url != cl.hub.href %}<li><a href="{{ cl.hub.href }}"><span class="kop-kaart">{{ cl.hub.label }}</span><span class="t-small muted">Het overzicht: past de LED direct of moet je ombouwen?</span></a></li>{% endif %}
+      {%- for a in cl.artikelen %}{% if a.href != page.url %}<li><a href="{{ a.href }}"><span class="kop-kaart">{{ a.label }}</span><span class="t-small muted">{{ a.line }}</span></a></li>{% endif %}{% endfor %}
+    </ul>
+  </nav>
   {%- endif %}
 
   {%- if verwant %}

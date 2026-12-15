@@ -13,8 +13,7 @@ export default {
   glgBlogHalogeen: "https://gloeilampgoedkoop.nl/blog/halogeen-vervangen-door-led",
   nav: [
     { label: "Fittingen", href: "/fittingen/" },
-    { label: "Per plek in huis", href: "/per-plek-in-huis/" },
-    { label: "Over ons", href: "/over-ons/" }
+    { label: "Per plek in huis", href: "/per-plek-in-huis/" }
   ],
   gidsen: [
     { label: "TL-buis vervangen", href: "/tl-vervangen-door-led/", foto: "tl-led-aan", line: "T8 en T5, met of zonder starter" },

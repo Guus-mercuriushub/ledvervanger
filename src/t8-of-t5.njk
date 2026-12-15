@@ -1,0 +1,67 @@
+---
+layout: article.njk
+permalink: /t8-of-t5/
+cluster: tl
+paginatype: vergelijking
+keyword: "t8 tl buis"
+updated: "2026-12-15"
+title: "T8 of T5: het verschil tussen TL-buizen herkennen | Ledvervanger"
+description: "T8 of T5? Een T8 is 26 mm dik en heeft meestal een starter, een T5 is 16 mm en heeft een elektronisch voorschakelapparaat. Wat dat betekent voor LED."
+h1: "T8 of T5: welke TL-buis heb je?"
+lead: "Het verschil zie je aan de dikte. En de dikte bepaalt of een LED-buis direct past of dat je moet ombouwen."
+heroFoto: "hobby"
+heroAlt: "Hobbyruimte met een werkbank onder TL-verlichting"
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "TL-buis", href: "/tl-vervangen-door-led/" }, { name: "T8 of T5", href: "/t8-of-t5/" }]
+kort:
+  - "<strong>T8:</strong> 26 mm, ongeveer een duim dik. Meestal met starter. Een LED-buis past direct."
+  - "<strong>T5:</strong> 16 mm, ongeveer een pink dik. Zonder starter, met een elektronisch voorschakelapparaat. Een LED-buis vraagt ombouwen."
+faq:
+  - v: "Wat betekent de T in T8 en T5?"
+    a: "De T staat voor tube, buis. Het getal is de diameter in achtsten van een inch: T8 is 8/8 inch (26 mm), T5 is 5/8 inch (16 mm)."
+  - v: "Past een T5 in een T8-armatuur?"
+    a: "Nee. De fitting verschilt (T8 heeft G13, T5 heeft G5) en de lengtes zijn anders."
+  - v: "Is een T5 zuiniger dan een T8?"
+    a: "Ja, een T5 met elektronisch voorschakelapparaat is zuiniger dan een T8. Daarom levert vervangen door LED bij een T5 minder op dan bij een T8."
+bronnen:
+  - { label: "RVO: vervang ingebouwde plafondarmaturen met TL8-buizen", href: "https://www.rvo.nl/energiemaatregelen/gf14", wat: "T5 is een hoogfrequente, energiezuinigere variant en dunner dan T8" }
+  - { label: "RVO: vervang TL8-buizen door ledbuizen", href: "https://www.rvo.nl/energiemaatregelen/gf2", wat: "bij T5 verdient vervangen zich minder snel terug" }
+verwant:
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+  - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "schuur", line: "Garage, schuur en zolder: wat zit er meestal?" }
+scripts: ["/js/kaart.js"]
+---
+{%- from "macros.njk" import kaart, veilig %}
+<div class="tabel-wrap wide">
+  <table class="tabel">
+    <caption>T8 en T5 naast elkaar</caption>
+    <thead><tr><th scope="col"></th><th scope="col">T8</th><th scope="col">T5</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Dikte</th><td>26 mm</td><td>16 mm</td></tr>
+      <tr><th scope="row">Fitting</th><td>G13</td><td>G5</td></tr>
+      <tr><th scope="row">Starter</th><td>Meestal wel</td><td>Nee</td></tr>
+      <tr><th scope="row">Voorschakelapparaat</th><td>Meestal een spoel (conventioneel)</td><td>Elektronisch (HF)</td></tr>
+      <tr><th scope="row">LED-buis</th><td>Past direct, met LED-starter</td><td>Na ombouwen naar netspanning</td></tr>
+      <tr><th scope="row">LED in het aanbod</th><td>60 en 120 cm</td><td>85 en 115 cm</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="prose">
+  <h2 id="herkennen">Zo herken je hem</h2>
+  <ol>
+    <li><strong>Meet de dikte.</strong> Een duim dik is T8, een pink dik is T5.</li>
+    <li><strong>Zoek een starter.</strong> Een busje van een paar centimeter naast of onder de buis wijst op een T8 met spoel.</li>
+    <li><strong>Lees de buis.</strong> Op het uiteinde staat vaak T8, TL-D of T5, TL5, met het wattage.</li>
+  </ol>
+
+  <h2 id="t8-led">Een T8 vervangen door LED</h2>
+  <p>Met starter: starter eruit, LED-starter erin, LED-buis erin. De stappen staan in de gids <a href="/tl-vervangen-door-led/">TL-buis vervangen door LED</a>.</p>
+
+  <h2 id="t5-led">Een T5 vervangen door LED</h2>
+  <p>Een T5 brandt op een elektronisch <a href="/voorschakelapparaat/">voorschakelapparaat</a>. De LED-buizen in het aanbod werken daar niet op: het voorschakelapparaat moet uit de schakeling en de buis krijgt netspanning. Wil je niet aan de bedrading, kies dan een <a href="/led-tl-armatuur-of-buis/">nieuw LED-armatuur</a>.</p>
+  {{ veilig("Ombouwen is werk aan de bedrading.", "Twijfel je, laat het een installateur doen.") }}
+</div>
+<div class="producten wide">
+  {{ kaart(kaarten.sets["t8-120"], "tl", "t8t5-t8-120", kaarten.datum, "LED TL-buizen T8, 120 cm") }}
+  {{ kaart(kaarten.sets["t5-115"], "tl", "t8t5-t5-115", kaarten.datum, "LED TL-buizen T5, 115 cm") }}
+</div>

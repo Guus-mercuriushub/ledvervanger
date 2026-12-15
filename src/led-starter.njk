@@ -1,0 +1,61 @@
+---
+layout: article.njk
+permalink: /led-starter/
+cluster: tl
+paginatype: uitleg
+keyword: "starter tl lamp"
+updated: "2026-12-15"
+title: "Starter van een TL-lamp en de LED-starter: wat is het verschil? | Ledvervanger"
+description: "Wat doet de starter in een TL-armatuur, hoe vervang je hem, en waarom hoort bij een LED-buis een LED-starter? Met de typen S10 en S2."
+h1: "De starter en de LED-starter"
+lead: "De starter is het kleine busje naast de TL-buis. Bij een gewone buis helpt hij bij het aangaan. Bij een LED-buis neemt een LED-starter zijn plaats in."
+heroFoto: "starter"
+heroAlt: "Hand draait een starter uit een TL-armatuur"
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "TL-buis", href: "/tl-vervangen-door-led/" }, { name: "Starter", href: "/led-starter/" }]
+kort:
+  - "<strong>Met een nieuwe TL-buis:</strong> zet een gewone starter terug die bij het wattage past, bijvoorbeeld een S10 voor 4 tot 65 W."
+  - "<strong>Met een LED-buis:</strong> de oude starter gaat eruit en de LED-starter die bij de buis zit gaat erin."
+howtoName: "Een starter van een TL-armatuur vervangen"
+steps:
+  - t: "Stroom eraf"
+    p: "Zet de schakelaar uit."
+  - t: "Starter eruit"
+    p: "Draai de starter linksom tot hij loskomt."
+  - t: "Nieuwe starter erin"
+    p: "Zet de pinnen in de houder en draai rechtsom tot hij vastzit."
+  - t: "Testen"
+    p: "Zet de stroom erop en kijk of de buis aangaat."
+faq:
+  - v: "Waar zit de starter?"
+    a: "In een houder naast, onder of aan het uiteinde van de buis. Soms zit hij achter de kap."
+  - v: "Wat is het verschil tussen een S10 en een S2?"
+    a: "Het wattagebereik: de S10 in het aanbod is voor buizen van 4 tot 65 W, de S2 voor 4 tot 22 W. Kijk welk type er nu in zit en zet hetzelfde terug."
+  - v: "Mijn armatuur heeft geen starter. Wat nu?"
+    a: "Dan heeft het een elektronisch voorschakelapparaat. Een LED-buis vraagt dan ombouwen; zie <a href=\"/voorschakelapparaat/\">voorschakelapparaat</a>."
+verwant:
+  - { label: "PL-lamp vervangen", href: "/pl-lamp-vervangen-door-led/", foto: "pl-c", line: "De insteeklamp met 2 of 4 pinnen" }
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+scripts: ["/js/kaart.js"]
+---
+{%- from "macros.njk" import kaart, veilig %}
+<div class="prose">
+  <h2 id="wat">Wat een starter doet</h2>
+  <p>Een gewone T8-buis op een spoel heeft een starter nodig om aan te gaan. Een armatuur met starter heeft een conventioneel <a href="/voorschakelapparaat/">voorschakelapparaat</a>; daardoor past een LED-buis er direct in.</p>
+
+  <h2 id="led-starter">De LED-starter</h2>
+  <p>Een LED-starter lijkt op een gewone starter, maar hoort bij een LED-buis. De LED T8-buizen in het aanbod komen met een LED-starter. Zet je een LED-buis in, dan gaat de oude starter eruit en de LED-starter erin.</p>
+  {{ veilig("Wissel ze niet om.", "Een gewone starter hoort bij een TL-buis, een LED-starter bij een LED-buis. Gebruik de starter die bij de buis zit.") }}
+
+  <h2 id="vervangen">Een starter vervangen</h2>
+  <ol class="stappen">
+    {%- for s in steps %}<li><h3>{{ s.t }}</h3><p>{{ s.p }}</p></li>{% endfor %}
+  </ol>
+
+  <h2 id="kopen">Een gewone starter nodig?</h2>
+  <p>Blijf je bij een TL-buis, dan zijn er gewone starters, zoals de S10 (4 tot 65 W) en de S2 (4 tot 22 W). <a class="link" href="{{ 'tl/tl-starters.html' | shop('tl', 'starter-cat') }}" rel="sponsored noopener">Bekijk de starters</a>.</p>
+  <p>Ga je naar LED, dan heb je geen losse starter nodig: hij zit bij de buis.</p>
+</div>
+<div class="producten wide">
+  {{ kaart(kaarten.sets["t8-120"], "tl", "starter-t8-120", kaarten.datum, "LED TL-buizen T8, 120 cm, met LED-starter") }}
+  {{ kaart(kaarten.sets["t8-60"], "tl", "starter-t8-60", kaarten.datum, "LED TL-buizen T8, 60 cm, met LED-starter") }}
+</div>

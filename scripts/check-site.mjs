@@ -1,0 +1,83 @@
+// Controleregels voor ledvervanger.nl, te draaien na `npm run build`.
+// Gebruik: node scripts/check-site.mjs            -> rapport, exitcode 1 bij een fout
+// Toetst: sitemap = alle indexeerbare pagina's, interne links bestaan, geen orphans,
+// één H1, unieke title, canonical naar zichzelf, clusterartikelen linken naar hun hub en de hub naar elk artikel.
+import fs from "node:fs";
+import path from "node:path";
+import clusters from "../src/_data/clusters.js";
+
+const SITE = "_site";
+const BASE = "https://www.ledvervanger.nl";
+const fouten = [], waarschuwingen = [];
+
+const htmlFiles = [];
+(function walk(d) {
+  for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, f.name);
+    if (f.isDirectory()) walk(p);
+    else if (f.name.endsWith(".html")) htmlFiles.push(p);
+  }
+})(SITE);
+
+const urlOf = (f) => "/" + path.relative(SITE, f).replace(/index\.html$/, "").replace(/\\/g, "/");
+const pages = {};
+// /assets/ bevat demo- en labpagina's van de tasteskill-kit; die krijgen in vercel.json een noindex-header
+for (const f of htmlFiles.filter((f) => !f.startsWith(path.join(SITE, "assets")))) {
+  const html = fs.readFileSync(f, "utf8");
+  const url = urlOf(f);
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || "";
+  const h1 = (html.match(/<h1[\s>]/g) || []).length;
+  const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
+  const links = [...html.matchAll(/<a [^>]*href="([^"#?]*)[^"]*"/g)].map((m) => m[1])
+    .filter((h) => h.startsWith("/") && !h.startsWith("//")).map((h) => (h.endsWith("/") || h.includes(".") ? h : h + "/"));
+  pages[url] = { title, canonical, h1, noindex, links: [...new Set(links)] };
+}
+
+const sitemap = fs.readFileSync(path.join(SITE, "sitemap.xml"), "utf8");
+const inSitemap = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(BASE, "")));
+
+const titles = {};
+for (const [url, p] of Object.entries(pages)) {
+  if (url === "/404/" || p.noindex) continue;
+  if (!inSitemap.has(url)) fouten.push(`${url} staat niet in de sitemap`);
+  if (p.h1 !== 1) fouten.push(`${url} heeft ${p.h1} H1's`);
+  if (p.canonical !== BASE + url) fouten.push(`${url} canonical is "${p.canonical}"`);
+  if (titles[p.title]) fouten.push(`${url} heeft dezelfde title als ${titles[p.title]}`);
+  titles[p.title] = url;
+  for (const l of p.links) {
+    const doel = l.split("#")[0];
+    if (!doel || doel.match(/\.(svg|png|jpg|webp|xml|txt|css|js)$/)) continue;
+    if (!pages[doel]) fouten.push(`${url} linkt naar ${doel}, die niet bestaat`);
+  }
+}
+for (const u of inSitemap) if (!pages[u]) fouten.push(`sitemap noemt ${u}, die niet bestaat`);
+
+// orphans: geen inkomende link vanaf een andere pagina
+for (const url of Object.keys(pages)) {
+  if (url === "/" || url === "/404/") continue;
+  const inkomend = Object.entries(pages).filter(([u, p]) => u !== url && p.links.includes(url)).length;
+  if (!inkomend) fouten.push(`${url} heeft geen inkomende interne link`);
+}
+
+// clusterregels
+for (const [id, c] of Object.entries(clusters)) {
+  const hub = pages[c.hub.href];
+  if (!hub) { fouten.push(`hub ${c.hub.href} (${id}) bestaat niet`); continue; }
+  for (const a of c.artikelen) {
+    const p = pages[a.href];
+    if (!p) { fouten.push(`clusterartikel ${a.href} (${id}) bestaat niet`); continue; }
+    if (!hub.links.includes(a.href)) fouten.push(`hub ${c.hub.href} linkt niet naar ${a.href}`);
+    if (!p.links.includes(c.hub.href)) fouten.push(`${a.href} linkt niet naar hub ${c.hub.href}`);
+    const zus = c.artikelen.filter((x) => x.href !== a.href && p.links.includes(x.href)).length;
+    if (zus < 2) waarschuwingen.push(`${a.href} linkt naar ${zus} zusterartikelen (minimaal 2)`);
+    const html = fs.readFileSync(path.join(SITE, a.href, "index.html"), "utf8");
+    if (!/gloeilampgoedkoop\.nl\/[^"]*utm_source=ledvervanger/.test(html)) fouten.push(`${a.href} heeft geen shoplink met UTM`);
+  }
+}
+
+console.log(`Pagina's: ${Object.keys(pages).length}, in sitemap: ${inSitemap.size}`);
+for (const w of waarschuwingen) console.log("LET OP  " + w);
+for (const f of fouten) console.log("FOUT    " + f);
+console.log(fouten.length ? `\n${fouten.length} fout(en)` : "\nAlle controleregels groen");
+process.exit(fouten.length ? 1 : 0);

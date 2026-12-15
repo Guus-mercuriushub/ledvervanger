@@ -15,6 +15,7 @@ export default function (cfg) {
   // Besparing per jaar: (oud - nieuw) W x uren x 365 / 1000 x prijs x aantal
   cfg.addFilter("besparing", (oud, nieuw, aantal = 1, uren = 3, prijs = 0.3) => (oud - nieuw) * uren * 365 / 1000 * prijs * aantal);
   cfg.addFilter("json", (v) => JSON.stringify(v));
+  cfg.addFilter("datumNL", (d) => new Date(d + "T12:00:00").toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" }));
   cfg.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
 
   // Responsieve foto: <picture> met WebP-breedtes uit src/img (gemaakt door de beeldscript)
@@ -32,7 +33,7 @@ export default function (cfg) {
   });
 
   // JSON-LD voor zoekmachines en AI-antwoorden: organisatie, website, en per pagina artikel, stappen, FAQ en kruimelpad
-  cfg.addShortcode("jsonld", (url, title, description, faq, steps, crumbs, ogType, howtoName) => {
+  cfg.addShortcode("jsonld", (url, title, description, faq, steps, crumbs, ogType, howtoName, updated) => {
     const base = "https://www.ledvervanger.nl";
     const org = {
       "@type": "Organization", "@id": `${base}/#organisatie`, name: "Ledvervanger", url: `${base}/`, logo: `${base}/favicon.svg`,
@@ -44,7 +45,7 @@ export default function (cfg) {
     if (ogType === "article") graph.push({
       "@type": "Article", headline: title.replace(/ \| Ledvervanger$/, ""), description, inLanguage: "nl-NL",
       url: base + url, mainEntityOfPage: base + url, image: `${base}/share.jpg`,
-      datePublished: "2026-12-14", dateModified: "2026-12-14",
+      datePublished: "2026-12-14", dateModified: updated || "2026-12-14",
       author: { "@id": `${base}/#organisatie` }, publisher: { "@id": `${base}/#organisatie` }
     });
     if (steps && steps.length) graph.push({
