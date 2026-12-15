@@ -11,7 +11,7 @@ for (const f of fs.readdirSync(SRC).filter((f) => f.endsWith(".njk"))) {
   const m = s.match(/^---\n([\s\S]*?)\n---/);
   if (!m) continue;
   const get = (k) => ((m[1].match(new RegExp(`^${k}:\\s*"?([^"\\n]*)"?`, "m")) || [])[1] || null);
-  const permalink = get("permalink");
+  const permalink = get("permalink") || (f === "index.njk" ? "/" : null);
   if (!permalink || permalink.endsWith(".xml")) continue;
   fm[permalink] = { bron: `src/${f}`, cluster: get("cluster"), paginatype: get("paginatype"), keyword: get("keyword"), updated: get("updated") };
 }
@@ -33,4 +33,5 @@ for (const [url, meta] of Object.entries(fm)) {
     updated: meta.updated, source_file: meta.bron, word_count: text.split(" ").length, html: main.trim(), text
   });
 }
-process.stdout.write(JSON.stringify(out));
+if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) process.stdout.write(JSON.stringify(out));
+export default out;

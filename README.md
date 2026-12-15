@@ -14,6 +14,8 @@ npm run build  # output in _site/
 ```
 
 ## Structuur
+- Agentteam: zie [AGENTS.md](AGENTS.md). Clusters en hun artikelen staan in `src/_data/clusters.js`; `npm run check` toetst de structuur na een build.
+- Supabase: elke productie-build zet alle pagina's in `public.pages` (scripts/sync-supabase.mjs, met `SYNC_TOKEN` in Vercel).
 - `src/index.njk`: startpagina (hero, vervangwijzer, fittingen, plekken, stappen, besparing, vergelijker, vragen).
 - `src/*-vervangen-door-led.njk`: gidsen op `src/_includes/article.njk` (front matter `steps` en `faq` vullen ook het HowTo/FAQ-schema).
 - `src/_data/lampen.js`: data van de vervangwijzer; `producten.js`: productkaarten met GLG-packshots in `src/img/shop/`.
