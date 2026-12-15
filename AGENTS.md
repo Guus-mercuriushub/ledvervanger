@@ -59,7 +59,7 @@ Teams werken zo zelfstandig mogelijk. Deze punten zijn van Guus. Maak er een rij
 2. Wijzigingen aan `DESIGN.md`, het logo of de regels van de designgate versoepelen.
 3. Wijzigingen aan de harde regels in dit bestand, aan `instellingen` of aan het mandaat in een rolomschrijving.
 4. Uitgaven boven `instellingen`: AI-beeld, betaalde tools, extra credits.
-5. Alles dat naar buiten gaat: mails, social, outreach, partners. Alleen als concept, nooit verzenden.
+5. Alles dat naar buiten gaat: mails, social, outreach, partners. Alleen als concept, nooit verzenden. Enige uitzondering (besluit Guus, 15 december 2026): het ochtendrapport van Review en Compliance naar `guus@mercuriushub.nl`.
 6. Een live pagina verwijderen, samenvoegen of een URL wijzigen.
 7. Nieuwe afhankelijkheden, nieuwe externe diensten of tracking die verder gaat dan cookieloos en zonder persoonsgegevens.
 8. Merk, afzender, Over ons, footer, algemene voorwaarden en alles juridisch.
