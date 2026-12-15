@@ -22,6 +22,19 @@ export default {
       { label: "Starter", href: "/led-starter/" }
     ]
   },
+  // Cluster 2 in de keywordmap: halogeen
+  halogeen: {
+    naam: "halogeenspot",
+    hub: { label: "Halogeen vervangen door LED", href: "/halogeen-vervangen-door-led/" },
+    artikelen: [
+      { label: "GU10 fitting", href: "/gu10-fitting/", line: "Herken hem aan de pinnen, 230 V zonder trafo", foto: "spot-erin" },
+      { label: "GU5.3 vervangen door LED", href: "/gu5-3-led/", line: "Eerst de 12V-trafo controleren", foto: "mr16" }
+    ],
+    footer: [
+      { label: "GU10", href: "/gu10-fitting/" },
+      { label: "GU5.3", href: "/gu5-3-led/" }
+    ]
+  },
   // Cluster 9 in de keywordmap; wordt direct na cluster 1 afgewerkt (besluit Guus, 15 dec 2026)
   gloeilamp: {
     naam: "gloeilamp",
