@@ -488,3 +488,48 @@ footer.closing { height: auto; padding-top: var(--sectie); }
 .choice__img--pack, .panel--pack, .verwant__img--pack { background: var(--p-surface); }
 .panel--pack img, .verwant__img--pack img { object-fit: contain !important; padding: var(--s-4); }
 .choice__img--pack img { object-fit: contain; padding: var(--s-3); }
+
+/* ================================================================ hero--kies (dec 2026): de hero is stap 1 van de vervangwijzer
+   Vraag als kop, vier lamprijen met het echte wattage (oud doorgestreept, LED in limoen), de echte foto ernaast.
+   Elke rij is een link naar de gids; met JavaScript kiest hij de soort in de wijzer en scrolt erheen. */
+.hero--kies .kies { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+.kies__tekst { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.kies__tekst > * + * { margin-top: var(--s-5); }
+.hero--kies h1 { margin: 0; font-size: min(var(--ly-h1), 4.25rem); }
+.kies__lijst { margin: var(--s-6) calc(-1 * var(--s-3)) 0; border-top: 1px solid var(--line-strong); }
+.kies__rij {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  min-height: 72px; padding: var(--s-3);
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink); text-decoration: none; transition: background-color var(--dur) var(--ease);
+}
+.kies__rij:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.kies__rij:focus-visible { outline: 2px solid var(--p-lime); outline-offset: 2px; }
+.kies__naam { display: grid; gap: 2px; font-size: 1.25rem; font-weight: 500; line-height: 1.25; }
+.kies__lijn { font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+.kies__watt { flex: none; display: flex; align-items: baseline; gap: var(--s-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kies__watt s { font-size: var(--t-small); color: var(--muted); text-decoration-thickness: 1px; }
+.kies__watt b { font-size: 1.375rem; font-weight: 500; color: var(--p-lime); }
+.kies__hulp, .kies__trust { font-size: var(--t-small); color: var(--muted); }
+.kies__hulp .link { color: var(--ink); }
+.kies__trust { margin-top: var(--s-2); }
+.kies__beeld { display: flex; flex-direction: column; gap: var(--s-3); min-height: 0; }
+.kies__beeld > picture { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.kies__beeld > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+.kies__onderschrift { font-size: var(--t-small); color: var(--muted); }
+@media (min-width: 1024px) {
+  .hero--kies .kies { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0; height: 100%; }
+  .kies__tekst { grid-column: 1 / span 6; }
+  .kies__beeld { grid-column: 8 / -1; align-self: center; }
+  .kies__beeld > picture { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 639px) {
+  .kies__rij { min-height: 64px; }
+  .kies__naam { font-size: 1.125rem; }
+  .kies__watt b { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .kies__rij { transition: none; } }
+/* hero--kies groeit mee als een scherm de vraag, de vier rijen en de foto niet kan houden (tablet, laag laptopscherm) */
+main > .hero.hero--kies { height: auto; min-height: 100vh; min-height: 100svh; }
+.hero.hero--kies > .wrap { height: auto; min-height: 100%; }
+@media (min-width: 1024px) { .hero--kies > .wrap { align-content: center; } }

@@ -21,22 +21,31 @@ faq:
     link: { tekst: "Bekijk LED PL-lampen", path: "led-pl.html", blok: "faq-pl" }
 ---
 {%- import "macros.njk" as macros %}
-<section class="hero hero--product ground-inverse" aria-labelledby="hero-h">
-  <div class="wrap"><div class="hero-text hero__in">
-    <div class="hero__head">
-      <div>
-        <h1 id="hero-h">LED voor je oude gloeilamp, halogeen-, TL- of PL-lamp</h1>
-        <p class="hero__lead">Kies wat er nu in zit en zie of de LED direct past. Een halogeenspot van 50 W wordt een LED-spot van 5 W.</p>
-      </div>
-      <div class="btn-row"><a class="btn btn--primary" href="#wijzer">Vind je LED</a><a class="btn btn--secondary" href="#fittingen">Herken je fitting</a></div>
-      <ul class="hero__trust" aria-label="Zo werkt Ledvervanger">
-        <li>Geen account en geen cookies</li>
-        <li>Elke berekening met zichtbare aannames</li>
-        <li>Prijzen en voorraad van {{ kaarten.datum }}</li>
-      </ul>
+{%- set rijen = [
+  { type: "halogeen", naam: "Halogeenspot", lijn: "GU10 of GU5.3, in plafond of keuken", o: lampen.halogeen.opties | optie("gu10-50"), gids: "/halogeen-vervangen-door-led/" },
+  { type: "tl", naam: "TL-buis", lijn: "Lange buis in garage, schuur of keuken", o: lampen.tl.opties | optie("t8-120"), gids: "/tl-vervangen-door-led/" },
+  { type: "pl", naam: "PL-lamp", lijn: "Insteeklamp met plastic voet", o: lampen.pl.opties | optie("g24d1-13"), gids: "/pl-lamp-vervangen-door-led/" },
+  { type: "gloeilamp", naam: "Gloeilamp", lijn: "E27 of E14, ook kaarslamp", o: lampen.gloeilamp.opties | optie("e27-40"), gids: "/gloeilamp-vervangen-door-led/" }
+] %}
+<section class="hero hero--kies ground-inverse" aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text hero__in kies">
+    <div class="kies__tekst">
+      <h1 id="hero-h">Welke LED past in je oude lamp?</h1>
+      <p class="hero__lead">Kies wat er nu in zit. Je ziet of de LED direct past, of er iets om moet en wat hij per jaar scheelt.</p>
+      <nav class="kies__lijst" aria-label="Kies je lamp">
+        {%- for r in rijen %}
+        <a class="kies__rij" href="{{ r.gids }}" data-kies="{{ r.type }}">
+          <span class="kies__naam">{{ r.naam }}<span class="kies__lijn">{{ r.lijn }}</span></span>
+          <span class="kies__watt"><span class="sr-only">van {{ r.o.oudW | nlnum }} watt naar {{ r.o.nieuwW | nlnum }} watt</span><s aria-hidden="true">{{ r.o.oudW | nlnum }} W</s> <b aria-hidden="true">{{ r.o.nieuwW | nlnum }} W</b></span>
+        </a>
+        {%- endfor %}
+      </nav>
+      <p class="kies__hulp">Weet je niet wat je hebt? <a class="link" href="#fittingen">Herken je lamp aan de voet</a></p>
+      <p class="kies__trust">Geen account en geen cookies. Prijzen en voorraad van {{ kaarten.datum }}.</p>
     </div>
-    <div class="hero__stage">
-      <picture><source media="(min-width: 1000px)" srcset="/img/hero-dicht-960.webp 960w, /img/hero-dicht-1600.webp 1600w" sizes="100vw">{% foto "hero", "Twee handen houden een oude halogeenspot GU10 met glazen reflector en een witte LED-spot GU10 naast elkaar", { eager: true, sizes: "(max-width: 639px) 800px, (min-width: 1440px) 1440px, 100vw", style: "--ly-pos: 50% 46%", extra: 'data-source="shoot" data-subject="een halogeenspot en een LED-spot GU10 in twee handen"' } %}</picture>
+    <div class="kies__beeld">
+      <picture><source media="(min-width: 1024px)" srcset="/img/hero-dicht-960.webp 960w, /img/hero-dicht-1600.webp 1600w" sizes="45vw">{% foto "hero", "Twee handen houden een oude halogeenspot GU10 met glazen reflector en een witte LED-spot GU10 naast elkaar", { eager: true, sizes: "(min-width: 1024px) 50vw, 100vw", style: "--ly-pos: 48% 50%", extra: 'data-source="shoot" data-subject="een halogeenspot en een LED-spot GU10 in twee handen"' } %}</picture>
+      <p class="kies__onderschrift">Links een halogeenspot GU10, rechts een LED-spot GU10: dezelfde voet, dus hij past.</p>
     </div>
   </div></div>
 </section>
@@ -44,7 +53,7 @@ faq:
 <section class="section" id="wijzer" aria-labelledby="wijzer-h">
   <div class="wrap grid grid--top">
     <div class="span-6 wijzer-intro">
-      <h2 id="wijzer-h">Welke LED past in jouw lamp?</h2>
+      <h2 id="wijzer-h">Zoek de LED voor jouw lamp</h2>
       <p class="t-lead">Kies wat er nu in zit. Je ziet of de LED direct past, wat je armatuur eventueel nodig heeft en wat hij per jaar scheelt.</p>
       <p class="t-small">Stroom eraf voordat je iets losdraait. Twijfel je? Laat een installateur het doen.</p>
     </div>
