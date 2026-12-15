@@ -81,6 +81,7 @@ Guus antwoordt in een chat met Claude of door `status` en `antwoord` in `besliss
 8. **Niets aan de GLG-backend. Geen Over ons-pagina en geen GLG-verwijzing in de footer** (besluit Guus, december 2026).
 9. **Tempo en budget uit `instellingen`.** Standaard: per nacht hoogstens 2 nieuwe pagina's en 5 wijzigingen aan bestaande pagina's, per URL hoogstens één wijzigingsronde per 28 dagen, 3.000 Ahrefs-units per nacht voor alle teams samen.
 10. **Werktijd.** Alleen tussen 19:00 en 05:00. Rond om 04:45 af, ook als het werk niet klaar is.
+    **Uitzondering handmatige run:** staat in de opdracht (extra bericht bij de start) dat het een handmatige run van Guus is, dan geldt het venster niet: voer je opdracht dan volledig uit en rond af binnen 60 minuten. Zonder zo'n bericht blijft het venster hard. Weekdagroosters volgen dan de weekdag die in dat bericht staat; staat er geen, kies dan de dag met de meeste openstaande taken.
 11. **Alleen review mergt naar `main`** (uitzondering: `docs/` en `labs/`).
 
 ## Zuinig werken
