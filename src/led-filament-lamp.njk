@@ -1,0 +1,97 @@
+---
+layout: article.njk
+permalink: /led-filament-lamp/
+cluster: gloeilamp
+paginatype: uitleg
+keyword: "filament lamp"
+updated: "2026-12-15"
+title: "LED-filamentlamp: wat het is en welke je kiest | Ledvervanger"
+description: "Een LED-filamentlamp lijkt op een gloeilamp en past in dezelfde fitting. Welk wattage vervangt welke gloeilamp, en wat kost hij per jaar aan stroom?"
+h1: "LED-filamentlamp: lijkt op een gloeilamp, past in dezelfde fitting"
+lead: "Een LED-filamentlamp heeft dunne lichtstaafjes achter helder glas. Hij ziet eruit als een gloeilamp en past in dezelfde fitting."
+heroFoto: "gloeilamp-filament"
+heroAlt: "LED-filamentlamp met E27-fitting aan een snoerpendel boven een houten eettafel"
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "Gloeilamp", href: "/gloeilamp-vervangen-door-led/" }, { name: "LED-filamentlamp", href: "/led-filament-lamp/" }]
+kort:
+  - "<strong>Wat het is:</strong> een LED-lamp met dunne lichtstaafjes (filamenten) achter helder glas. Het lijkt op een gloeidraad."
+  - "<strong>Zelfde fitting:</strong> E27, E14 of B22d, in dezelfde vorm als je gloeilamp. Je hoeft niets om te bouwen."
+  - "<strong>Wattage:</strong> Gloeilampgoedkoop zet bij elke LED welk gloeilamp-wattage hij vervangt, bijvoorbeeld 4 W voor 40 W. Dat is een aanduiding, geen meting."
+faq:
+  - v: "Wat is een LED-filamentlamp?"
+    a: "Een LED-filamentlamp is een LED-lamp met dunne lichtstaafjes (filamenten) achter helder of mat glas. Die staafjes lijken op de gloeidraad van een gloeilamp. Hij heeft dezelfde fitting en vorm als een gloeilamp, bijvoorbeeld als standaardlamp, kogellamp, kaarslamp of globelamp. Je hoeft niets om te bouwen."
+  - v: "Past een LED-filamentlamp in mijn fitting?"
+    a: "Ja, als de fitting en de vorm gelijk zijn aan die van je gloeilamp. Gloeilampgoedkoop heeft LED-filamentlampen met een E27-, E14- en B22d-fitting. Kijk eerst naar de voet van je oude lamp, kies dan dezelfde vorm, zodat hij in de kap of het armatuur past."
+  - v: "Welk wattage LED-filament vervangt mijn gloeilamp?"
+    a: "Dat staat bij elke lamp: Gloeilampgoedkoop noemt welk gloeilamp-wattage hij vervangt. Bij een standaardlamp op E27 vervangt een LED van 3 W een gloeilamp van 25 W, 4 W een van 40 W, 6 W een van 60 W en 7 W een van 75 W. Dat is een aanduiding, geen meting."
+  - v: "Kan ik een LED-filamentlamp dimmen?"
+    a: "Alleen als de lamp dimbaar is. Gloeilampgoedkoop noemt dat in de naam of de url van de lamp, bijvoorbeeld bij sommige Lighto-lampen. Welke dimmer past staat niet in de productdata. Kijk daarvoor op de verpakking of bij de fabrikant van de lamp en de dimmer."
+  - v: "Wat kost een LED-filamentlamp per jaar aan stroom?"
+    a: "Dat hangt af van het wattage en de uren. Bij 3 uur per dag en € 0,30 per kWh kost een LED van 4 W € 1,31 per jaar aan stroom. De gloeilamp van 40 W die hij vervangt kost € 13,14. Zet de uren in het blok hieronder om te zien wat jouw situatie kost."
+verwant:
+  - { label: "Gloeilamp kiezen", href: "/gloeilamp/", foto: "woonkamer", line: "Fitting, vorm en wattage van de gloeilamp" }
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+  - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "badkamer", line: "Wat je lampen per plek kosten" }
+scripts: ["/js/reken.js"]
+---
+{%- from "macros.njk" import vergelijk as vergelijkBlok, veilig %}
+<section class="prose" aria-labelledby="vervangt-h">
+  <h2 id="vervangt-h">Welk wattage vervangt welke gloeilamp?</h2>
+  <p>Gloeilampgoedkoop noemt bij elke LED-filamentlamp welke gloeilamp hij vervangt. Hieronder staan de standaardlampen op E27 en de kaarslampen op E14, met het wattage uit de productnaam.</p>
+  <table>
+    <thead><tr><th scope="col">Vorm</th><th scope="col">Je gloeilamp</th><th scope="col">LED-filament</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Standaardlamp E27</th><td>25 W</td><td>3 W</td></tr>
+      <tr><th scope="row">Standaardlamp E27</th><td>40 W</td><td>4 W</td></tr>
+      <tr><th scope="row">Standaardlamp E27, mat</th><td>60 W</td><td>6 W</td></tr>
+      <tr><th scope="row">Standaardlamp E27</th><td>75 W</td><td>7 W</td></tr>
+      <tr><th scope="row">Standaardlamp E27</th><td>140 W</td><td>11 W</td></tr>
+      <tr><th scope="row">Kaarslamp E14</th><td>30 W</td><td>3 W</td></tr>
+      <tr><th scope="row">Kaarslamp E14</th><td>40 W</td><td>4 W</td></tr>
+    </tbody>
+  </table>
+  <p class="t-small muted">"Vervangt" is de aanduiding van Gloeilampgoedkoop, geen meting. Wattages uit de productnamen, 15 december 2026.</p>
+</section>
+
+<section class="prose" aria-labelledby="vorm-h">
+  <h2 id="vorm-h">Welke vormen zijn er?</h2>
+  <p>Er is een LED-filamentlamp in dezelfde vormen als de gloeilamp. Kies de vorm van je oude lamp, dan past hij in je kap of armatuur.</p>
+  <ul>
+    <li><a class="link" href="{{ 'led-filament/standaardlampen.html' | shop('led-filament', 'vorm-standaard') }}" rel="sponsored noopener">Bekijk de standaardlampen</a>: E27 en B22d.</li>
+    <li><a class="link" href="{{ 'led-filament/kaarslampen.html' | shop('led-filament', 'vorm-kaars') }}" rel="sponsored noopener">Bekijk de kaarslampen</a>: E14.</li>
+    <li><a class="link" href="{{ 'led-filament/kogellampen.html' | shop('led-filament', 'vorm-kogel') }}" rel="sponsored noopener">Bekijk de kogellampen</a>: E27, E14 en B22d.</li>
+    <li><a class="link" href="{{ 'led-filament/globelampen.html' | shop('led-filament', 'vorm-globe') }}" rel="sponsored noopener">Bekijk de globelampen</a>: E27, onder meer 125 mm.</li>
+  </ul>
+</section>
+
+<section class="prose" aria-labelledby="lumen-h">
+  <h2 id="lumen-h">Hoeveel licht en welke kleur?</h2>
+  <p>Lumen en kleurtemperatuur staan niet bij elke lamp in de productdata. Bij een deel van de Lighto-lampen staan ze wel in de url. Bij de Bailey- en Philips-lampen staan ze er niet: kijk daarvoor op de verpakking of bij de fabrikant.</p>
+  <table>
+    <thead><tr><th scope="col">Lamp</th><th scope="col">Lumen</th><th scope="col">Kleurtemperatuur</th><th scope="col">Dimbaar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lighto helder E27, 2,5 W</th><td>250 lm</td><td>2700 K</td><td>Ja</td></tr>
+      <tr><th scope="row">Lighto helder E27, 4,5 W, met lichtsensor</th><td>470 lm</td><td>2700 K</td><td>Niet vermeld</td></tr>
+      <tr><th scope="row">Lighto goud E27, 2,5 W</th><td>225 lm</td><td>2200 K</td><td>Ja</td></tr>
+      <tr><th scope="row">Lighto goud E27, 4 W</th><td>250 lm</td><td>1800 K</td><td>Ja</td></tr>
+    </tbody>
+  </table>
+  <p class="t-small muted">Uit de productnaam en de url bij Gloeilampgoedkoop, 15 december 2026.</p>
+</section>
+
+<section class="prose" aria-labelledby="naast-h">
+  <h2 id="naast-h">Wat kost een LED-filamentlamp per jaar aan stroom?</h2>
+  <p>Links de gloeilamp, rechts de LED-filamentlamp met dezelfde fitting en vorm. Schuif met de uren en zie wat elk per jaar aan stroom kost.</p>
+</section>
+{{ vergelijkBlok(vergelijk.paren["e27-25"], "led-filament", "filament-e27-25", vergelijk.datum) }}
+{{ vergelijkBlok(vergelijk.paren["e14k-40"], "led-filament", "filament-e14k-40", vergelijk.datum) }}
+
+<section class="prose" aria-labelledby="veilig-h">
+  <h2 id="veilig-h">Waar let je op bij het wisselen?</h2>
+  {{ veilig("Eerst uitschakelen.", "Zet de lamp uit en laat een gloeilamp afkoelen voordat je hem wisselt.") }}
+  <ul>
+    <li><strong>Controleer de spanning.</strong> Een LED-filamentlamp voor 12, 24, 42 of 130 V hoort niet in een gewone fitting op 230 V. De spanning staat bij Gloeilampgoedkoop in de productnaam.</li>
+    <li><strong>Dimmen:</strong> kies alleen een lamp waarbij dimbaar staat en lees op de verpakking of fabrikantsite welke dimmer past.</li>
+    <li><strong>Werk je aan vaste bedrading of aan het armatuur zelf?</strong> Laat dat aan een installateur over.</li>
+  </ul>
+  <p>Meer over de gloeilamp zelf lees je bij <a class="link" href="/gloeilamp/">gloeilamp kiezen</a>. Het hele overzicht staat bij <a class="link" href="/gloeilamp-vervangen-door-led/">gloeilamp vervangen door LED</a>.</p>
+</section>
