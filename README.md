@@ -25,8 +25,9 @@ npm run build  # output in _site/
 - SEO/GEO: JSON-LD via shortcode `jsonld`, `sitemap.xml`, `robots.txt`, `llms.txt`. Canonical en alle absolute links wijzen naar https://www.ledvervanger.nl (ledvervanger.nl stuurt in Vercel door naar www).
 
 ## Controles
-- tasteskill-gate: `node ~/.claude/skills/design-taste-frontend/scripts/gate.mjs _site/index.html --root _site`
-- Hallmark: `sloplint.mjs _site/index.html src/css/site.css --genre editorial`
+- Designgate (draait ook in cloudsessies): `npm run build && npm run gate` of `node scripts/design-gate.mjs /fittingen/`. Toetst `DESIGN.md` in Chrome op 390, 768 en 1440 px.
+- Structuur: `npm run check`.
+- De oude tasteskill-gate en Hallmark staan alleen op de computer van Guus en worden niet meer gebruikt door het team.
 
 ## Metingen (Supabase)
 - Project `ledvervanger` (ref `nsmlavwfthnaclusuqpq`, Frankfurt) in de organisatie Mercuriushub.

@@ -7,9 +7,11 @@
   "scripts": {
     "build": "eleventy && node scripts/glg-export.mjs && node scripts/sync-supabase.mjs",
     "start": "eleventy --serve",
-    "check": "node scripts/check-site.mjs"
+    "check": "node scripts/check-site.mjs",
+    "gate": "node scripts/design-gate.mjs"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.2"
+    "@11ty/eleventy": "3.1.2",
+    "playwright-core": "^1.66.0"
   }
 }

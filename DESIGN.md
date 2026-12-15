@@ -38,16 +38,17 @@ Een abstracte bliksem uit twee schuine, afgeronde parallellogrammen: de bovenste
 - Navigatie: kaartenmenu onder "Vervangen". Afsluiting: foto-slot met kolommen eronder.
 
 ## Beeld
-- Alleen foto's: ultrarealistisch, warm licht, echte handen en echte armaturen. Geen illustraties of iconen als decor.
-- Productbeelden: de packshots van Gloeilampgoedkoop op wit, credit in de footer.
+- Foto's: ultrarealistisch, warm licht, echte handen en echte armaturen. Geen illustraties of iconen als decor.
+- Echte foto's gaan voor. AI-beeld is toegestaan waar een echte foto ontbreekt, binnen het weekbudget in `instellingen`; op AI-sfeerbeelden geen onnodige personen, geen tekst of logo's in beeld, en nooit een AI-beeld als productfoto.
+- Productbeelden: de packshots van Gloeilampgoedkoop op wit.
 - Elke foto één keer per pagina.
 
 ## Beweging
-De kit-motionlaag (`src/assets/motion`): hero komt één keer binnen, kaarten tillen 2px op bij hover, foto's zoomen 1.03 in hun kader. Twee scroll-momenten op de startpagina: `pinned-chapters` (stappen) en `word-highlight` (besparingszin). Alles staat stil bij `prefers-reduced-motion`.
+De kit-motionlaag (`src/assets/motion`): hero komt één keer binnen, kaarten tillen 2px op bij hover, foto's zoomen 1.03 in hun kader. Twee scroll-momenten op de startpagina: `pinned-chapters` (stappen) en `word-highlight` (besparingszin). Scrollyselling in gekozen secties van andere pagina's: zie `docs/scrollyselling.md`. Alles staat stil bij `prefers-reduced-motion`.
 
 ## Tekst
 - Nederlands, je-vorm, korte zinnen, feiten met eenheid (W, mm, €).
 - Knoppen: werkwoord + object ("Vind je LED", "Bekijk de LED-buis").
-- Altijd "Een initiatief van Gloeilampgoedkoop"; nooit "onafhankelijk".
+- Nooit "onafhankelijk".
 - Verboden: "de beste", "revolutionair", "bespaar tot …%", "scherpe prijs", uitroeptekens, verzonnen reviews of metingen.
 - Shoplinks: `rel="sponsored noopener"` en UTM via het `shop`-filter.
