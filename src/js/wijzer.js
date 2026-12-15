@@ -3,7 +3,7 @@
 const root = document.querySelector('[data-wijzer]');
 if (root) {
   const data = JSON.parse(document.getElementById('wijzer-data').textContent);
-  const prod = JSON.parse(document.getElementById('wijzer-producten').textContent);
+  const kaartVoor = JSON.parse(document.getElementById('wijzer-kaarten').textContent);
   const $ = (s) => root.querySelector(s);
   const steps = { type: $('[data-step="type"]'), optie: $('[data-step="optie"]'), uitkomst: $('[data-step="uitkomst"]') };
   const PRIJS = 0.3;
@@ -74,10 +74,16 @@ if (root) {
     return { tag: 'Past direct', titel: `Past direct: ${o.nieuw}`, tekst: 'GU10 werkt op 230 V. Draai de halogeenspot los en druk en draai de LED-spot erin.', ok: true };
   }
 
-  function productVoor(o) {
-    if (st.type === 'tl') return o.code === 'T5' ? prod.t5 : prod.t8;
-    if (st.type === 'pl') return o.code === 'G23' ? prod.plS : o.code === '2G11' ? prod.plL : prod.plC;
-    return o.code === 'GU5.3' ? prod.gu53 : prod.gu10;
+  // de productkaart bij deze optie: een kopie van het sjabloon dat de build per situatie maakte
+  function zetKaart(o) {
+    const plek = $('[data-kaart-plek]');
+    const tpl = kaartVoor[o.id] && root.querySelector(`template[data-kaart-set="${kaartVoor[o.id]}"]`);
+    plek.replaceChildren();
+    if (!tpl) return null;
+    plek.append(tpl.content.cloneNode(true));
+    const kaart = plek.querySelector('[data-kaart]');
+    if (kaart) window.lvKaart?.(kaart);
+    return kaart;
   }
 
   function reken() {
@@ -86,6 +92,7 @@ if (root) {
     const v = (o.oudW - o.nieuwW) * st.uren * 365 / 1000 * PRIJS * st.aantal;
     $('[data-euro]').textContent = euro(v);
     $('[data-aantal]').textContent = st.aantal;
+    $('[data-kost-label]').textContent = st.aantal === 1 ? 'Je oude lamp kost je' : 'Je oude lampen kosten je';
     $('[data-aanname]').textContent = `${st.aantal} ${st.aantal === 1 ? 'lamp' : 'lampen'}, ${st.uren} uur per dag, € 0,30 per kWh${o.schatting ? '. Het LED-wattage is een gemiddelde van het aanbod' : ''}.`;
   }
 
@@ -94,26 +101,25 @@ if (root) {
     $('[data-tag]').textContent = r.tag;
     $('[data-tag]').dataset.ok = r.ok ? '1' : r.geen || r.blog ? '0' : 'half';
     $('[data-titel]').textContent = r.titel;
-    $('[data-tekst]').textContent = r.tekst;
+    $('[data-tekst]').textContent = r.tekst + (st.type === 'tl' && !r.geen ? ' Nieuwe TL-buizen mogen sinds 24 augustus 2023 niet meer in de EU op de markt komen.' : '');
     const calc = $('[data-calc]'), shopBox = $('[data-shop]'), link = $('[data-shoplink]');
     calc.hidden = !o.nieuwW;
     if (o.nieuwW) { $('[data-oud]').textContent = w(o.oudW); $('[data-nieuw]').textContent = w(o.nieuwW); reken(); }
+    const anders = $('[data-anders]');
+    const kaart = r.blog || r.geen ? null : zetKaart(o);
+    if (!kaart) $('[data-kaart-plek]').replaceChildren();
+    anders.hidden = !!kaart;
+    shopBox.hidden = false;
     if (r.blog) {
-      shopBox.hidden = false;
-      $('[data-shopimg]').hidden = true;
       $('[data-product]').textContent = 'Uitleg op het blog van Gloeilampgoedkoop';
       link.href = BLOG; link.rel = 'noopener'; link.firstChild.textContent = 'Lees de uitleg';
-    } else {
-      const p = productVoor(o);
-      shopBox.hidden = false;
-      const img = $('[data-shopimg]');
-      img.hidden = false; img.src = `/img/shop/${p.foto}.webp`; img.alt = p.naam;
-      $('[data-product]').textContent = r.geen ? 'Het hele aanbod bij Gloeilampgoedkoop' : (o.nieuw || p.naam);
+    } else if (!kaart) {
+      $('[data-product]').textContent = r.geen ? 'Het hele aanbod bij Gloeilampgoedkoop' : (o.nieuw || '');
       link.href = shop(o.path, o.id); link.rel = 'sponsored noopener';
-      link.firstChild.textContent = r.geen ? 'Bekijk het aanbod' : st.type === 'tl' ? 'Bekijk de LED-buis' : st.type === 'pl' ? 'Bekijk de LED-PL' : 'Bekijk de LED-spot';
+      link.firstChild.textContent = 'Bekijk het aanbod';
     }
     $('[data-gids]').href = GIDS[st.type];
-    window.lvTrack?.('wijzer_uitkomst', { type: st.type, optie: o.id, starter: st.starter, oordeel: r.ok ? 'past' : r.geen ? 'geen' : r.blog ? 'blog' : 'aanpassen', product: r.blog ? 'blog' : (productVoor(o)?.naam || null) });
+    window.lvTrack?.('wijzer_uitkomst', { type: st.type, optie: o.id, starter: st.starter, oordeel: r.ok ? 'past' : r.geen ? 'geen' : r.blog ? 'blog' : 'aanpassen', product: r.blog ? 'blog' : (kaart?.querySelector('.pkaart__naam')?.textContent || null) });
     show('uitkomst');
     $('[data-titel]').setAttribute('tabindex', '-1');
     $('[data-titel]').focus({ preventScroll: true });

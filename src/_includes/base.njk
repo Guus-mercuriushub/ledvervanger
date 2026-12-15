@@ -112,6 +112,9 @@
   </div>
 </footer>
 
+{%- if page.url == "/" %}
+<nav class="actionbar" aria-label="Snel naar de vervangwijzer"><a class="btn btn--primary" href="/#wijzer">Vind je LED</a></nav>
+{%- endif %}
 <script defer src="/js/track.js" data-sb-url="{{ site.supabase.url }}" data-sb-key="{{ site.supabase.key }}"></script>
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>

@@ -305,3 +305,86 @@ legend { padding: 0; }
   main #stappen[data-moment].is-live > .mo-pc__grid { align-content: start; padding-top: 120px; }
 }
 
+
+/* ---------------------------------------------------------------- productkaart: tot drie LED's, swipen tussen de producten
+   wit op wit, los van de grond door een schaduw in drie lagen; de knop limoen, de korting nacht met limoen */
+.pkaart {
+  position: relative; width: 100%; max-width: 420px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s-4);
+  padding: var(--s-5); border-radius: var(--r-md); background: var(--p-bg); color: var(--p-ink); text-align: left;
+  box-shadow: 0 1px 2px rgba(15, 23, 32, .06), 0 6px 16px -4px rgba(15, 23, 32, .08), 0 24px 48px -12px rgba(15, 23, 32, .14);
+}
+.pkaart__beeld { position: relative; height: 240px; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.pkaart__foto { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.pkaart__foto img { width: 220px; height: 220px; max-width: 100%; object-fit: contain; pointer-events: none; }
+.pkaart__korting {
+  position: absolute; top: 0; left: 0; padding: 4px 8px; border-radius: var(--r-btn);
+  background: var(--p-ink); color: var(--p-lime); font-size: var(--t-label); line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.pkaart__teller { position: absolute; top: 2px; right: 0; margin: 0; font-size: var(--t-small); line-height: 21px; font-weight: 500; color: var(--p-muted); font-variant-numeric: tabular-nums; }
+.pkaart__info { display: grid; }
+.pkaart__item { grid-area: 1 / 1; display: grid; gap: var(--s-1); align-content: start; }
+.pkaart__naam { font: 500 20px/26px var(--font-text); letter-spacing: -0.01em; color: var(--p-ink); }
+.pkaart__regel { font-size: var(--t-small); line-height: 21px; color: var(--p-muted); }
+.pkaart__prijs { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) 10px; margin-top: var(--s-3); }
+.pkaart__nu { font: 400 38px/38px var(--font-display); font-stretch: var(--display-stretch); letter-spacing: var(--display-tracking); color: var(--p-ink); font-variant-numeric: tabular-nums; }
+.pkaart__prijs s { font-size: var(--t-body); color: var(--p-muted); font-variant-numeric: tabular-nums; }
+.pkaart__pct { font-size: var(--t-small); font-weight: 500; color: var(--p-lime-deep); }
+.pkaart__voorraad { font-size: var(--t-small); line-height: 20px; color: var(--p-muted); }
+.pkaart__acties { display: flex; gap: var(--s-2); align-items: stretch; margin-top: var(--s-1); }
+.pkaart__nav { display: flex; flex: none; border-radius: var(--r-btn); box-shadow: inset 0 0 0 1px var(--line-strong); overflow: hidden; }
+.pkaart__nav button { width: var(--btn-h); height: var(--btn-h); display: grid; place-items: center; border: 0; background: transparent; color: var(--p-ink); cursor: pointer; transition: background-color var(--dur) var(--ease); }
+.pkaart__nav button + button { box-shadow: inset 1px 0 0 var(--line-strong); }
+.pkaart__nav button:hover:not(:disabled) { background: var(--p-surface); }
+.pkaart__nav button:disabled { opacity: .35; cursor: default; }
+.pkaart__nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pkaart__cta {
+  flex: 1; min-height: var(--btn-h); display: flex; align-items: center; justify-content: center; padding: 0 var(--s-4); border-radius: var(--r-btn);
+  background: var(--p-lime); color: var(--p-ink); font: 500 16px/1.2 var(--font-text); text-align: center; text-decoration: none; transition: filter var(--dur) var(--ease);
+}
+.pkaart__cta[hidden] { display: none; }
+.pkaart__cta:hover { filter: brightness(.94); color: var(--p-ink); }
+.pkaart :is(button, a):focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+/* de morph: het product dat komt schuift mee in de swiperichting, het oude vervaagt */
+.pkaart__foto, .pkaart__item, .pkaart__korting { transition: opacity .26s ease, transform .46s cubic-bezier(.22, 1, .36, 1), filter .34s ease; }
+.pkaart__foto:not(.is-on) { opacity: 0; filter: blur(6px); transform: translateX(56px) scale(.9); }
+.pkaart__foto.is-voor { transform: translateX(-56px) scale(.9); }
+.pkaart__item:not(.is-on) { opacity: 0; filter: blur(5px); transform: translateX(16px); pointer-events: none; }
+.pkaart__item.is-voor { transform: translateX(-16px); }
+.pkaart__korting:not(.is-on) { opacity: 0; filter: blur(3px); transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) {
+  .pkaart__foto, .pkaart__item, .pkaart__korting { transition: opacity .15s linear; transform: none !important; filter: none !important; }
+}
+.pkaart-leeg { font-weight: 500; }
+
+/* ---------------------------------------------------------------- secties met productkaarten groeien mee met hun inhoud
+   (de rest van de pagina houdt het ritme van één scherm per sectie) */
+main > #wijzer, main > #fittingen, main > #plekken { height: auto; min-height: 100vh; min-height: 100svh; }
+#fittingen .grid.fill, #plekken .grid.fill { flex: none; }
+/* de wijzer zonder lege vlakte: hij is zo hoog als de stap die je ziet */
+.wijzer { min-height: 0; }
+@media (min-width: 1024px) { #wijzer > .wrap { grid-template-rows: auto; } .wijzer { align-self: start; } }
+.result { grid-template-columns: minmax(0, 1fr); }
+.result__shop { padding: 0; background: none; border-radius: 0; }
+.result__anders { display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: var(--r-md); background: var(--bg); }
+.result__anders[hidden] { display: none; }
+.result__anders .btn { justify-self: start; }
+/* fittingen: rechts de kaart van de fitting die je aanwijst */
+.fit-kaarten { display: grid; justify-items: stretch; align-content: start; }
+.fit-kaart[hidden] { display: none; }
+/* per plek: de rekenkaart en daaronder de passende LED */
+.plek-kolom { display: grid; gap: var(--s-5); align-content: start; justify-items: stretch; }
+.plek-kolom .pkaart { max-width: none; }
+.plekken .plek__img { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
+.faq__item .link { display: inline-block; margin-top: var(--s-2); }
+#vergelijk .btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+@media (max-width: 1023px) { .fit-kaarten { margin-top: var(--s-6); } .fit-kaarten .pkaart { max-width: none; } }
+/* smalle kaart (telefoon, in de wijzer): minder binnenruimte en een korte knoptekst, zodat de knoppen op één regel blijven */
+.result__shop { grid-template-columns: minmax(0, 1fr); }
+.pkaart { min-width: 0; container-type: inline-size; }
+.pkaart__kort { display: none; }
+@container (max-width: 340px) {
+  .pkaart__lang { display: none; }
+  .pkaart__kort { display: inline; }
+}
+@media (max-width: 479px) { .pkaart { padding: var(--s-4); } .pkaart__beeld { height: 210px; } }
+@media (min-width: 1024px) { .wijzer-intro { position: sticky; top: calc(var(--nav) + var(--s-6)); align-self: start; } }

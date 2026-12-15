@@ -13,3 +13,46 @@
 {% macro veilig(kop, tekst) %}
 <div class="let-op" role="note"><p><strong>{{ kop }}</strong> {{ tekst }}</p></div>
 {% endmacro %}
+
+{#- Productkaart: tot drie LED's om doorheen te swipen. set komt uit src/_data/kaarten.js (live prijs en voorraad van GLG). -#}
+{% macro kaart(set, campagne, blok, datum, label) %}
+{%- if set and set.items.length %}
+{%- set n = set.items.length %}
+<article class="pkaart" data-kaart aria-roledescription="carrousel" aria-label="{{ label or 'Passende LED' }}">
+  <div class="pkaart__beeld" data-kaart-veeg>
+    {%- for p in set.items %}
+    <div class="pkaart__foto{% if loop.first %} is-on{% else %} is-na{% endif %}" data-i="{{ loop.index0 }}"{% if not loop.first %} aria-hidden="true"{% endif %}><img src="{{ p.foto }}" alt="{{ p.naam }}" width="240" height="240" loading="lazy" decoding="async" draggable="false"></div>
+    {%- endfor %}
+    {%- for p in set.items %}{% if p.korting %}
+    <span class="pkaart__korting{% if loop.first %} is-on{% else %} is-na{% endif %}" data-i="{{ loop.index0 }}" aria-hidden="true">{{ p.korting }}% korting</span>
+    {%- endif %}{% endfor %}
+    {%- if n > 1 %}
+    <p class="pkaart__teller" aria-live="polite"><span class="visually-hidden">Product </span><span data-kaart-pos>1</span> / {{ n }}</p>
+    {%- endif %}
+  </div>
+  <div class="pkaart__info">
+    {%- for p in set.items %}
+    <div class="pkaart__item{% if loop.first %} is-on{% else %} is-na{% endif %}" data-i="{{ loop.index0 }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+      <p class="pkaart__naam">{{ p.naam }}</p>
+      <p class="pkaart__regel">{{ p.regel }}</p>
+      <p class="pkaart__prijs"><span class="pkaart__nu">{{ p.prijs }}</span>{% if p.van %}<s><span class="visually-hidden">van </span>{{ p.van }}</s><span class="pkaart__pct">{{ p.korting }}% korting</span>{% endif %}</p>
+      <p class="pkaart__voorraad">Op voorraad, prijs van {{ datum }}</p>
+    </div>
+    {%- endfor %}
+  </div>
+  <div class="pkaart__acties">
+    {%- if n > 1 %}
+    <div class="pkaart__nav">
+      <button type="button" data-kaart-vorige aria-label="Vorig product" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button type="button" data-kaart-volgende aria-label="Volgend product"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    {%- endif %}
+    {%- for p in set.items %}
+    <a class="pkaart__cta" data-i="{{ loop.index0 }}" href="{{ p.path | shop(campagne, blok ~ '-' ~ loop.index) }}" rel="sponsored noopener" aria-label="Bekijk {{ p.naam }} bij Gloeilampgoedkoop"{% if not loop.first %} hidden{% endif %}><span class="pkaart__lang">Bekijk bij Gloeilampgoedkoop</span><span class="pkaart__kort">Bekijk de LED</span></a>
+    {%- endfor %}
+  </div>
+</article>
+{%- else %}
+<p class="pkaart-leeg"><a class="link" href="{{ (set.cat if set else '') | shop(campagne, blok) }}" rel="sponsored noopener">Bekijk het aanbod</a></p>
+{%- endif %}
+{% endmacro %}
