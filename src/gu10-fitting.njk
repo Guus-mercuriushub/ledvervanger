@@ -1,0 +1,72 @@
+---
+layout: article.njk
+permalink: /gu10-fitting/
+cluster: halogeen
+paginatype: uitleg
+keyword: "gu10 fitting"
+updated: "2026-12-15"
+title: "GU10 fitting: zo herken je hem en welke LED-spot erin past | Ledvervanger"
+description: "Een GU10 heeft twee korte pinnen met een dikke kop en werkt op 230 V, zonder trafo. Zo herken je hem, zo zie je het verschil met GU5.3 en dit past erin."
+h1: "GU10 fitting: herken je hem aan de pinnen"
+lead: "Twee korte pinnen met een dikke kop, een kwartslag draaien en klaar. Een GU10 werkt direct op 230 V."
+heroFoto: "spot-erin"
+heroAlt: "Een spot wordt in een inbouwfitting in het plafond gedraaid"
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "Halogeen", href: "/halogeen-vervangen-door-led/" }, { name: "GU10 fitting", href: "/gu10-fitting/" }]
+kort:
+  - "<strong>Herkennen:</strong> twee korte pinnen met een dikke kop. Je draait de spot een kwartslag vast."
+  - "<strong>Spanning:</strong> 230 V. Je hebt geen trafo nodig."
+  - "<strong>Verschil met GU5.3:</strong> die heeft twee dunne, rechte pinnen en werkt op 12 V."
+faq:
+  - v: "Is GU10 hetzelfde als GU5.3?"
+    a: "Nee. Een GU10 heeft twee korte pinnen met een dikke kop en werkt op 230 V. Een GU5.3 heeft twee dunne, rechte pinnen en werkt op 12 V met een trafo. De spots passen niet in elkaars fitting, dus kijk altijd eerst naar de pinnen."
+  - v: "Heb ik een trafo nodig voor een GU10?"
+    a: "Nee. Een GU10 werkt op 230 V, dus direct op de netspanning. Een trafo hoort bij 12V-spots, zoals GU5.3. Zit er in jouw plafond wel een trafo bij de spot, dan heb je waarschijnlijk geen GU10 maar een 12V-spot, zoals een GU5.3."
+  - v: "Kan ik een halogeen GU10 door een LED-spot vervangen?"
+    a: "Ja. Een LED-spot met GU10-voet past in dezelfde fitting als je halogeenspot en werkt ook op 230 V. Je hoeft niets om te bouwen. Heb je een dimmer, kies dan een dimbare LED-spot en een dimmer die geschikt is voor LED."
+verwant:
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+  - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "keuken", line: "Spots in keuken en badkamer" }
+scripts: ["/js/kaart.js"]
+---
+{%- from "macros.njk" import kaart, veilig %}
+<div class="prose">
+  <h2 id="wat-is-gu10">Wat is een GU10-fitting?</h2>
+  <p>Een GU10 is een lampvoet met twee korte pinnen met een dikke kop. Je drukt de spot in de fitting en draait hem een kwartslag vast. De fitting werkt direct op 230 V, de spanning uit het stopcontact. Je hebt dus geen trafo nodig.</p>
+
+  <h2 id="herkennen">Hoe herken je een GU10?</h2>
+  <p>Kijk naar de pinnen. Een GU10 heeft twee korte pinnen met een dikke kop en zit met een kwartslag vast. Een spot met twee dunne, rechte pinnen is geen GU10 maar een GU5.3.</p>
+  <ol>
+    <li><strong>Zet de lamp uit</strong> en laat een halogeenspot eerst afkoelen. Hij wordt zo heet dat je je eraan brandt.</li>
+    <li><strong>Draai de spot een kwartslag</strong> en trek hem uit de fitting.</li>
+    <li><strong>Kijk naar de pinnen.</strong> Dikke kop: GU10. Dunne rechte pinnen: GU5.3.</li>
+  </ol>
+</div>
+
+<div class="tabel-wrap wide">
+  <table class="tabel">
+    <caption>GU10 en GU5.3 naast elkaar</caption>
+    <thead><tr><th scope="col"></th><th scope="col">GU10</th><th scope="col">GU5.3</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pinnen</th><td>Twee korte pinnen met een dikke kop</td><td>Twee dunne, rechte pinnen</td></tr>
+      <tr><th scope="row">Plaatsen</th><td>Indrukken en een kwartslag draaien</td><td>Recht erin duwen</td></tr>
+      <tr><th scope="row">Spanning</th><td>230 V</td><td>12 V</td></tr>
+      <tr><th scope="row">Trafo</th><td>Niet nodig</td><td>Nodig</td></tr>
+      <tr><th scope="row">LED vervangen</th><td>Spot eruit, LED-spot erin</td><td>Eerst de <a href="/gu5-3-led/">trafo controleren</a></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="prose">
+  <h2 id="led">Past een LED-spot in mijn GU10-fitting?</h2>
+  <p>Ja. Een LED-spot met GU10-voet past in dezelfde fitting als je halogeenspot en werkt ook op 230 V. Je hoeft niets om te bouwen. Heb je een dimmer, kies dan een dimbare LED-spot en een dimmer die geschikt is voor LED. Meer over het vervangen staat in de gids <a href="/halogeen-vervangen-door-led/">Halogeen vervangen door LED</a>.</p>
+  {{ veilig("Haal de spot er veilig uit.", "Zet de groep uit in de meterkast of draai de zekering los voordat je een spot verwisselt.") }}
+
+  <h2 id="kopen">Passende LED-spots met GU10-voet</h2>
+  <p>Allemaal GU10 op 230 V. De prijs en voorraad komen van Gloeilampgoedkoop.</p>
+</div>
+<div class="producten wide">
+  {{ kaart(kaarten.sets["gu10"], "gu10-fitting", "gu10-kaart", kaarten.datum, "LED-spots GU10") }}
+</div>
+<div class="prose">
+  <p><a class="link" href="{{ 'led/gu10-spots.html' | shop('gu10-fitting', 'gu10-categorie') }}" rel="sponsored noopener">Bekijk alle LED-spots GU10</a></p>
+</div>
