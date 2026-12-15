@@ -14,6 +14,8 @@ export default function (cfg) {
   cfg.addFilter("euro", (n) => Number(n).toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   // Besparing per jaar: (oud - nieuw) W x uren x 365 / 1000 x prijs x aantal
   cfg.addFilter("besparing", (oud, nieuw, aantal = 1, uren = 3, prijs = 0.3) => (oud - nieuw) * uren * 365 / 1000 * prijs * aantal);
+  cfg.addFilter("nlnum", (n) => String(n).replace(".", ","));
+  cfg.addFilter("optie", (lijst, id) => (lijst || []).find((o) => o.id === id));
   cfg.addFilter("json", (v) => JSON.stringify(v));
   cfg.addFilter("datumNL", (d) => new Date(d + "T12:00:00").toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" }));
   cfg.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));

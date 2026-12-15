@@ -143,3 +143,16 @@ if (root) {
     show('type'); focusFirst(steps.type);
   }));
 }
+
+// Hero: een lamprij kiest meteen de soort in de wijzer. Zonder JavaScript gaat de link naar de gids.
+document.querySelectorAll('[data-kies]').forEach((a) => a.addEventListener('click', (e) => {
+  const r = document.querySelector(`[data-wijzer] input[name="type"][value="${a.dataset.kies}"]`);
+  if (!r) return;
+  e.preventDefault();
+  r.checked = true;
+  r.dispatchEvent(new Event('change', { bubbles: true }));
+  const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('wijzer').scrollIntoView({ behavior: stil ? 'auto' : 'smooth', block: 'start' });
+  const eerste = document.querySelector('[data-step="optie"] input');
+  if (eerste) eerste.focus({ preventScroll: true });
+}));
