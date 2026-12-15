@@ -388,3 +388,13 @@ main > #wijzer, main > #fittingen, main > #plekken { height: auto; min-height: 1
 }
 @media (max-width: 479px) { .pkaart { padding: var(--s-4); } .pkaart__beeld { height: 210px; } }
 @media (min-width: 1024px) { .wijzer-intro { position: sticky; top: calc(var(--nav) + var(--s-6)); align-self: start; } }
+
+/* ---------------------------------------------------------------- hero: drie feiten die vertrouwen geven, onder de knoppen */
+.hero__trust { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; padding: 0; list-style: none; font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+@media (min-width: 1024px) {
+  .hero--product .hero__head > .hero__trust { grid-column: 9 / -1; grid-row: 3; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero--product .hero__head > .hero__trust { grid-column: 7 / -1; }
+}
+@media (max-width: 1023px) { .hero__head > .hero__trust { grid-column: 1 / -1; } }
