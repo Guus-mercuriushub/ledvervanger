@@ -30,3 +30,10 @@ Het lab voegt hieronder per run toe: datum, thema, bron, wat we overnemen en wat
 - **Bron: InfoQ, Firefox 159 scroll animations** (https://infoq.com/news/2026/12/firefox-159-scroll-animations, 4 december 2026). `animation-timeline` met `scroll()` en `view()` is sinds 27 oktober 2026 Baseline in alle grote browsers. Voor scrollyselling kan de kit dus op CSS alleen, zonder bibliotheek. Nog niet gebouwd; voorstel in backlog.
 - **Doen:** de uitkomst is het ontwerp: één groot getal links, de details als rijen rechts, de buis op schaal als enige beeld. Geen kaartenrij, geen icoon.
 - **Laten:** een slider voor vaste maten; een tekening die niet op schaal is.
+
+### 2026-12-15, thema: scrollyselling met alleen CSS (prototype labs/tl-scrolly)
+- **Bron: Chrome for Developers, Scrollytelling guide** (https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scrollytelling). Benoemde `view-timeline`, `animation-timeline` en `animation-range`; effect in `@media (prefers-reduced-motion)` uitzetten; ondersteuning toetsen met `@supports`; alleen `transform` en `opacity` animeren. Overgenomen: alles, plus een volledig leesbare basis zonder animatie.
+- **Bron: Chrome for Developers, scroll-driven animations performance case study** (https://developer.chrome.com/blog/scroll-animation-performance-case-study). Met een zware JavaScript-lus bleef de CSS-versie vloeiend en de JS-versie niet. Geen getallen in de bron; wij beweren dus geen winst in milliseconden.
+- **Techniek:** `@property` met `<integer>` plus `counter()` laat het getal meetellen (36 naar 18 W) zonder JavaScript. De echte waarde staat in een verborgen tekst voor schermlezers, de teller is `aria-hidden`. `animation-range: contain 0% contain 100%` loopt precies over de vastgezette fase.
+- **Doen:** de scroll verandert het getal en de buis, en alleen dat. Tekening op schaal met uitsnede en maatlijn. Onder 768 px en bij reduced motion staat alles onder elkaar met beide buizen zichtbaar.
+- **Laten:** gloed om de aangaande buis (geen gradients), een teller die iets anders telt dan de tekst zegt.
