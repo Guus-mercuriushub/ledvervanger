@@ -124,3 +124,6 @@ Je vervult de rollen hieronder. Werk als de specialist die erbij hoort: pak de t
 - **Op ledvervanger.nl:** Ruben: lampen.js en producten.js uit Magento GLG.
 
 Elke rol die hierboven niet bij je taak hoort laat je liggen. Verbeteringen van deze omschrijving: voorstel via het ontwikkel-team.
+
+## Paren gloeilamp en LED (cluster 9)
+De paren voor het vergelijkingsblok staan in `src/_data/vergelijk.js` (gloeilamp en LED-filament met dezelfde fitting en vorm). Breid ze uit met kogel, globe, kooldraad en 60 W; neem alleen producten waarvan naam en url_key hetzelfde wattage en dezelfde fitting noemen, en voeg een paar ook toe aan `lampen.gloeilamp` als het in de vervangwijzer moet.

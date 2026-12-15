@@ -37,7 +37,7 @@ export default function (cfg) {
     const base = "https://www.ledvervanger.nl";
     const org = {
       "@type": "Organization", "@id": `${base}/#organisatie`, name: "Ledvervanger", url: `${base}/`, logo: `${base}/favicon.svg`,
-      description: "Uitleg over het vervangen van halogeen-, TL- en PL-lampen door LED. Een initiatief van Gloeilampgoedkoop.",
+      description: "Uitleg over het vervangen van gloeilampen, halogeen-, TL- en PL-lampen door LED. Een initiatief van Gloeilampgoedkoop.",
       parentOrganization: { "@type": "Organization", name: "Gloeilampgoedkoop", url: "https://gloeilampgoedkoop.nl",
         parentOrganization: { "@type": "Organization", name: "Mercuriushub", address: { "@type": "PostalAddress", addressLocality: "Nijmegen", addressCountry: "NL" } } }
     };

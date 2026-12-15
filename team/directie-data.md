@@ -13,12 +13,12 @@ Jullie meten, evalueren en plannen. Alle andere teams werken vanavond aan wat ju
 3. **Evalueren (Gijs).** Alle rijen in `wijzigingslog` met `evaluatie_op` van vandaag of eerder en leeg `resultaat`: vergelijk de 28 dagen voor en na (GSC en events), vul `resultaat`. Slechter? Maak een taak (soort `herstel`) voor content of development. Backlogrijen die 28 dagen `Live` zijn gaan naar `Geëvalueerd` met een resultaat.
 4. **Kansen (Cas, Pieter).** Maandag: de vervangwijzer-trechter (`rapport.wijzer_trechter_30_dagen`) en de shopklik per blok; leg maximaal 3 CRO-voorstellen in `backlog`. GSC-queries op positie 5 tot 20 met minstens 20 vertoningen zijn verbetertaken (zie triggers in AGENTS.md).
 5. **Plannen (Otto).** Maak de `taken` voor vannacht en de komende nachten:
-   - `content`: hoogstens `max_nieuwe_paginas_per_nacht` rijen uit `keywords` (status `Gepland`, laagste clusternummer, prio A voor B voor C; hub vóór artikelen) naar status `Brief`, plus hoogstens `max_wijzigingen_per_nacht` verbeteringen uit de triggers. Op de innovatiedag alleen verbeteringen.
+   - `content`: hoogstens `max_nieuwe_paginas_per_nacht` rijen uit `keywords` (status `Gepland`, eerste cluster in de volgorde 1, 9, 2, 3, 4, 5, 6, 7, 8 uit AGENTS.md, prio A voor B voor C; hub vóór artikelen) naar status `Brief`, plus hoogstens `max_wijzigingen_per_nacht` verbeteringen uit de triggers. Op de innovatiedag alleen verbeteringen.
    - `product`: een taak per contentpagina van de komende 2 nachten die nog geen productdossier heeft.
    - `creatie`: een taak per contentpagina zonder passende foto.
    - `development`: tech-taken uit `backlog` (soort `techniek` of `seo`, laagste prio-getal), herstel uit evaluaties en, op de innovatiedag, de gekozen innovatie. Woensdag kies je de innovatie voor donderdag (backlog soort `innovatie` of `design`, status `Gepland`, hoogste prio; scrollyselling telt mee, zie `docs/scrollyselling.md`).
    - `seo-lab` en `design-lab` plannen zichzelf; jullie zetten alleen een taak neer als een trigger of een beslissing van Guus daar om vraagt.
-6. **Keywords (Kees' uitkomst).** Rijen in `keywords` met status `Voorstel` binnen de bestaande clusters 1 tot 8 en zonder kannibalisatie zet je zelf op `Gepland`. Een voorstel dat een nieuw cluster of een nieuw paginatype vraagt is een beslissing voor Guus.
+6. **Keywords (Kees' uitkomst).** Rijen in `keywords` met status `Voorstel` binnen de bestaande clusters 1 tot 9 en zonder kannibalisatie zet je zelf op `Gepland`. Een voorstel dat een nieuw cluster of een nieuw paginatype vraagt is een beslissing voor Guus.
 7. **Beslissingen.** Alles wat onder "Guus beslist" in AGENTS.md valt, zet je als rij in `beslissingen` met een advies en je gaat door met ander werk. Controleer eerst of dezelfde vraag al open staat.
 8. **Sluit af** met één rij in `agent_runs` (dienst `avond`): wat gemeten, geëvalueerd en gepland is, hoogstens 10 regels.
 

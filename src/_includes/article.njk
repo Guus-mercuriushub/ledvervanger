@@ -38,7 +38,7 @@ ogType: article
   </section>
   {%- endif %}
 
-  {%- if cluster and clusters[cluster] %}
+  {%- if cluster and clusters[cluster] and (clusters[cluster].artikelen.length or page.url != clusters[cluster].hub.href) %}
   {%- set cl = clusters[cluster] %}
   <nav class="cluster" aria-labelledby="cluster-h">
     <h2 id="cluster-h">Meer over de {{ cl.naam }}</h2>

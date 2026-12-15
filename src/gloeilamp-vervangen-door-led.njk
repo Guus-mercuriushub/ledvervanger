@@ -1,0 +1,72 @@
+---
+layout: article.njk
+permalink: /gloeilamp-vervangen-door-led/
+cluster: gloeilamp
+paginatype: hub
+keyword: "gloeilamp vervangen door led"
+updated: "2026-12-15"
+title: "Gloeilamp vervangen door LED: E27, E14 en filament | Ledvervanger"
+description: "Vervang je gloeilamp door een LED-filamentlamp met dezelfde fitting en vorm. Zie naast elkaar wat een gloeilamp en een LED per jaar aan stroom kosten."
+h1: "Gloeilamp vervangen door LED"
+lead: "Een gloeilamp van 40 W wordt een LED-filamentlamp van 4 W, met dezelfde fitting en dezelfde vorm. Hieronder zie je wat elk per jaar aan stroom kost."
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "Gloeilamp", href: "/gloeilamp-vervangen-door-led/" }]
+kort:
+  - "<strong>Zelfde fitting:</strong> een E27-gloeilamp wordt een E27-LED, een E14-kaarslamp een E14-LED-kaarslamp. Er hoeft niets om."
+  - "<strong>Wattage:</strong> Gloeilampgoedkoop zet bij elke LED welk wattage gloeilamp hij vervangt, bijvoorbeeld 4 W voor 40 W."
+  - "<strong>Dimmen:</strong> zit de lamp op een dimmer, kies dan een dimbare LED en een dimmer die geschikt is voor LED."
+howtoName: "Een gloeilamp vervangen door een LED-lamp"
+steps:
+  - t: "Zet de lamp uit"
+    p: "Laat een gloeilamp eerst afkoelen; hij wordt heet."
+  - t: "Kijk naar de fitting"
+    p: "Een dikke schroefdraad is E27, een dunne E14. Twee nokjes in plaats van schroefdraad is een bajonetfitting, B22d."
+  - t: "Lees het wattage"
+    p: "Het wattage staat meestal op het glas of op de voet, bijvoorbeeld 40 W."
+  - t: "Kies de LED met dezelfde fitting en vorm"
+    p: "Kijk bij de LED welk wattage gloeilamp hij vervangt en draai hem erin."
+faq:
+  - v: "Wat kost een gloeilamp van 40 W per jaar aan stroom?"
+    a: "Bij 3 uur per dag en € 0,30 per kWh kost een gloeilamp van 40 W € 13,14 per jaar. Een LED van 4 W kost € 1,31 per jaar."
+  - v: "Kan ik nog gewone gloeilampen kopen?"
+    a: "Ja. Gloeilampgoedkoop verkoopt nog gloeilampen met een E27-, E14- en B22d-fitting, als standaardlamp, kogellamp en kaarslamp. In het blok hierboven staat steeds een gloeilamp naast de LED."
+  - v: "Wat is een LED-filamentlamp?"
+    a: "Een LED-lamp met dunne lichtstaafjes achter helder glas, die lijkt op een gloeilamp met een gloeidraad. Gloeilampgoedkoop heeft ze als standaardlamp, kogellamp, kaarslamp en globelamp."
+  - v: "Past een LED in mijn lamp met een dimmer?"
+    a: "Kies een LED waarbij dimbaar staat en een dimmer die geschikt is voor LED. Een oude dimmer voor gloeilampen kan een LED laten flikkeren of zoemen."
+verwant:
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+  - { label: "Halogeenspot vervangen", href: "/halogeen-vervangen-door-led/", foto: "spot-erin", line: "GU10 en GU5.3" }
+  - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "badkamer", line: "Wat je lampen per plek kosten" }
+scripts: ["/js/reken.js"]
+---
+{%- from "macros.njk" import vergelijk as vergelijkBlok %}
+<section class="prose" aria-labelledby="naast-h">
+  <h2 id="naast-h">Gloeilamp of LED: naast elkaar</h2>
+  <p>Links de gloeilamp, rechts de LED-filamentlamp met dezelfde fitting en vorm. Schuif met de uren en zie wat elk per jaar aan stroom kost.</p>
+</section>
+{{ vergelijkBlok(vergelijk.paren["e27-40"], "gloeilamp", "hub-e27-40", vergelijk.datum) }}
+{{ vergelijkBlok(vergelijk.paren["e14k-40"], "gloeilamp", "hub-e14k-40", vergelijk.datum) }}
+
+<section class="prose" aria-labelledby="fitting-h">
+  <h2 id="fitting-h">Welke fitting heeft je gloeilamp?</h2>
+  <p>Draai de lamp eruit en kijk naar de voet. Het getal achter de E is de dikte van de schroefdraad in millimeter.</p>
+  <ul>
+    <li><strong>E27, grote fitting:</strong> de gewone schroefdraad van de meeste plafond- en hanglampen.</li>
+    <li><strong>E14, kleine fitting:</strong> een dunne schroefdraad, vaak bij kaarslampen en kogellampen in kroonluchters en wandlampen.</li>
+    <li><strong>B22d, bajonetfitting:</strong> geen schroefdraad maar twee nokjes. Je drukt en draait.</li>
+  </ul>
+  <p><a class="link" href="/fittingen/">Meer over fittingen herkennen</a></p>
+</section>
+
+<section class="prose" aria-labelledby="vorm-h">
+  <h2 id="vorm-h">Elke vorm heeft een LED-filamentlamp</h2>
+  <p>Kies de LED in dezelfde vorm als je gloeilamp, dan past hij in je kap of armatuur. Per vorm vind je bij Gloeilampgoedkoop zowel de gloeilamp als de LED.</p>
+  <table>
+    <thead><tr><th scope="col">Vorm</th><th scope="col">Gloeilamp</th><th scope="col">LED-filament</th></tr></thead>
+    <tbody>
+      {%- for v in [["Standaardlamp", "gloeilampen/standaardlampen.html", "led-filament/standaardlampen.html", "standaard"], ["Kogellamp", "gloeilampen/kogellampen.html", "led-filament/kogellampen.html", "kogel"], ["Kaarslamp", "gloeilampen/kaarslampen.html", "led-filament/kaarslampen.html", "kaars"], ["Globelamp", "gloeilampen/globelampen.html", "led-filament/globelampen.html", "globe"], ["Kooldraadlamp", "gloeilampen/kooldraadlampen.html", "led/kooldraadlampen.html", "kooldraad"]] %}
+      <tr><th scope="row">{{ v[0] }}</th><td><a class="link" href="{{ v[1] | shop('gloeilamp', 'vorm-' ~ v[3] ~ '-oud') }}" rel="sponsored noopener">Gloeilampen</a></td><td><a class="link" href="{{ v[2] | shop('gloeilamp', 'vorm-' ~ v[3] ~ '-led') }}" rel="sponsored noopener">LED-filament</a></td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</section>

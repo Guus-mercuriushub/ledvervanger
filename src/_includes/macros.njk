@@ -56,3 +56,34 @@
 <p class="pkaart-leeg"><a class="link" href="{{ (set.cat if set else '') | shop(campagne, blok) }}" rel="sponsored noopener">Bekijk het aanbod</a></p>
 {%- endif %}
 {% endmacro %}
+
+{#- Vergelijkingsblok gloeilamp of LED: paar uit src/_data/vergelijk.js, beide gelinkt, met stroomkosten per jaar.
+    compact (in de wijzer): zonder schuif; de wijzer zet de uren via window.lvVergelijk. -#}
+{% macro vergelijk(paar, campagne, blok, datum, compact) %}
+{%- if paar %}
+{%- set ko = paar.oud.w * 3 * 365 / 1000 * 0.3 %}{% set kn = paar.led.w * 3 * 365 / 1000 * 0.3 %}
+<div class="gvl{% if compact %} gvl--compact{% endif %}" data-vergelijk data-oud="{{ paar.oud.w }}" data-nieuw="{{ paar.led.w }}" data-uren="3">
+  <div class="gvl__paar">
+    {%- for k in [["oud", paar.oud, "Bekijk de gloeilamp"], ["led", paar.led, "Bekijk de LED"]] %}
+    {%- set p = k[1] %}
+    <div class="gvl__kant gvl__kant--{{ k[0] }}">
+      <img src="{{ p.foto }}" alt="{{ p.naam }}, productfoto van Gloeilampgoedkoop" width="160" height="160" loading="lazy" decoding="async">
+      <p class="gvl__naam">{{ p.naam }}</p>
+      <p class="t-small muted">{% if p.vervangt %}Vervangt {{ p.vervangt }} W, volgens Gloeilampgoedkoop{% else %}{{ p.w }} W{% endif %}</p>
+      <p class="gvl__prijs">{{ p.prijs }}</p>
+      <p class="gvl__kost"><span class="bar__val" data-kost-{{ 'oud' if k[0] == 'oud' else 'nieuw' }}>€ {{ (ko if k[0] == 'oud' else kn) | euro }}</span> <span class="t-small muted">stroom per jaar</span></p>
+      <a class="btn {{ 'btn--secondary' if k[0] == 'oud' else 'btn--primary' }}" href="{{ p.path | shop(campagne, blok ~ '-' ~ k[0]) }}" rel="sponsored noopener" aria-label="{{ k[2] }}: {{ p.naam }} bij Gloeilampgoedkoop">{{ k[2] }}</a>
+    </div>
+    {%- endfor %}
+  </div>
+  {%- if not compact %}
+  <div class="range">
+    <div class="range__top"><label for="uren-{{ blok }}">Uren per dag aan</label><output for="uren-{{ blok }}" data-uren-out>3</output></div>
+    <input id="uren-{{ blok }}" type="range" min="1" max="12" step="1" value="3" data-uren-range>
+  </div>
+  {%- endif %}
+  <p class="vergelijk__diff">De LED scheelt <strong data-kost-diff>€ {{ (ko - kn) | euro }}</strong> per lamp per jaar.</p>
+  <p class="t-small muted">Stroomkosten bij <span data-uren-tekst>3</span> uur per dag en € 0,30 per kWh. Prijzen en voorraad van Gloeilampgoedkoop, {{ datum }}.</p>
+</div>
+{%- endif %}
+{% endmacro %}

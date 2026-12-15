@@ -12,21 +12,23 @@ document.querySelectorAll('[data-reken]').forEach((el) => {
   el.querySelector('[data-min]').addEventListener('click', () => { n = Math.max(n - 1, 1); set(); });
 });
 
-document.querySelectorAll('[data-vergelijk]').forEach((el) => {
+// Vergelijkers: halogeen op de homepage en het blok gloeilamp of LED. Balken zijn optioneel; de schuif ook
+// (in de wijzer zet wijzer.js de uren via window.lvVergelijk).
+function vergelijk(el, urenVast) {
   const oud = Number(el.dataset.oud), nieuw = Number(el.dataset.nieuw);
   const range = el.querySelector('[data-uren-range]');
-  const set = () => {
-    const u = Number(range.value);
+  const zet = (sel, v) => el.querySelectorAll(sel).forEach((n) => { n.textContent = v; });
+  const set = (u) => {
     const ko = oud * u * 365 / 1000 * PRIJS, kn = nieuw * u * 365 / 1000 * PRIJS;
-    el.querySelector('[data-uren-out]').textContent = u;
-    el.querySelector('[data-kost-oud]').textContent = euro(ko);
-    el.querySelector('[data-kost-nieuw]').textContent = euro(kn);
-    el.querySelector('[data-kost-diff]').textContent = euro(ko - kn);
-    // de balken schalen tegen 12 uur halogeen, zodat ze meegroeien met de schuif
+    zet('[data-uren-out]', u); zet('[data-uren-tekst]', u);
+    zet('[data-kost-oud]', euro(ko)); zet('[data-kost-nieuw]', euro(kn)); zet('[data-kost-diff]', euro(ko - kn));
+    // de balken schalen tegen 12 uur van de oude lamp, zodat ze meegroeien met de schuif
     const max = oud * 12;
-    el.querySelector('.bar--oud .bar__fill').style.setProperty('--v', (oud * u / max).toFixed(3));
-    el.querySelector('.bar--nieuw .bar__fill').style.setProperty('--v', (nieuw * u / max).toFixed(3));
+    el.querySelector('.bar--oud .bar__fill')?.style.setProperty('--v', (oud * u / max).toFixed(3));
+    el.querySelector('.bar--nieuw .bar__fill')?.style.setProperty('--v', (nieuw * u / max).toFixed(3));
   };
-  range.addEventListener('input', set);
-  set();
-});
+  if (range && !el.dataset.klaar) { el.dataset.klaar = '1'; range.addEventListener('input', () => set(Number(range.value))); }
+  set(urenVast || (range ? Number(range.value) : Number(el.dataset.uren) || 3));
+}
+window.lvVergelijk = vergelijk;
+document.querySelectorAll('[data-vergelijk]').forEach((el) => vergelijk(el));

@@ -38,5 +38,18 @@ export default {
       { id: "gu53-50", code: "GU5.3", maat: "12 V", oudW: 50, nieuwW: 7, schatting: true, path: "led/inbouwspots-12v-gu4-gu5-3/gu5-3-50mm.html", nieuw: "LED-spot GU5.3, 12 V (3 tot 7 W)", trafo: true },
       { id: "klein", code: "G4, G9 of R7s", maat: "steeklampje of staaflamp", oudW: null, nieuwW: null, blog: true }
     ]
+  },
+  // Gloeilamp: paren uit src/_data/vergelijk.js (wattages en "vervangt" uit de GLG-productnamen, 15 dec 2026).
+  // paar = het vergelijkingsblok in de uitkomst: gloeilamp en LED-filament naast elkaar, allebei gelinkt.
+  gloeilamp: {
+    label: "Gloeilamp",
+    vraag: "Welke gloeilamp heb je?",
+    opties: [
+      { id: "e27-25", code: "E27", maat: "standaardlamp", oudW: 25, nieuwW: 3, paar: "e27-25", path: "led-filament/standaardlampen.html", nieuw: "LED-filament E27, 3 W" },
+      { id: "e27-40", code: "E27", maat: "standaardlamp", oudW: 40, nieuwW: 4, paar: "e27-40", path: "led-filament/standaardlampen.html", nieuw: "LED-filament E27, 4 W" },
+      { id: "e27-75", code: "E27", maat: "standaardlamp", oudW: 75, nieuwW: 7, paar: "e27-75", path: "led-filament/standaardlampen.html", nieuw: "LED-filament E27, 7 W" },
+      { id: "e14k-25", code: "E14", maat: "kaarslamp", oudW: 25, nieuwW: 3, paar: "e14k-25", path: "led-filament/kaarslampen.html", nieuw: "LED-filament kaars E14, 3 W" },
+      { id: "e14k-40", code: "E14", maat: "kaarslamp", oudW: 40, nieuwW: 4, paar: "e14k-40", path: "led-filament/kaarslampen.html", nieuw: "LED-filament kaars E14, 4 W" }
+    ]
   }
 };

@@ -11,7 +11,9 @@ const CATS = [
   "led-pl/led-pl-s-lampen", "led-pl/led-pl-c-lampen", "led-pl/led-pl-l-lampen",
   "led/gu10-spots", "led/inbouwspots-12v-gu4-gu5-3", "toebehoren/halogeen-transformatoren",
   "led/steeklampjes-g4-g9-gy6-35", "led/r7s-led-lampen", "led/standaardlampen", "led/kaarslampen",
-  "toebehoren/dimmers", "led/sensorlampen"
+  "toebehoren/dimmers", "led/sensorlampen",
+  "gloeilampen/standaardlampen", "gloeilampen/kaarslampen", "gloeilampen/kogellampen", "gloeilampen/globelampen", "gloeilampen/kooldraadlampen",
+  "led-filament/standaardlampen", "led-filament/kaarslampen", "led-filament/kogellampen", "led-filament/globelampen", "led/kooldraadlampen"
 ];
 const OUT = "_site/agent/glg";
 

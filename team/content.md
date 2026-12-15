@@ -125,3 +125,6 @@ Je vervult de rollen hieronder. Werk als de specialist die erbij hoort: pak de t
 - **Op ledvervanger.nl:** Merel: maandelijkse onderhoudslijst.
 
 Elke rol die hierboven niet bij je taak hoort laat je liggen. Verbeteringen van deze omschrijving: voorstel via het ontwikkel-team.
+
+## Gloeilamp en filament (cluster 9)
+Besluit Guus (15 dec 2026): op pagina's over gloeilampen staan de gloeilamp en de LED naast elkaar, allebei gelinkt, met wat elk per jaar aan stroom kost. Gebruik daarvoor de macro `vergelijk(vergelijk.paren["<id>"], "<campagne>", "<blok>", vergelijk.datum)` uit `macros.njk` (zet `/js/reken.js` in `scripts`). Linken naar een echte gloeilamp mag; schrijf niets over een verbod zonder bron.

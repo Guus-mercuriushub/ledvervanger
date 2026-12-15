@@ -8,7 +8,7 @@ if (root) {
   const steps = { type: $('[data-step="type"]'), optie: $('[data-step="optie"]'), uitkomst: $('[data-step="uitkomst"]') };
   const PRIJS = 0.3;
   const BLOG = 'https://gloeilampgoedkoop.nl/blog/halogeen-vervangen-door-led';
-  const GIDS = { tl: '/tl-vervangen-door-led/', pl: '/pl-lamp-vervangen-door-led/', halogeen: '/halogeen-vervangen-door-led/' };
+  const GIDS = { tl: '/tl-vervangen-door-led/', pl: '/pl-lamp-vervangen-door-led/', halogeen: '/halogeen-vervangen-door-led/', gloeilamp: '/gloeilamp-vervangen-door-led/' };
   const st = { type: null, optie: null, starter: null, aantal: 1, uren: 3 };
 
   const w = (n) => String(n).replace('.', ',') + ' W';
@@ -69,6 +69,7 @@ if (root) {
     if (st.type === 'tl' && st.starter === 'onbekend') return { tag: 'Eerst kijken', titel: 'Kijk eerst naar de starter', tekst: 'Zit er een klein busje aan de zijkant, dan past de LED-buis direct. Zit er geen, dan is het ombouwen. Stroom eraf voordat je kijkt.' };
     if (st.type === 'tl') return { tag: 'Past direct', titel: `Past direct: ${o.nieuw}`, tekst: 'De oude starter gaat eruit en de LED-starter die erbij zit erin. Je armatuur blijft zoals het is.', ok: true };
     if (o.check) return { tag: 'Past waarschijnlijk', titel: `Past waarschijnlijk: ${o.nieuw}`, tekst: 'Bij 2G11 hangt het af van het voorschakelapparaat in je armatuur. Kijk op de productpagina welke apparaten werken.' };
+    if (st.type === 'gloeilamp') return { tag: 'Past direct', titel: `Past direct: ${o.nieuw}`, tekst: 'Zelfde fitting en dezelfde vorm: draai de gloeilamp eruit en de LED-filamentlamp erin. Zit de lamp op een dimmer, kies dan een dimbare LED en kijk of je dimmer geschikt is voor LED. Wil je toch een gloeilamp, die staat ernaast.', ok: true };
     if (st.type === 'pl') return { tag: 'Past direct', titel: `Past direct: ${o.nieuw}`, tekst: 'Trek de oude lamp uit de voet en steek de LED-PL erin. Bij de meeste armaturen met een G23- of G24d-voet hoeft er niets om.', ok: true };
     if (o.trafo) return { tag: 'Past, met de juiste trafo', titel: 'Past, als je trafo meewerkt', tekst: 'Kies een LED-spot van 12 V, niet van 24 V. Flikkert hij, dan haalt je trafo zijn minimum niet: een LED-driver lost dat op.' };
     return { tag: 'Past direct', titel: `Past direct: ${o.nieuw}`, tekst: 'GU10 werkt op 230 V. Draai de halogeenspot los en druk en draai de LED-spot erin.', ok: true };
@@ -77,10 +78,12 @@ if (root) {
   // de productkaart bij deze optie: een kopie van het sjabloon dat de build per situatie maakte
   function zetKaart(o) {
     const plek = $('[data-kaart-plek]');
-    const tpl = kaartVoor[o.id] && root.querySelector(`template[data-kaart-set="${kaartVoor[o.id]}"]`);
+    const tpl = o.paar ? root.querySelector(`template[data-paar-set="${o.paar}"]`) : kaartVoor[o.id] && root.querySelector(`template[data-kaart-set="${kaartVoor[o.id]}"]`);
     plek.replaceChildren();
     if (!tpl) return null;
     plek.append(tpl.content.cloneNode(true));
+    const paar = plek.querySelector('[data-vergelijk]');
+    if (paar) { window.lvVergelijk?.(paar, st.uren); return paar; }
     const kaart = plek.querySelector('[data-kaart]');
     if (kaart) window.lvKaart?.(kaart);
     return kaart;
@@ -93,6 +96,8 @@ if (root) {
     $('[data-euro]').textContent = euro(v);
     $('[data-aantal]').textContent = st.aantal;
     $('[data-kost-label]').textContent = st.aantal === 1 ? 'Je oude lamp kost je' : 'Je oude lampen kosten je';
+    const paar = $('[data-kaart-plek] [data-vergelijk]');
+    if (paar) window.lvVergelijk?.(paar, st.uren);
     $('[data-aanname]').textContent = `${st.aantal} ${st.aantal === 1 ? 'lamp' : 'lampen'}, ${st.uren} uur per dag, € 0,30 per kWh${o.schatting ? '. Het LED-wattage is een gemiddelde van het aanbod' : ''}.`;
   }
 
@@ -119,7 +124,7 @@ if (root) {
       link.firstChild.textContent = 'Bekijk het aanbod';
     }
     $('[data-gids]').href = GIDS[st.type];
-    window.lvTrack?.('wijzer_uitkomst', { type: st.type, optie: o.id, starter: st.starter, oordeel: r.ok ? 'past' : r.geen ? 'geen' : r.blog ? 'blog' : 'aanpassen', product: r.blog ? 'blog' : (kaart?.querySelector('.pkaart__naam')?.textContent || null) });
+    window.lvTrack?.('wijzer_uitkomst', { type: st.type, optie: o.id, starter: st.starter, oordeel: r.ok ? 'past' : r.geen ? 'geen' : r.blog ? 'blog' : 'aanpassen', product: r.blog ? 'blog' : (kaart?.querySelector('.pkaart__naam, .gvl__kant--led .gvl__naam')?.textContent || null) });
     show('uitkomst');
     $('[data-titel]').setAttribute('tabindex', '-1');
     $('[data-titel]').focus({ preventScroll: true });

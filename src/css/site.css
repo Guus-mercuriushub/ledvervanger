@@ -465,3 +465,26 @@ footer.closing { height: auto; padding-top: var(--sectie); }
 .cluster__lijst { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--s-3); list-style: none; padding: 0; margin: 0; }
 .cluster__lijst a { display: grid; gap: var(--s-1); height: 100%; padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: var(--p-bg); box-shadow: var(--shadow-kaart); text-decoration: none; color: inherit; }
 .cluster__lijst a:hover .kop-kaart { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Vergelijkingsblok gloeilamp of LED (macro vergelijk) */
+.gvl { display: grid; gap: var(--s-5); background: var(--p-bg); box-shadow: var(--shadow-kaart); border-radius: var(--r-md); padding: var(--s-6); margin-block: var(--s-6); }
+.gvl--compact { box-shadow: none; padding: 0; margin: 0; }
+.gvl__paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+.gvl__kant { display: grid; gap: var(--s-2); align-content: start; }
+.gvl__kant img { width: 120px; height: 120px; object-fit: contain; }
+.gvl__naam { font-weight: 500; margin: 0; }
+.gvl__kant p { margin: 0; }
+.gvl__prijs { font-variant-numeric: tabular-nums; }
+.gvl__kost { padding-block: var(--s-2); }
+.gvl__kant--led .gvl__kost .bar__val { color: var(--accent-text); }
+.gvl__kant .btn { justify-self: start; margin-top: var(--s-2); }
+@media (max-width: 479px) {
+  .gvl { padding: var(--s-4); }
+  .gvl__paar { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .gvl__kant { grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--s-4); }
+  .gvl__kant img { grid-row: 1 / span 5; width: 72px; height: 72px; }
+}
+@media (min-width: 640px) { .wijzer__types:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.choice__img--pack, .panel--pack, .verwant__img--pack { background: var(--p-surface); }
+.panel--pack img, .verwant__img--pack img { object-fit: contain !important; padding: var(--s-4); }
+.choice__img--pack img { object-fit: contain; padding: var(--s-3); }

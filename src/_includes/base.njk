@@ -58,8 +58,8 @@
         <div class="nav__menu">
           <div class="wrap grid">
             {%- for g in site.gidsen %}
-            <a class="menu-card span-4" href="{{ g.href }}">
-              <div class="panel">{% foto g.foto, "", { sizes: "400px", widths: [960], cls: "frame__img" } %}</div>
+            <a class="menu-card span-{{ 3 if site.gidsen.length > 3 else 4 }}" href="{{ g.href }}">
+              <div class="panel{% if g.img %} panel--pack{% endif %}">{% if g.img %}<img class="frame__img" src="{{ g.img }}" alt="" width="400" height="400" loading="lazy" decoding="async">{% else %}{% foto g.foto, "", { sizes: "400px", widths: [960], cls: "frame__img" } %}{% endif %}</div>
               <span class="kop-kaart">{{ g.label }}</span>
               <span class="t-small muted">{{ g.line }}</span>
             </a>
@@ -97,7 +97,7 @@
       <div class="grid">
         <div class="span-4 stack-4">
           {% include "logo.njk" %}
-          <p class="footer__lede">Uitleg over halogeen, TL en PL vervangen door LED.</p>
+          <p class="footer__lede">Uitleg over gloeilamp, halogeen, TL en PL vervangen door LED.</p>
         </div>
         <div class="span-2 footer__col"><h3>Vervangen</h3><ul>{% for g in site.gidsen %}<li><a href="{{ g.href }}">{{ g.label | replace(" vervangen", "") }}</a></li>{% endfor %}</ul></div>
         <div class="span-2 footer__col"><h3>TL-buis</h3><ul>{% for a in clusters.tl.footer %}<li><a href="{{ a.href }}">{{ a.label }}</a></li>{% endfor %}</ul></div>

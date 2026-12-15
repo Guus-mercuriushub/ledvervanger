@@ -1,8 +1,8 @@
 ---
 layout: base.njk
-title: "LED voor je oude halogeen-, TL- of PL-lamp | Ledvervanger"
+title: "LED voor je oude gloeilamp, halogeen-, TL- of PL-lamp | Ledvervanger"
 ogTitle: "Ledvervanger: welke LED past in je oude lamp"
-description: "Kies je halogeenspot, TL-buis of PL-lamp en zie of de LED direct past, wat je armatuur nodig heeft en wat hij per jaar scheelt."
+description: "Kies je gloeilamp, halogeenspot, TL-buis of PL-lamp en zie of de LED direct past, wat je armatuur nodig heeft en wat hij per jaar scheelt."
 scripts: ["/js/kaart.js", "/js/wijzer.js", "/js/reken.js"]
 faq:
   - v: "Past een LED-buis in mijn oude TL-armatuur?"
@@ -25,7 +25,7 @@ faq:
   <div class="wrap"><div class="hero-text hero__in">
     <div class="hero__head">
       <div>
-        <h1 id="hero-h">LED voor je oude halogeen-, TL- of PL-lamp</h1>
+        <h1 id="hero-h">LED voor je oude gloeilamp, halogeen-, TL- of PL-lamp</h1>
         <p class="hero__lead">Kies wat er nu in zit en zie of de LED direct past. Een halogeenspot van 50 W wordt een LED-spot van 5 W.</p>
       </div>
       <div class="btn-row"><a class="btn btn--primary" href="#wijzer">Vind je LED</a><a class="btn btn--secondary" href="#fittingen">Herken je fitting</a></div>
@@ -62,8 +62,10 @@ faq:
           <label class="choice"><input type="radio" name="type" value="tl"><span class="choice__img">{% foto "tl-eruit", "", { sizes: "480px", widths: [960] } %}</span><span class="choice__name">TL-buis</span><span class="choice__line">Lange buis in een armatuur</span></label>
           <label class="choice"><input type="radio" name="type" value="pl"><span class="choice__img">{% foto "pl-eruit", "", { sizes: "480px", widths: [960] } %}</span><span class="choice__name">PL-lamp</span><span class="choice__line">Insteeklamp met plastic voet</span></label>
           <label class="choice"><input type="radio" name="type" value="halogeen"><span class="choice__img">{% foto "wissel", "", { sizes: "480px", widths: [960] } %}</span><span class="choice__name">Halogeen</span><span class="choice__line">Spot of steeklampje</span></label>
+          {%- set gp = vergelijk.paren["e27-40"] or vergelijk.paren["e27-25"] %}
+          <label class="choice"><input type="radio" name="type" value="gloeilamp"><span class="choice__img choice__img--pack">{% if gp %}<img src="{{ gp.oud.foto }}" alt="" width="240" height="240" loading="lazy" decoding="async">{% endif %}</span><span class="choice__name">Gloeilamp</span><span class="choice__line">E27 of E14, ook kaarslamp</span></label>
         </div>
-        <noscript><p class="t-small">Zonder JavaScript werkt de wijzer niet. Lees de gids voor je <a class="link" href="/tl-vervangen-door-led/">TL-buis</a>, <a class="link" href="/pl-lamp-vervangen-door-led/">PL-lamp</a> of <a class="link" href="/halogeen-vervangen-door-led/">halogeenspot</a>.</p></noscript>
+        <noscript><p class="t-small">Zonder JavaScript werkt de wijzer niet. Lees de gids voor je <a class="link" href="/tl-vervangen-door-led/">TL-buis</a>, <a class="link" href="/pl-lamp-vervangen-door-led/">PL-lamp</a>, <a class="link" href="/halogeen-vervangen-door-led/">halogeenspot</a> of <a class="link" href="/gloeilamp-vervangen-door-led/">gloeilamp</a>.</p></noscript>
       </fieldset>
       <fieldset class="wijzer__step" data-step="optie" hidden>
         <legend class="wijzer__q" data-vraag>Welke heb je?</legend>
@@ -108,6 +110,9 @@ faq:
               <p class="result__product" data-product></p>
               <a class="btn btn--primary" data-shoplink href="{{ 'led-tl.html' | shop('vervangwijzer', 'wijzer-aanbod') }}" rel="sponsored noopener">Bekijk het aanbod</a>
             </div>
+            {%- for id, paar in vergelijk.paren %}
+            <template data-paar-set="{{ id }}">{{ macros.vergelijk(paar, "vervangwijzer", "wijzer-" ~ id, vergelijk.datum, true) }}</template>
+            {%- endfor %}
             {%- for id, set in kaarten.sets %}
             <template data-kaart-set="{{ id }}">{{ macros.kaart(set, "vervangwijzer", "wijzer-" ~ id, kaarten.datum, "Passende LED's voor je lamp") }}</template>
             {%- endfor %}

@@ -21,5 +21,12 @@ export default {
       { label: "T8 of T5", href: "/t8-of-t5/" },
       { label: "Starter", href: "/led-starter/" }
     ]
+  },
+  // Cluster 9 in de keywordmap; wordt direct na cluster 1 afgewerkt (besluit Guus, 15 dec 2026)
+  gloeilamp: {
+    naam: "gloeilamp",
+    hub: { label: "Gloeilamp vervangen door LED", href: "/gloeilamp-vervangen-door-led/" },
+    artikelen: [],
+    footer: []
   }
 };

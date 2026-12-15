@@ -2,8 +2,8 @@
 layout: base.njk
 mainClass: read
 permalink: /vervangen/
-title: "Oude lamp vervangen door LED: TL, PL en halogeen | Ledvervanger"
-description: "Alle uitleg over een oude lamp vervangen door LED: TL-buizen, PL-lampen en halogeenspots. Kies je lamp en zie wat past."
+title: "Oude lamp vervangen door LED: gloeilamp, TL, PL en halogeen | Ledvervanger"
+description: "Alle uitleg over een oude lamp vervangen door LED: gloeilampen, TL-buizen, PL-lampen en halogeenspots. Kies je lamp en zie wat past."
 crumbs: [{ name: "Vervangen", href: "/vervangen/" }]
 ---
 {%- from "macros.njk" import kruimels %}
@@ -16,7 +16,7 @@ crumbs: [{ name: "Vervangen", href: "/vervangen/" }]
   <div class="hub-grid">
     {%- for g in site.gidsen %}
     <a class="verwant__card" href="{{ g.href }}">
-      <div class="verwant__img">{% foto g.foto, "", { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}</div>
+      <div class="verwant__img{% if g.img %} verwant__img--pack{% endif %}">{% if g.img %}<img src="{{ g.img }}" alt="" width="410" height="410" loading="lazy" decoding="async">{% else %}{% foto g.foto, "", { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}{% endif %}</div>
       <span class="kop-kaart">{{ g.label }}</span>
       <span class="t-small muted">{{ g.line }}</span>
     </a>
@@ -30,7 +30,6 @@ crumbs: [{ name: "Vervangen", href: "/vervangen/" }]
   <div class="prose" style="margin-top: var(--s-9)">
     <h2>Volgt binnenkort</h2>
     <ul>
-      <li>Gloeilamp vervangen door LED: welke LED geeft hetzelfde licht als je 40 of 60 W.</li>
       <li>Spaarlamp vervangen door LED: E27 en E14, en het verschil in licht.</li>
     </ul>
   </div>

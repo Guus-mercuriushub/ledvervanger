@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Ledvervanger.nl: welke LED past in je oude halogeen-, TL- of PL-lamp. Een initiatief van Gloeilampgoedkoop.",
+  "description": "Ledvervanger.nl: welke LED past in je oude gloeilamp, halogeen-, TL- of PL-lamp. Een initiatief van Gloeilampgoedkoop.",
   "scripts": {
     "build": "eleventy && node scripts/glg-export.mjs && node scripts/sync-supabase.mjs",
     "start": "eleventy --serve",

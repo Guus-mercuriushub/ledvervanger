@@ -18,6 +18,8 @@ export default {
   gidsen: [
     { label: "TL-buis vervangen", href: "/tl-vervangen-door-led/", foto: "tl-led-aan", line: "T8 en T5, met of zonder starter" },
     { label: "PL-lamp vervangen", href: "/pl-lamp-vervangen-door-led/", foto: "pl-c", line: "G23, G24d en 2G11" },
-    { label: "Halogeenspot vervangen", href: "/halogeen-vervangen-door-led/", foto: "spot-erin", line: "GU10 op 230 V, GU5.3 op 12 V" }
+    { label: "Halogeenspot vervangen", href: "/halogeen-vervangen-door-led/", foto: "spot-erin", line: "GU10 op 230 V, GU5.3 op 12 V" },
+    // img: packshot van Gloeilampgoedkoop (er is nog geen eigen foto van een gloeilamp)
+    { label: "Gloeilamp vervangen", href: "/gloeilamp-vervangen-door-led/", img: "https://gloeilampgoedkoop.nl/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/s/t/standaardlamp_helder_e27_ac67.jpg", line: "E27 en E14, ook filament" }
   ]
 };
