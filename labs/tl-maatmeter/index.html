@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TL-maatmeter, prototype | Ledvervanger</title>
+<style>
+@font-face { font-family: "Mona Sans"; src: url("mona-sans-latin.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+:root {
+  --p-bg: #ffffff; --p-surface: #f1f3f5; --p-ink: #0f1720; --p-muted: #4a5562;
+  --p-inv-bg: #0f1720; --p-inv-surface: #18222e; --p-inv-ink: #ffffff; --p-inv-muted: #a9b3be;
+  --p-lime: #c8f04d; --p-lime-deep: #3d5a00;
+  --font: "Mona Sans", system-ui, sans-serif;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --r: 8px; --btn-h: 48px; --gutter: 16px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { font: 400 16px/1.55 var(--font); color: var(--p-ink); background: var(--p-bg); }
+h1, h2 { font-weight: 400; font-stretch: 104%; text-wrap: balance; margin: 0; line-height: 1.04; }
+h1 { font-size: clamp(2.4rem, 8vw, 5.4rem); letter-spacing: -0.04em; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); letter-spacing: -0.03em; }
+p { margin: 0; }
+.wrap { width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.nacht { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+.nacht .muted { color: var(--p-inv-muted); }
+.muted { color: var(--p-muted); }
+.sectie { padding-block: var(--s-8); }
+
+/* kop: links uitgelijnd, smalle kolom, rest leeg. Bewuste asymmetrie. */
+.kop { padding-top: var(--s-7); padding-bottom: var(--s-6); }
+.kop h1 { max-inline-size: 11ch; }
+.kop .lead { margin-top: var(--s-5); max-inline-size: 38ch; font-size: 1.125rem; }
+
+/* de meter */
+.meter { display: none; }
+.js .meter { display: grid; gap: var(--s-7); margin-top: var(--s-7); }
+@media (min-width: 900px) { .js .meter { grid-template-columns: 5fr 7fr; grid-template-areas: "rail uitkomst" "podium podium"; align-items: end; column-gap: var(--s-8); gap: var(--s-7) var(--s-8); }
+  .rail { grid-area: rail; } .podium { grid-area: podium; } .uitkomst { grid-area: uitkomst; } }
+.js .statisch { display: none; }
+.rail { display: grid; gap: var(--s-6); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: var(--s-3); font-size: .875rem; color: var(--p-inv-muted); }
+.opties { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.opties label { position: relative; }
+.opties input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.opties span { display: grid; place-items: center; min-width: 72px; height: var(--btn-h); padding-inline: var(--s-4); border: 1px solid #5f6c7a; border-radius: var(--r); font-weight: 500; font-variant-numeric: tabular-nums; background: transparent; color: var(--p-inv-ink); }
+.opties input:checked + span { background: var(--p-lime); border-color: var(--p-lime); color: var(--p-inv-bg); }
+.opties input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+.opties input:disabled + span { opacity: .5; }
+
+/* de buis, op schaal: 1 eenheid is 1 mm */
+.podium { margin: 0; }
+.buis { display: block; inline-size: 100%; block-size: auto; }
+.buis .glas { fill: #2a3745; stroke: #5f6c7a; stroke-width: 1; }
+.buis .kop-stuk { fill: #5f6c7a; }
+.buis .liniaal line { stroke: #5f6c7a; stroke-width: 1; }
+.buis .liniaal text { fill: #a9b3be; font: 400 18px var(--font); }
+@media (max-width: 700px) { .buis .liniaal text { font-size: 44px; } .buis .liniaal line { stroke-width: 3; } }
+.buis .vulling { fill: var(--p-lime); }
+.maatlijn { margin-top: var(--s-2); font-variant-numeric: tabular-nums; }
+
+/* de uitkomst: één groot getal links, details rechts */
+.uitkomst { display: grid; gap: var(--s-5); grid-template-columns: 1fr; align-items: end; }
+@media (min-width: 900px) { .uitkomst { grid-template-columns: 1fr 1fr; } }
+.groot { font-size: clamp(4rem, 14vw, 8rem); font-weight: 400; font-stretch: 104%; letter-spacing: -0.05em; line-height: .9; font-variant-numeric: tabular-nums; }
+.groot small { font-size: .28em; letter-spacing: -0.02em; margin-inline-start: .15em; color: var(--p-inv-muted); }
+.rijen { margin: 0; display: grid; gap: 0; }
+.rijen > div { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid #2d3b4a; }
+.rijen dt { color: var(--p-inv-muted); }
+.rijen dd { margin: 0; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.knop { display: inline-flex; align-items: center; min-height: var(--btn-h); padding-inline: var(--s-5); border-radius: var(--r); background: var(--p-lime); color: var(--p-inv-bg); font-weight: 500; text-decoration: none; margin-top: var(--s-5); }
+.knop:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.knop[aria-disabled="true"] { background: transparent; color: var(--p-inv-muted); border: 1px solid #5f6c7a; pointer-events: none; }
+
+/* wit stuk: zo meet je + tabel (zonder JS de hoofdinhoud) */
+.prose { max-inline-size: 62ch; }
+.prose h2 { margin-bottom: var(--s-4); }
+.prose ol { padding-inline-start: 1.2em; margin: var(--s-4) 0 0; }
+.prose li + li { margin-top: var(--s-2); }
+table { border-collapse: collapse; inline-size: 100%; margin-top: var(--s-5); }
+caption { text-align: left; color: var(--p-muted); padding-bottom: var(--s-3); font-size: .875rem; }
+th, td { text-align: left; padding: var(--s-3) var(--s-3) var(--s-3) 0; border-bottom: 1px solid #d9dee3; font-variant-numeric: tabular-nums; }
+th { font-weight: 500; }
+.bron { margin-top: var(--s-5); font-size: .875rem; color: var(--p-muted); max-inline-size: 62ch; }
+a { color: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .buis .glas, .buis .vulling { transition: width .25s cubic-bezier(.2,.7,.2,1); }
+  .groot { transition: opacity .15s; }
+}
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<header class="nacht">
+  <div class="wrap kop">
+    <h1>Welke buis zit erin?</h1>
+    <p class="lead muted">Kies de dikte en de lengte. Je ziet de buis op schaal, het wattage en wat de LED-vervanger scheelt.</p>
+
+    <div class="meter" id="meter" data-meter>
+      <div class="rail">
+        <fieldset>
+          <legend>Dikte van de buis</legend>
+          <div class="opties" id="dikte">
+            <label><input type="radio" name="dikte" value="t8" checked><span>T8, 26 mm</span></label>
+            <label><input type="radio" name="dikte" value="t5"><span>T5, 16 mm</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Lengte van uiteinde tot uiteinde</legend>
+          <div class="opties" id="lengte"></div>
+        </fieldset>
+      </div>
+
+      <div class="podium">
+        <svg class="buis" id="buis" viewBox="0 0 1500 84" role="img" aria-labelledby="buis-t" preserveAspectRatio="xMinYMid meet">
+          <title id="buis-t">TL-buis op schaal</title>
+          <g class="liniaal" id="liniaal"></g>
+          <rect class="glas" id="glas" x="0" y="44" width="600" height="26" rx="13"></rect>
+          <rect class="vulling" id="vulling" x="0" y="44" width="0" height="26" rx="13"></rect>
+        </svg>
+        <p class="maatlijn muted" id="maatlijn" aria-live="polite"></p>
+      </div>
+
+      <div class="uitkomst" aria-live="polite">
+        <p class="groot"><span id="watt">18</span><small>W</small></p>
+        <div>
+          <dl class="rijen">
+            <div><dt>Je TL-buis</dt><dd id="r-tl"></dd></div>
+            <div><dt>LED-vervanger</dt><dd id="r-led"></dd></div>
+            <div><dt>Scheelt per jaar</dt><dd id="r-spaar"></dd></div>
+          </dl>
+          <a class="knop" id="naar-shop" href="#">Bekijk de LED-buis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sectie">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Zo meet je</h2>
+        <ol>
+          <li>Lees het wattage op het uiteinde van de buis, bijvoorbeeld 36W of 58W.</li>
+          <li>Meet de lengte van uiteinde tot uiteinde.</li>
+          <li>Meet de dikte: 26 mm is een T8, 16 mm een T5.</li>
+        </ol>
+      </div>
+
+      <div class="statisch">
+        <table>
+          <caption>Alle maten die we in het aanbod kennen</caption>
+          <thead><tr><th scope="col">Type</th><th scope="col">Lengte</th><th scope="col">TL-buis</th><th scope="col">LED-buis</th></tr></thead>
+          <tbody>
+            <tr><td>T8</td><td>45 cm</td><td>15 W</td><td>Niet in het aanbod</td></tr>
+            <tr><td>T8</td><td>60 cm</td><td>18 W</td><td>9 W</td></tr>
+            <tr><td>T8</td><td>90 cm</td><td>30 W</td><td>Niet in het aanbod</td></tr>
+            <tr><td>T8</td><td>120 cm</td><td>36 W</td><td>18 W</td></tr>
+            <tr><td>T8</td><td>150 cm</td><td>58 W</td><td>22 W, nu niet op voorraad</td></tr>
+            <tr><td>T5</td><td>85 cm</td><td>21 W</td><td>12 W</td></tr>
+            <tr><td>T5</td><td>115 cm</td><td>28 W</td><td>18 W</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="bron">Bron: lengtes en wattages uit de productgegevens van Gloeilampgoedkoop, stand 15 december 2026. Besparing bij 3 uur per dag en € 0,30 per kWh. T-nummer is de dikte in achtste inch (T5 is 5/8, T8 is 8/8), volgens <a href="https://en.wikipedia.org/wiki/T8_Lamp">Wikipedia, Fluorescent-lamp formats</a>. Prototype: de mm-waarden en de shoplinks zijn nog niet gecontroleerd door review.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Gegevens: zelfde als /led-tl-buis-maten/ (GLG-productnamen). In de echte pagina komen ze uit src/_data.
+  var DATA = {
+    t8: { mm: 26, lengtes: [
+      { cm: 45, w: 15, led: null },
+      { cm: 60, w: 18, led: { w: 9 } },
+      { cm: 90, w: 30, led: null },
+      { cm: 120, w: 36, led: { w: 18 } },
+      { cm: 150, w: 58, led: { w: 22, voorraad: false } } ] },
+    t5: { mm: 16, lengtes: [
+      { cm: 85, w: 21, led: { w: 12 } },
+      { cm: 115, w: 28, led: { w: 18 } } ] }
+  };
+  var UREN = 3 * 365, TARIEF = 0.30;
+  var NL = new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+  var type = "t8", cm = 60;
+
+  // liniaal: een streep per 10 cm, een getal per 30 cm
+  var lin = $("liniaal");
+  for (var i = 0; i <= 150; i += 10) {
+    var l = document.createElementNS(NS, "line");
+    l.setAttribute("x1", i * 10); l.setAttribute("x2", i * 10);
+    l.setAttribute("y1", i % 30 === 0 ? 8 : 18); l.setAttribute("y2", 30);
+    lin.appendChild(l);
+    if (i % 30 === 0) {
+      var t = document.createElementNS(NS, "text");
+      t.setAttribute("x", Math.min(i * 10 + 4, 1470)); t.setAttribute("y", 24);
+      if (i === 150) t.setAttribute("text-anchor", "end");
+      t.textContent = i;
+      lin.appendChild(t);
+    }
+  }
+
+  function hoofdletterVrij(s) { return s; }
+  function bouwLengtes() {
+    var box = $("lengte"); box.textContent = "";
+    DATA[type].lengtes.forEach(function (o) {
+      var lab = document.createElement("label");
+      var inp = document.createElement("input"); inp.type = "radio"; inp.name = "lengte"; inp.value = o.cm; inp.checked = o.cm === cm;
+      var sp = document.createElement("span"); sp.textContent = o.cm + " cm";
+      lab.appendChild(inp); lab.appendChild(sp); box.appendChild(lab);
+    });
+  }
+  function toon() {
+    var set = DATA[type], o = set.lengtes.filter(function (x) { return x.cm === cm; })[0] || set.lengtes[0];
+    cm = o.cm;
+    var mm = set.mm, y = 44 + (26 - mm) / 2;
+    ["glas", "vulling"].forEach(function (id) { var r = $(id); r.setAttribute("width", cm * 10); r.setAttribute("height", mm); r.setAttribute("y", y); r.setAttribute("rx", mm / 2); });
+    $("vulling").setAttribute("width", o.led && o.led.voorraad !== false ? cm * 10 : 0);
+    $("watt").textContent = o.w;
+    $("maatlijn").textContent = type.toUpperCase() + ", " + cm + " cm lang en " + mm + " mm dik, op schaal.";
+    $("r-tl").textContent = type.toUpperCase() + ", " + o.w + " W";
+    var knop = $("naar-shop");
+    if (!o.led) {
+      $("r-led").textContent = "Niet in het aanbod"; $("r-spaar").textContent = "Niet te berekenen";
+      knop.setAttribute("aria-disabled", "true"); knop.removeAttribute("href"); knop.textContent = "Geen LED-buis in deze maat";
+    } else {
+      var uit = o.led.voorraad === false ? ", nu niet op voorraad" : "";
+      $("r-led").textContent = o.led.w + " W" + uit;
+      var eur = (o.w - o.led.w) / 1000 * UREN * TARIEF;
+      $("r-spaar").textContent = "€ " + NL.format(eur);
+      knop.removeAttribute("aria-disabled"); knop.setAttribute("href", "#shop-" + type + "-" + cm); knop.textContent = "Bekijk de LED-buis";
+    }
+    if (window.lvTrack) try { window.lvTrack("maatmeter", { type: type, cm: cm }); } catch (e) {}
+  }
+  $("dikte").addEventListener("change", function (e) {
+    type = e.target.value;
+    if (!DATA[type].lengtes.some(function (x) { return x.cm === cm; })) cm = DATA[type].lengtes[0].cm;
+    bouwLengtes(); toon();
+  });
+  $("lengte").addEventListener("change", function (e) { cm = +e.target.value; toon(); });
+  bouwLengtes(); toon();
+})();
+</script>
+</body>
+</html>

@@ -23,3 +23,10 @@ Zie `scripts/design-gate.mjs`: verloop, eyebrows, kapitalen met spatiëring, lin
 
 ## Onderzoeksnotities
 Het lab voegt hieronder per run toe: datum, thema, bron, wat we overnemen en wat niet.
+
+### 2026-12-15, thema: interactieve onderdelen voor lampen (TL-maatmeter)
+- **Bron: Smashing Magazine, Designing The Perfect Slider** (https://smashingmagazine.com/2017/07/designing-perfect-slider). Sliders zijn voor vage invoer; bij een handvol vaste opties zijn keuzeknoppen beter. Overgenomen: presets in plaats van een slider voor de 5 tot 7 vaste buislengtes, waarde groot en boven de bediening, tikdoel 48 px. Niet overgenomen: slider met vrije invoer, want een maat tussen twee lengtes bestaat niet in het aanbod.
+- **Bron: Wikipedia, Fluorescent-lamp formats** (https://en.wikipedia.org/wiki/T8_Lamp). Het T-nummer is de dikte in achtste inch. Gebruikt voor de uitleg bij T5 en T8. Let op: de bron noemt T8 25 mm, onze pagina's 26 mm; review toetst dit voor de maat in de tekst.
+- **Bron: InfoQ, Firefox 159 scroll animations** (https://infoq.com/news/2026/12/firefox-159-scroll-animations, 4 december 2026). `animation-timeline` met `scroll()` en `view()` is sinds 27 oktober 2026 Baseline in alle grote browsers. Voor scrollyselling kan de kit dus op CSS alleen, zonder bibliotheek. Nog niet gebouwd; voorstel in backlog.
+- **Doen:** de uitkomst is het ontwerp: één groot getal links, de details als rijen rechts, de buis op schaal als enige beeld. Geen kaartenrij, geen icoon.
+- **Laten:** een slider voor vaste maten; een tekening die niet op schaal is.
