@@ -138,3 +138,20 @@ Search Console staat gekoppeld in OpenSEO. Een pagina wordt pas beoordeeld na 8 
 ## Innovatiedag
 
 Donderdag bouwt development één innovatie of design uit `backlog` (soort `innovatie` of `design`); het content-team doet die dag alleen verbeteringen. Het avondteam kiest woensdag welke. Regels: werkt zonder JavaScript, toegankelijk, binnen `DESIGN.md`, één onderdeel tegelijk, gemeten via `window.lvTrack` (nieuwe eventnaam: migratie die `event_bekend` uitbreidt, alleen toevoegen), geëvalueerd na 28 dagen.
+
+## Tabelkolommen (exact, niet raden)
+
+- `taken`: id, aangemaakt_op, bijgewerkt_op, datum, team, soort, titel, url, branch, status, notitie, aangemaakt_door
+- `backlog`: id, soort, titel, waarom, aanpak, meten, prio, status, url, aangemaakt_door, aangemaakt_op, bijgewerkt_op, resultaat
+- `keywords`: id, cluster, cluster_naam, prio, url, hoofdkeyword, volume, kd, paginatype, status, hub, secundair, ai_overview, rol_glg, notitie, bron, updated_at
+- `beslissingen`: id, aangemaakt_op, aangemaakt_door, soort, titel, toelichting, opties, advies, urgentie, status, antwoord, beslist_op
+- `instellingen`: sleutel, waarde, toelichting
+- `agent_runs`: id, gestart_op, dienst, samenvatting, commits, status (`ok`, `deels`, `mislukt`)
+
+## Repo bereiken in een sessie
+
+Is `add_repo` er niet, gebruik dan de checkout in de werkmap of clone via git en push via git of de GitHub-koppeling. Lukt pushen niet: zet de taak op `Overgeslagen`, noteer waarom in `agent_runs` en stop; probeer geen omwegen.
+
+## Search Console
+
+OpenSEO geeft 0 rijen zolang Google nog geen data heeft (een nieuw domein krijgt die pas na enkele dagen). Zie dat als "nog geen data", niet als een fout, en val terug op `events`.
