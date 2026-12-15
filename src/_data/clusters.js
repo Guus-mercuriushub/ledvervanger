@@ -12,8 +12,8 @@ export default {
       { label: "T8 of T5?", href: "/t8-of-t5/", line: "Herken je buis aan de dikte", foto: "hobby" },
       { label: "Starter en LED-starter", href: "/led-starter/", line: "Wat hij doet en wanneer je hem wisselt", foto: "starter" },
       { label: "Voorschakelapparaat", href: "/voorschakelapparaat/", line: "Spoel of HF, en wat dat betekent voor LED", foto: "schuur" },
-      { label: "Nieuw armatuur of alleen de buis?", href: "/led-tl-armatuur-of-buis/", line: "Wanneer een compleet LED-armatuur slimmer is", foto: "garage" },
-      { label: "TL-buis weggooien", href: "/tl-buis-weggooien/", line: "Waar je een oude buis inlevert", foto: "lampen" }
+      { label: "Nieuw armatuur of alleen de buis?", href: "/led-tl-armatuur-of-buis/", line: "Wanneer een compleet LED-armatuur slimmer is", foto: "led-armatuur-garage" },
+      { label: "TL-buis weggooien", href: "/tl-buis-weggooien/", line: "Waar je een oude buis inlevert", foto: "tl-inleveren" }
     ],
     footer: [
       { label: "TL-buis kiezen", href: "/led-tl-buis-kiezen/" },

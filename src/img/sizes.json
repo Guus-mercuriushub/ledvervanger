@@ -74,5 +74,17 @@
  "mr16": {
   "w": 1856,
   "h": 2304
+ },
+ "gloeilamp-filament": {
+  "w": 1344,
+  "h": 752
+ },
+ "led-armatuur-garage": {
+  "w": 1344,
+  "h": 752
+ },
+ "tl-inleveren": {
+  "w": 1344,
+  "h": 752
  }
 }
