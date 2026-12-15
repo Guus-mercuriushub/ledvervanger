@@ -45,14 +45,14 @@ scripts: ["/js/kaart.js"]
   <p>Een GU5.3 heeft twee dunne, rechte pinnen. Je trekt de spot recht uit de fitting en duwt de LED-spot er recht weer in. Hij werkt op 12 V, via een trafo. Heeft je spot twee korte pinnen met een dikke kop, dan is het een <a href="/gu10-fitting/">GU10</a> en kun je deze stappen overslaan.</p>
 
   <h2 id="trafo">Hoe controleer je de trafo voor LED-spots?</h2>
-  <p>Een halogeenspot van 50 W trekt veel stroom. Een LED-spot verbruikt een paar watt. Oude trafo's hebben een minimale belasting en regelen dan niet goed: de spot flikkert of gaat uit en aan. Zo check je het.</p>
+  <p>Een halogeenspot van 50 W trekt veel stroom. Een LED-spot verbruikt een paar watt. Oude trafo's hebben een minimale belasting en regelen dan niet goed: de spot flikkert of gaat uit en aan. Het bereik op het etiket van de trafo vertelt je of je LED-spots erbinnen vallen. Zo check je het.</p>
   <ol class="stappen">
     {%- for s in steps %}<li><h3>{{ s.t }}</h3><p>{{ s.p }}</p></li>{% endfor %}
   </ol>
   {{ veilig("Ombouwen is werk aan de bedrading.", "Een nieuwe trafo of een LED-driver sluit je aan op 230 V. Twijfel je, laat het een installateur doen.") }}
 
   <h2 id="trafo-aanbod">Welke trafo's zijn er?</h2>
-  <p>Gloeilampgoedkoop verkoopt 12V-trafo's met deze bereiken, volgens de productnaam. Controleer op het etiket of de trafo voor LED bedoeld is.</p>
+  <p>Gloeilampgoedkoop verkoopt 12V-trafo's met deze bereiken, volgens de productnaam. Het bereik staat in watt. Tel het wattage van alle spots op één trafo op: die som moet binnen het bereik vallen, anders kan de spot flikkeren. Controleer op het etiket of de trafo voor LED bedoeld is.</p>
 </div>
 <div class="tabel-wrap wide">
   <table class="tabel">
@@ -63,6 +63,7 @@ scripts: ["/js/kaart.js"]
       <tr><th scope="row">20 tot 70 W</th><td>Vier spots van 4,5 W (18 W) zitten eronder</td></tr>
       <tr><th scope="row">0 tot 50 W</th><td>Geen ondergrens in de naam</td></tr>
       <tr><th scope="row">0 tot 70 W</th><td>Geen ondergrens in de naam</td></tr>
+      <tr><th scope="row">105 tot 150 W</th><td>Vier spots van 4,5 W (18 W) zitten eronder</td></tr>
     </tbody>
   </table>
 </div>
