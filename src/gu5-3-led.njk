@@ -1,0 +1,81 @@
+---
+layout: article.njk
+permalink: /gu5-3-led/
+cluster: halogeen
+paginatype: hoe-artikel
+keyword: "gu5.3"
+updated: "2026-12-15"
+title: "GU5.3 LED: past hij op je 12V-trafo? | Ledvervanger"
+description: "Een GU5.3 werkt op 12 V, met een trafo. Zo herken je hem, zo controleer je of je trafo een LED-spot aankan en dit is het aanbod op 12 V."
+h1: "GU5.3 vervangen door LED: eerst de trafo"
+lead: "Een GU5.3 past in de fitting, maar de trafo bepaalt of de LED-spot goed brandt. Zo controleer je dat."
+heroFoto: "mr16"
+heroAlt: "Een halogeenspot met spiegelreflector en een LED-spot met twee dunne pinnen op een eiken plank"
+heroPos: "50% 40%"
+crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "Halogeen", href: "/halogeen-vervangen-door-led/" }, { name: "GU5.3 LED", href: "/gu5-3-led/" }]
+kort:
+  - "<strong>Herkennen:</strong> twee dunne, rechte pinnen. Je trekt de spot recht uit de fitting."
+  - "<strong>Spanning:</strong> 12 V, via een trafo. Kies een LED-spot op 12 V, niet op 24 V."
+  - "<strong>Let op:</strong> een trafo heeft een minimale belasting. Een LED-spot verbruikt weinig en kan daaronder blijven."
+howtoName: "Een 12V-trafo controleren voor LED-spots GU5.3"
+steps:
+  - t: "Zoek de trafo"
+    p: "Meestal ligt hij boven het plafond, naast de spot, of in een kastje bij de groep."
+  - t: "Lees het etiket"
+    p: "Zoek het bereik in watt, bijvoorbeeld 10 tot 60 W. Staat er LED op, dan is hij voor LED bedoeld."
+  - t: "Tel het verbruik op"
+    p: "Tel het wattage van alle LED-spots op die op deze trafo zitten. Vier spots van 4,5 W zijn samen 18 W."
+  - t: "Vergelijk met het bereik"
+    p: "Zit de som binnen het bereik, dan past het. Zit hij eronder, dan kan de spot flikkeren. Dan heb je een andere trafo of een LED-driver nodig."
+faq:
+  - v: "Waarom flikkert mijn GU5.3 LED-spot?"
+    a: "Meestal belast je de trafo te weinig. Een oude halogeentrafo heeft een minimum, bijvoorbeeld 20 W, en een LED-spot verbruikt veel minder. Tel het wattage van alle spots op en vergelijk met het bereik op het etiket. Een andere trafo lost het vaak op."
+  - v: "Wat is het verschil tussen GU5.3 en GU10?"
+    a: "Een GU5.3 heeft twee dunne, rechte pinnen en werkt op 12 V met een trafo. Een GU10 heeft twee korte pinnen met een dikke kop en werkt op 230 V, zonder trafo. De spots passen niet in elkaars fitting. Meer staat bij <a href=\"/gu10-fitting/\">GU10 fitting</a>."
+  - v: "Kan ik een GU5.3 LED-spot van 24 V gebruiken?"
+    a: "Nee, niet op een 12V-trafo. Bij Gloeilampgoedkoop zijn er GU5.3-spots op 12 V en op 24 V. Een halogeentrafo geeft 12 V, dus kies een LED-spot die voor 12 V is. Staat de spanning niet bij de spot, kies dan een andere."
+verwant:
+  - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
+  - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "badkamer", line: "Spots in keuken en badkamer" }
+scripts: ["/js/kaart.js"]
+---
+{%- from "macros.njk" import kaart, veilig %}
+<div class="prose">
+  <h2 id="herkennen">Hoe herken je een GU5.3?</h2>
+  <p>Een GU5.3 heeft twee dunne, rechte pinnen. Je trekt de spot recht uit de fitting en duwt de LED-spot er recht weer in. Hij werkt op 12 V, via een trafo. Heeft je spot twee korte pinnen met een dikke kop, dan is het een <a href="/gu10-fitting/">GU10</a> en kun je deze stappen overslaan.</p>
+
+  <h2 id="trafo">Hoe controleer je de trafo voor LED-spots?</h2>
+  <p>Een halogeenspot van 50 W trekt veel stroom. Een LED-spot verbruikt een paar watt. Oude trafo's hebben een minimale belasting en regelen dan niet goed: de spot flikkert of gaat uit en aan. Het bereik op het etiket van de trafo vertelt je of je LED-spots erbinnen vallen. Zo check je het.</p>
+  <ol class="stappen">
+    {%- for s in steps %}<li><h3>{{ s.t }}</h3><p>{{ s.p }}</p></li>{% endfor %}
+  </ol>
+  {{ veilig("Ombouwen is werk aan de bedrading.", "Een nieuwe trafo of een LED-driver sluit je aan op 230 V. Twijfel je, laat het een installateur doen.") }}
+
+  <h2 id="trafo-aanbod">Welke trafo's zijn er?</h2>
+  <p>Gloeilampgoedkoop verkoopt 12V-trafo's met deze bereiken, volgens de productnaam. Het bereik staat in watt. Tel het wattage van alle spots op één trafo op: die som moet binnen het bereik vallen, anders kan de spot flikkeren. Controleer op het etiket of de trafo voor LED bedoeld is.</p>
+</div>
+<div class="tabel-wrap wide">
+  <table class="tabel">
+    <caption>Trafo's in het aanbod, per bereik</caption>
+    <thead><tr><th scope="col">Bereik</th><th scope="col">Voor deze belasting</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">10 tot 60 W</th><td>Vier spots van 4,5 W (18 W) zitten erin</td></tr>
+      <tr><th scope="row">20 tot 70 W</th><td>Vier spots van 4,5 W (18 W) zitten eronder</td></tr>
+      <tr><th scope="row">0 tot 50 W</th><td>Geen ondergrens in de naam</td></tr>
+      <tr><th scope="row">0 tot 70 W</th><td>Geen ondergrens in de naam</td></tr>
+      <tr><th scope="row">105 tot 150 W</th><td>Vier spots van 4,5 W (18 W) zitten eronder</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="prose">
+  <p><a class="link" href="{{ 'toebehoren/halogeen-transformatoren.html' | shop('gu5-3-led', 'trafo-categorie') }}" rel="sponsored noopener">Bekijk de trafo's</a></p>
+
+  <h2 id="kopen">Passende LED-spots GU5.3 op 12 V</h2>
+  <p>Alle drie in 50 mm, op 12 V. De prijs en voorraad komen van Gloeilampgoedkoop.</p>
+</div>
+<div class="producten wide">
+  {{ kaart(kaarten.sets["gu53"], "gu5-3-led", "gu53-kaart", kaarten.datum, "LED-spots GU5.3") }}
+</div>
+<div class="prose">
+  <p><a class="link" href="{{ 'led/inbouwspots-12v-gu4-gu5-3.html' | shop('gu5-3-led', 'gu53-categorie') }}" rel="sponsored noopener">Bekijk alle LED-spots op 12 V</a></p>
+</div>
