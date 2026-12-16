@@ -13,13 +13,13 @@ Het content-team schrijft nieuwe pagina's en verbetert bestaande. Floor (feiten)
 3. **Schrijven (Sem, Anouk).** Volg AGENTS.md regels 4 tot 6 en `DESIGN.md` (Tekst). Anouk schrijft productkaarten en knoppen (werkwoord plus object). Een scrollyselling-sectie alleen als de taak dat vraagt (`taken.soort` = `scrolly`) en het onderdeel bestaat.
 4. **Redigeren (Carlijn).** Spelling, korte zinnen, eenheden, geen verboden woorden. Daarna Hanna: past de pagina bij de hub, staat hij in `clusters.js` en `llms.txt`, is het antwoordblok bovenaan sterk.
 5. **Bijwerken (Lotte).** Voor verbetertaken: alleen wat de trigger vraagt; `updated` bijwerken; regel in `wijzigingslog` met verwacht effect (nog zonder commit-sha; review vult die in).
-6. **Branch.** Werk op `nacht/<datum>-content`, per pagina een commit, `npm run build` en `npm run check` groen, en voor elke gewijzigde pagina `node scripts/design-gate.mjs <url>`. Push de branch (niet `main`). Zet de taak op `Klaar voor review` met de branchnaam en de keywordrij op `Factcheck`.
+6. **Branch.** Werk op `nacht/<datum>-content`, per pagina een commit, `npm run build` en `npm run check` groen, en voor elke gewijzigde pagina `node scripts/design-gate.mjs <url>`. Zijn alle controles groen, dan merge je de branch zelf met `git merge --no-ff` naar `main` en push je met `git -c push.negotiate=true push origin HEAD:main` (eerst `git fetch` en rebasen; besluit Guus, 16 december 2026). Volg de deploy in Vercel tot `READY`, haal de gewijzigde URL's live op en draai bij een fout de merge terug met `git revert`. Is een controle rood, dan push je alleen de branch, zet je de taak op `Klaar voor review` en laat je het aan review. Zet bij live de taak op `Gemerged` met de branchnaam en de keywordrij op `Factcheck`.
 7. Sluit af met één rij in `agent_runs` (dienst `content`).
 
 ## Grenzen
 
 - Hoogstens `max_nieuwe_paginas_per_nacht` nieuwe pagina's en `max_wijzigingen_per_nacht` wijzigingen; per URL één wijzigingsronde per 28 dagen.
-- Nooit zelf naar `main` pushen en nooit een slug wijzigen of een pagina verwijderen (beslissing voor Guus).
+- Alleen naar `main` pushen als alle controles groen zijn (zie stap 6); nooit een slug wijzigen of een pagina verwijderen (beslissing voor Guus).
 - Hanna (hoofdredacteur) bereidt voor; belangrijke redactionele keuzes (nieuwe paginatypen, toon) zijn voor Guus.
 
 ## Rollen in dit team

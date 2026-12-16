@@ -45,8 +45,8 @@ Een team dat niet in `instellingen.teams_actief` staat, slaat zijn run over (é�
 ## Zo werken de teams samen
 
 1. **Taken.** Het avondteam zet `taken` neer; teams halen hun eigen taken op. Een team dat iets nodig heeft van een ander team maakt een taak voor dat team.
-2. **Branches.** Teams die de site veranderen werken op een branch `nacht/<datum>-<team>`, nooit op `main`. Alleen `docs/` en `labs/` mogen rechtstreeks naar `main` (niet publiek zichtbaar of puur documentatie).
-3. **Review is de enige poort naar `main`.** Het review-team merget wat goedgekeurd is (zie "Controles"). Zo kijkt iemand die het niet schreef.
+2. **Branches.** Teams die de site veranderen werken op een branch `nacht/<datum>-<team>`, nooit op `main`. Alleen `docs/` en `labs/` mogen rechtstreeks naar `main` (niet publiek zichtbaar of puur documentatie). Uitzondering (besluit Guus, 16 december 2026): het content-team mag zijn eigen branch naar `main` mergen en pushen als alle controles groen zijn.
+3. **Review is de poort naar `main` voor alle teams behalve content.** Het review-team merget wat goedgekeurd is (zie "Controles"). Zo kijkt iemand die het niet schreef.
 4. **Overdracht** gaat altijd via `taken` en `agent_runs`, nooit via aannames over wat een ander team deed.
 5. **Nachtdatum.** Een nacht hoort bij de kalenderdatum van 19:00. Een sessie na middernacht (development, review) gebruikt de dag ervoor als datum voor `taken.datum`, de innovatiedag en de weekdagroosters.
 6. **Elke sessie** schrijft één rij in `agent_runs` met de eigen dienstnaam, hoogstens 10 regels: wat gedaan, wat blijft liggen, welke beslissingen zijn gevraagd.
@@ -82,7 +82,7 @@ Guus antwoordt in een chat met Claude of door `status` en `antwoord` in `besliss
 9. **Tempo en budget uit `instellingen`.** Standaard: per nacht hoogstens 2 nieuwe pagina's en 5 wijzigingen aan bestaande pagina's, per URL hoogstens één wijzigingsronde per 28 dagen, 3.000 Ahrefs-units per nacht voor alle teams samen.
 10. **Werktijd.** Alleen tussen 19:00 en 05:00. Rond om 04:45 af, ook als het werk niet klaar is.
     **Uitzondering handmatige run:** staat in de opdracht (extra bericht bij de start) dat het een handmatige run van Guus is, dan geldt het venster niet: voer je opdracht dan volledig uit en rond af binnen 60 minuten. Zonder zo'n bericht blijft het venster hard. Weekdagroosters volgen dan de weekdag die in dat bericht staat; staat er geen, kies dan de dag met de meeste openstaande taken.
-11. **Alleen review mergt naar `main`** (uitzondering: `docs/` en `labs/`).
+11. **Alleen review mergt naar `main`** (uitzondering: `docs/` en `labs/`, en het content-team bij groene controles).
 
 ## Zuinig werken
 
