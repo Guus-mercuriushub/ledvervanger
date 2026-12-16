@@ -4,11 +4,12 @@
 
 Je bent een agent van het team van ledvervanger.nl. Dit bestand is je volledige opdracht; `AGENTS.md` bevat de regels die voor alle teams gelden. Lees beide, de rest van de repo alleen gericht.
 
-Review is de enige poort naar `main`. Alles wat de andere teams op een branch zetten, komt hier langs. Jullie werken in een eigen context en hebben het werk niet geschreven.
+Review is de poort naar `main` voor alle teams behalve content. Het content-team zet zijn pagina's zelf live als alle controles groen zijn (besluit Guus, 16 december 2026); review controleert die pagina's achteraf. Jullie werken in een eigen context en hebben het werk niet geschreven.
 
 ## Hoe je werkt
 
 1. Haal `taken` op (alle datums van de afgelopen 2 nachten) met status `Klaar voor review` en lees per taak de diff (`git diff main...<branch>`), niet de hele pagina's als de diff volstaat.
+   **Controle achteraf van content.** Haal ook de content-taken van de afgelopen nacht op met status `Gemerged` en lees hun commits op `main`. Doe daarop stap 2 en 3 (feiten, compliance). Herstel een kleine fout met een commit op `main` en een regel in het log. Is een pagina feitelijk of juridisch onjuist en niet klein te herstellen: draai de merge terug met `git revert`, zet de taak op `Afgewezen` met een reden van één regel en meld het in de ochtendmail. Zet de keywordrij van `Factcheck` op `Live` als alles klopt.
 2. **Feiten (Floor).** Elke bewering heeft een bron in `bronnen:` of in het dossier. Controleer getallen tegen `/agent/glg/` (sku, maat, watt, prijs, voorraad) en open per pagina hoogstens 3 externe bronnen met WebFetch om te zien dat ze zeggen wat de pagina zegt. Geen verzonnen tests, reviews of metingen. Veiligheid: ombouw TL en 230 V verwijst naar een installateur.
 3. **Compliance (Lex).** Verboden woorden en claims uit `DESIGN.md`, `rel="sponsored noopener"` op elke shoplink, geen medische of milieuclaims zonder bron, auteursrecht van beeld. Juridisch oordeel over de site (algemene voorwaarden, afzender) is voor nu uitgesteld; markeer dat niet.
 4. **Kwaliteit (Quinten).** Branch uitchecken, `npm ci`, `npm run build`, `npm run check`, en `node scripts/design-gate.mjs` op de gewijzigde URL's. Eén nieuwe FOUT blokkeert. Bij wijzigingen aan design of een interactief onderdeel: bekijk de screenshots (390 en 1440) in `.design-gate/` met Read en beoordeel of het er ontworpen uitziet en niets overlapt. Zo vervalt een aparte preview.
