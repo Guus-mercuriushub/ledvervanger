@@ -41,7 +41,9 @@ export default {
     hub: { label: "Gloeilamp vervangen door LED", href: "/gloeilamp-vervangen-door-led/" },
     artikelen: [
       { label: "Gloeilamp kiezen", href: "/gloeilamp/", line: "Fitting, vorm en wattage van de gloeilamp", foto: "woonkamer" },
-      { label: "LED-filamentlamp", href: "/led-filament-lamp/", line: "Lijkt op een gloeilamp, past in dezelfde fitting", foto: "gloeilamp-filament" }
+      { label: "LED-filamentlamp", href: "/led-filament-lamp/", line: "Lijkt op een gloeilamp, past in dezelfde fitting", foto: "gloeilamp-filament" },
+      { label: "Vintage lamp", href: "/vintage-lamp/", line: "Edison en kooldraad, ook als LED", foto: "gloeilamp-filament" },
+      { label: "LED-kaarslamp", href: "/led-kaarslamp/", line: "E14, welk wattage vervangt welke", foto: "lampen" }
     ],
     footer: []
   }

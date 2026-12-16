@@ -28,6 +28,8 @@ Rekenregel voor besparing op deze site: (oud wattage - LED-wattage) x uren per d
 
 - [Gloeilamp kiezen](https://www.ledvervanger.nl/gloeilamp/): kies op fitting (E27, E14, B22d), vorm en wattage. Wat een gloeilamp per jaar aan stroom kost, naast de LED.
 - [LED-filamentlamp](https://www.ledvervanger.nl/led-filament-lamp/): lijkt op een gloeilamp en past in dezelfde fitting. Welk wattage welke gloeilamp vervangt, volgens Gloeilampgoedkoop.
+- [Vintage lamp](https://www.ledvervanger.nl/vintage-lamp/): lamp met zichtbare gloeidraad (Edison, kooldraad), ook als LED in dezelfde vorm. Wattage en stroomkosten volgens Gloeilampgoedkoop.
+- [LED-kaarslamp](https://www.ledvervanger.nl/led-kaarslamp/): E14, welk wattage welke kaarslamp vervangt volgens Gloeilampgoedkoop.
 
 ## Kiezen
 
