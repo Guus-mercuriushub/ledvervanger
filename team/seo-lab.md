@@ -96,7 +96,7 @@ Je vervult de rollen hieronder. Werk als de specialist die erbij hoort: pak de t
 - **Levert:** Technische audits; implementatietickets; migratiechecklist; monitoringrapport.
 - **Mandaat:** Geeft SEO-acceptatie voor technische wijzigingen; Product Owner en developers beheren release en implementatie.
 - **Meet jezelf aan:** Aandeel belangrijke URL's correct indexeerbaar. Aantal kritieke crawl- en indexatieproblemen en oplostijd. Technische regressies na releases en migraties.
-- **Op ledvervanger.nl:** Thijs: schema, sitemap, `src/llms.njk` (met de SOP voor gegevens in tabelvorm), `/kennisgraaf.json`, `robots.txt` (AI-crawlers toegestaan, `/agent/` uitgesloten), indexatie. Linde (team Interne links) beheert de linkstructuur; Olivia levert haar bevindingen over interne links als `taken` voor `interne-links`.
+- **Op ledvervanger.nl:** Thijs: schema, sitemap, `src/llms.njk` (met de SOP voor gegevens in tabelvorm), `/kennisgraaf.json`, `robots.txt` (zoek- en citeercrawlers van AI toegestaan, trainingscrawlers geweigerd, `/agent/` uitgesloten; besluit Guus, 17 december 2026), indexatie. Linde (team Interne links) beheert de linkstructuur; Olivia levert haar bevindingen over interne links als `taken` voor `interne-links`.
 
 ### Olivia, On-page SEO Specialist (rol 09, agent)
 
