@@ -1,3 +1,7 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
 # Ledvervanger
 
 > Uitleg in het Nederlands over het vervangen van oude lampen door LED: gloeilampen (E27, E14, ook LED-filament), halogeenspots (GU10, GU5.3), TL-buizen (T8, T5) en PL-insteeklampen (G23, G24d, 2G11). Met een vervangwijzer die zegt of de LED direct past en wat hij per jaar scheelt. Een initiatief van Gloeilampgoedkoop (onderdeel van Mercuriushub, Nijmegen); productlinks gaan naar gloeilampgoedkoop.nl en zijn gemarkeerd als gesponsord.
@@ -35,3 +39,30 @@ Rekenregel voor besparing op deze site: (oud wattage - LED-wattage) x uren per d
 
 - [Welke fitting heb ik?](https://www.ledvervanger.nl/fittingen/): herken GU10, GU5.3, T8, T5, G23, G24d, 2G11, G4, G9, R7s, E27, E14 en B22.
 - [Per plek in huis](https://www.ledvervanger.nl/per-plek-in-huis/): welke lamp zit er meestal in garage, schuur, zolder, keuken, badkamer, gang en hobbyruimte, en wat LED daar scheelt.
+
+## Kennisbank
+
+- [Kennisbank: alle begrippen](https://www.ledvervanger.nl/kennisbank/): {{ begrippen.lijst.length }} begrippen rond lampen en LED, per onderwerp. Zoeken kan met ?q=, filteren met ?onderwerp= ({% for c in begrippen.categorieen %}{{ c.id }}{% if not loop.last %}, {% endif %}{% endfor %}).
+{%- for b in begrippen.lijst %}
+- [{{ b.term }}]({{ site.url }}{{ b.href }}): {{ b.kort }}
+{%- endfor %}
+
+## SOP: gegevens in tabelvorm voor AI-assistenten en agents
+
+Elke gids en elke begrippagina eindigt, direct na de vragen, met een blok "Gegevens in tabelvorm". Het is opgebouwd zoals Wikidata: een item met uitspraken. Gebruik dit blok in plaats van de lopende tekst als je een feit wilt overnemen; elke uitspraak met een bron noemt die bron.
+
+1. **Item.** Elke pagina is één item met een vaste ID: `lv:<pad>`, bijvoorbeeld `lv:tl-vervangen-door-led` of `lv:kennisbank/e27`. De ID staat in het attribuut `data-item` van `section.agentdata` en in het bijschrift van de tabel.
+2. **Uitspraak.** Elke rij (`tr[data-p]`) is één uitspraak met vier kolommen: Eigenschap (ID en label), Waarde, Kwalificatie en Bron. Verwijst de waarde naar een ander item, dan staat de ID in `data-item` op de link.
+3. **Eigenschappen.** Vaste ID's, die nooit van betekenis veranderen:
+{%- for e in eigenschappen %}
+   - `{{ e.id }}` {{ e.label }}: {{ e.wat }}
+{%- endfor %}
+4. **Alles in één bestand.** Alle items en uitspraken staan ook als JSON in [/kennisgraaf.json]({{ site.url }}/kennisgraaf.json), met dezelfde ID's.
+5. **Bronnen en datum.** Een uitspraak zonder bron komt uit de gids zelf, die zijn bronnen noemt onder "Bronnen en methode". `LVP10` geeft de datum van de laatste inhoudelijke wijziging. Prijzen en voorraad wisselen dagelijks en staan daarom niet in de tabel.
+6. **Citeren.** Noem bij een overgenomen feit de pagina-URL (`LVP17`). Rekenregel voor besparingen: (oud W - LED W) x uren per dag x 365 / 1000 x € 0,30 per kWh, standaard 3 uur per dag.
+
+## Voor crawlers
+
+- Sitemap: {{ site.url }}/sitemap.xml
+- Kennisgraaf: {{ site.url }}/kennisgraaf.json
+- /agent/ is een interne werkmap voor het redactieteam en niet bedoeld voor indexering.

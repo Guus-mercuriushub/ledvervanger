@@ -1,0 +1,19 @@
+// Linkkaart: woorden en zinsdelen die automatisch naar een gids linken (scripts/interne-links.mjs).
+// Begrippen uit de kennisbank (src/_data/begrippen.js) doen al mee via hun `alias`; zet hier alleen wat geen begrip is.
+// Regels (team/interne-links.md):
+// - Doel = de pagina die de vraag achter het woord het best beantwoordt. Liever een specifieke gids dan de hub.
+// - Een woord mag maar naar één doel. Woorden die in gewone zinnen iets anders betekenen, horen hier niet.
+// - Elke pagina linkt elk doel hoogstens één keer, bij de eerste vermelding, nooit naar zichzelf.
+export default [
+  { woorden: ["LED TL-buis", "LED TL-buizen", "LED-buis", "LED-buizen"], href: "/led-tl-buis-kiezen/" },
+  { woorden: ["maten van TL-buizen", "TL-maten"], href: "/led-tl-buis-maten/" },
+  { woorden: ["ombouwen naar netspanning", "omgebouwd naar netspanning"], href: "/tl-vervangen-door-led/#ombouwen" },
+  { woorden: ["TL-buis vervangen", "buis vervangen"], href: "/tl-buis-vervangen/" },
+  { woorden: ["inleveren", "inzamelpunt", "inzamelpunten", "milieustraat"], href: "/tl-buis-weggooien/" },
+  { woorden: ["LED-spot", "LED-spots", "halogeen"], href: "/halogeen-vervangen-door-led/" },
+  { woorden: ["LED-PL"], href: "/pl-lamp-vervangen-door-led/" },
+  { woorden: ["fitting", "fittingen", "lampvoet"], href: "/fittingen/" },
+  { woorden: ["garage", "schuur", "zolder"], href: "/per-plek-in-huis/" },
+  { woorden: ["gloeilamp vervangen"], href: "/gloeilamp-vervangen-door-led/" },
+  { woorden: ["vervangwijzer"], href: "/#wijzer" }
+];

@@ -1,0 +1,12 @@
+---
+permalink: /kennisgraaf.json
+eleventyExcludeFromCollections: true
+---
+{%- set items = [] %}
+{%- for p in collections.all %}{% if p.data.layout == "article.njk" %}
+{%- set _ = items.push({ id: p.url | itemId, label: p.data.h1, beschrijving: p.data.description, url: site.url + p.url, uitspraken: p.url | stellingen({ paginatype: p.data.paginatype, cluster: p.data.cluster, keyword: p.data.keyword, kort: p.data.kort, steps: p.data.steps, faq: p.data.faq, bronnen: p.data.bronnen, gegevens: p.data.gegevens, updated: (p.data.updated or site.updated), reken: false }, clusters, begrippen.perPagina[p.url]) }) %}
+{%- endif %}{% endfor %}
+{%- for b in begrippen.lijst %}
+{%- set _ = items.push({ id: "lv:kennisbank/" + b.slug, label: b.term, beschrijving: b.kort, url: site.url + b.href, uitspraken: b | stellingenBegrip(begrippen.categorieen) }) %}
+{%- endfor %}
+{{ { "@comment": "Kennisgraaf van ledvervanger.nl. Opbouw en eigenschappen: https://www.ledvervanger.nl/llms.txt", bijgewerkt: site.updated, eigenschappen: eigenschappen, rekenregel: "(oud W - LED W) x uren per dag x 365 / 1000 x € 0,30 per kWh; standaard 3 uur per dag", items: items } | json | safe }}

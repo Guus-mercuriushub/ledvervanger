@@ -102,10 +102,11 @@
         <div class="span-2 footer__col"><h3>Vervangen</h3><ul>{% for g in site.gidsen %}<li><a href="{{ g.href }}">{{ g.label | replace(" vervangen", "") }}</a></li>{% endfor %}</ul></div>
         <div class="span-2 footer__col"><h3>TL-buis</h3><ul>{% for a in clusters.tl.footer %}<li><a href="{{ a.href }}">{{ a.label }}</a></li>{% endfor %}</ul></div>
         <div class="span-2 footer__col"><h3>Kiezen</h3><ul><li><a href="/fittingen/">Fittingen</a></li><li><a href="/per-plek-in-huis/">Per plek in huis</a></li><li><a href="/vervangen/">Alle gidsen</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Over</h3><ul><li><a href="/privacy/">Privacy</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Kennisbank</h3><ul>{% for c in begrippen.categorieen %}<li><a href="/kennisbank/#{{ c.id }}">{{ c.naam }}</a></li>{% endfor %}<li><a href="/kennisbank/">Alle begrippen</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Ledvervanger</span>
+        <a href="/privacy/">Privacy</a>
       </div>
     </div>
   </div>

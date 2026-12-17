@@ -1,5 +1,28 @@
+# ledvervanger.nl
+# Zoekmachines en AI-assistenten zijn welkom. Lees eerst https://www.ledvervanger.nl/llms.txt:
+# daar staat hoe de site is opgebouwd en hoe de gegevens in tabelvorm (SOP) werken.
+# Alle items en uitspraken staan ook in https://www.ledvervanger.nl/kennisgraaf.json.
+# /agent/ is een interne werkmap van het redactieteam.
+
 User-agent: *
 Allow: /
+Disallow: /agent/
+
+# AI-zoekmachines en -assistenten: expliciet toegestaan, met dezelfde uitzondering
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Allow: /llms.txt
+Allow: /kennisgraaf.json
 Disallow: /agent/
 
 Sitemap: https://www.ledvervanger.nl/sitemap.xml

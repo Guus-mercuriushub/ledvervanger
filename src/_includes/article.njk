@@ -3,7 +3,12 @@ layout: base.njk
 mainClass: read
 ogType: article
 ---
-{%- from "macros.njk" import kruimels %}
+{#- Vaste blogopbouw (doc "Blogtemplate ledvervanger.nl"): kop en byline, kort antwoord, In dit artikel, beeld, inhoud,
+    vragen, gegevens in tabelvorm, bronnen en methode, begrippen, meer in het cluster, lees ook. -#}
+{%- from "macros.njk" import kruimels, agentdata, begriplijst %}
+{%- set body = content | h2ids %}
+{%- set termen = begrippen.perPagina[page.url] or [] %}
+{%- set inhoud = body | toc %}
 <article class="wrap">
   {{ kruimels(crumbs) }}
   <header class="art-head">
@@ -19,8 +24,17 @@ ogType: article
     {%- for k in kort %}<p>{{ k | safe }}</p>{% endfor %}
   </section>
   {%- endif %}
+  <nav class="toc" aria-labelledby="toc-h" data-nolink>
+    <h2 id="toc-h" class="toc__kop">In dit artikel</h2>
+    <ol>
+      {%- for h in inhoud %}<li><a href="#{{ h.id }}">{{ h.tekst }}</a></li>{% endfor %}
+      {%- if faq %}<li><a href="#vragen">Vragen</a></li>{% endif %}
+      <li><a href="#bronnen-h">Bronnen en methode</a></li>
+      {%- if termen.length %}<li><a href="#begrippen-h">Begrippen</a></li>{% endif %}
+    </ol>
+  </nav>
 
-  {{ content | safe }}
+  {{ body | safe }}
 
   {%- if faq %}
   <section class="prose" aria-labelledby="vragen">
@@ -31,10 +45,22 @@ ogType: article
   </div>
   {%- endif %}
 
-  {%- if bronnen %}
+  {%- set st = page.url | stellingen({ paginatype: paginatype, cluster: cluster, keyword: keyword, kort: kort, steps: steps, faq: faq, bronnen: bronnen, gegevens: gegevens, updated: (updated or site.updated), reken: (content | bevat("kWh")) }, clusters, termen) %}
+  {{ agentdata(page.url | itemId, st, eigenschappen) }}
+
   <section class="prose bronnen" aria-labelledby="bronnen-h">
-    <h2 id="bronnen-h">Bronnen</h2>
+    <h2 id="bronnen-h">Bronnen en methode</h2>
+    {%- if bronnen %}
     <ul>{% for b in bronnen %}<li><a href="{{ b.href }}" rel="noopener">{{ b.label }}</a>{% if b.wat %}: {{ b.wat }}{% endif %}</li>{% endfor %}</ul>
+    {%- endif %}
+    <p class="t-small muted">Zo is deze gids gemaakt: de tekst wordt met hulp van AI geschreven. Feiten komen alleen uit {% if bronnen %}de bronnen hierboven en {% endif %}de productgegevens van Gloeilampgoedkoop{% if not bronnen %} en uit de gidsen waar deze pagina naar linkt, die hun eigen bronnen noemen{% endif %}; prijzen en voorraad zijn van {{ kaarten.datum }}. Staat iets niet in een bron, dan staat het niet op deze pagina. Besparingen zijn berekend met € 0,30 per kWh en 3 uur per dag, tenzij anders vermeld.</p>
+  </section>
+
+  {%- if termen.length %}
+  <section class="prose begrippen" aria-labelledby="begrippen-h" data-nolink>
+    <h2 id="begrippen-h">Begrippen in dit artikel</h2>
+    {{ begriplijst(termen) }}
+    <p><a href="/kennisbank/">Alle begrippen in de kennisbank</a></p>
   </section>
   {%- endif %}
 

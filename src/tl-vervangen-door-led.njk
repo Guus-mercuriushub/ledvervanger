@@ -4,7 +4,7 @@ permalink: /tl-vervangen-door-led/
 cluster: tl
 paginatype: hub
 keyword: "tl vervangen door led"
-updated: "2026-12-15"
+updated: "2026-12-17"
 title: "TL-buis vervangen door LED: met of zonder starter | Ledvervanger"
 description: "Zo vervang je een TL-buis door een LED-buis: herken T8 of T5, kijk of er een starter in zit en zie wanneer je moet ombouwen. Met maten en wattages."
 h1: "TL-buis vervangen door LED"
@@ -35,6 +35,9 @@ faq:
     a: "De lichtkleur. 830 is warm wit, 840 neutraal wit, 865 daglicht. Voor een garage of werkplaats kiezen veel mensen 840 of 865."
   - v: "Hoeveel scheelt het?"
     a: "Een T8 van 120 cm gaat van 36 naar 18 W. Bij 3 uur per dag en € 0,30 per kWh is dat € 5,91 per buis per jaar. Reken je eigen situatie uit in de <a href=\"/#wijzer\">vervangwijzer</a>."
+bronnen:
+  - { label: "RVO: vervang TL8-buizen door ledbuizen", href: "https://www.rvo.nl/energiemaatregelen/gf2", wat: "T5-, T8- en T12-buizen sinds 24 augustus 2023 niet meer op de markt" }
+  - { label: "Signify: het einde van de fluorescentielamp in 2023 (Duits, pdf)", href: "https://www.assets.signify.com/is/content/Signify/Assets/signify/germany/20221205-sf-3-pager-legislation-de.pdf", wat: "voorraad mag verder verkocht en gebruikt worden" }
 verwant:
   - { label: "PL-lamp vervangen", href: "/pl-lamp-vervangen-door-led/", foto: "pl-c", line: "2 of 4 pinnen, en welke voet je hebt" }
   - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "schuur", line: "Garage, schuur en zolder: wat zit er meestal?" }
@@ -44,7 +47,7 @@ scripts: ["/js/kaart.js"]
 {%- from "macros.njk" import kaart, veilig %}
 <div class="prose">
   <h2 id="maten">De maten: meet de buis, lees de watt</h2>
-  <p>Op het uiteinde van de buis staat het wattage, bijvoorbeeld 36W. Een T8 is 26 mm dik, ongeveer een duim. Een T5 is 16 mm, ongeveer een pink. Twijfel je welke je hebt, lees dan <a href="/t8-of-t5/">T8 of T5</a>; alle lengtes staan bij <a href="/led-tl-buis-maten/">de maten van TL-buizen</a>.</p>
+  <p>Op het uiteinde van de buis staat het wattage, bijvoorbeeld 36W. Een T8 is 26 mm dik, ongeveer een duim, met aan elk uiteinde twee pinnen (G13). Een T5 is 16 mm, ongeveer een pink. Twijfel je welke je hebt, lees dan <a href="/t8-of-t5/">T8 of T5</a>; alle lengtes staan bij <a href="/led-tl-buis-maten/">de maten van TL-buizen</a>.</p>
 </div>
 <div class="tabel-wrap wide">
   <table class="tabel">
@@ -78,6 +81,7 @@ scripts: ["/js/kaart.js"]
   <ol class="stappen">
     {%- for s in steps %}<li><h3>{{ s.t }}</h3><p>{{ s.p }}</p></li>{% endfor %}
   </ol>
+  <p>Meer detail, ook voor een armatuur zonder starter, staat bij <a href="/tl-buis-vervangen/">een TL-buis vervangen</a>. De oude buis hoort niet bij het restafval: lees <a href="/tl-buis-weggooien/">waar je een TL-buis inlevert</a>. Nieuwe TL-buizen komen sinds 24 augustus 2023 niet meer op de EU-markt; wat al in de winkel ligt, mag nog verkocht worden.</p>
 
   <h2 id="ombouwen">Ombouwen naar netspanning</h2>
   <p>Zonder starter, of met een T5-buis, haal je het voorschakelapparaat uit de schakeling en zet je netspanning direct op de buis. Dat is werk aan de bedrading. Doe het alleen als je weet wat je doet.</p>

@@ -3,7 +3,8 @@ _site
 .hallmark
 .vercel
 .photo-raw
-.claude
+.claude/*
+!.claude/agents/
 .taste-skill/chrome-*
 .taste-skill/*.jpg
 .taste-skill/*.png

@@ -1,0 +1,65 @@
+---
+layout: base.njk
+mainClass: read
+ogType: article
+updated: "2026-12-17"
+pagination:
+  data: begrippen.eigen
+  size: 1
+  alias: b
+  addAllPagesToCollections: true
+permalink: "/kennisbank/{{ b.slug }}/"
+eleventyComputed:
+  title: "{{ b.term }}: wat is het? | Kennisbank Ledvervanger"
+  description: "{{ b.kort }}"
+---
+{%- from "macros.njk" import kruimels, agentdata, begriplijst %}
+{%- set cat = begrippen.categorieen | optie(b.cat) %}
+<article class="wrap">
+  {{ kruimels(crumbs) }}
+  <header class="art-head">
+    <h1>{{ b.term }}</h1>
+    <p class="t-lead">Uit de kennisbank, onderwerp <a href="/kennisbank/#{{ cat.id }}">{{ cat.naam | lower }}</a>.</p>
+    <p class="art-meta">Bijgewerkt op <time datetime="{{ updated }}">{{ updated | datumNL }}</time> door de redactie van Ledvervanger.</p>
+  </header>
+  <section class="kort" aria-label="Definitie"><p>{{ b.kort }}</p></section>
+
+  <div class="prose">
+    {%- if b.uitleg %}
+    <h2 id="uitleg">Uitleg</h2>
+    {%- for u in b.uitleg %}<p>{{ u }}</p>{% endfor %}
+    {%- endif %}
+    {%- if b.zie %}<p>Meer uitleg en de passende LED vind je in de gids <a href="{{ b.zie }}">{{ b.zieTitel }}</a>.</p>{% endif %}
+  </div>
+
+  {%- if b.gegevens.length %}
+  <div class="tabel-wrap wide">
+    <table class="tabel">
+      <caption>Kerngegevens van {{ b.term }}</caption>
+      <thead><tr><th scope="col">Kenmerk</th><th scope="col">Waarde</th><th scope="col">Bron</th></tr></thead>
+      <tbody>{% for g in b.gegevens %}<tr><td>{{ g.p }}</td><td>{{ g.w }}</td><td>{% if g.bronLink %}<a href="{{ g.bronLink.href }}"{% if g.bron %} rel="noopener"{% endif %}>{{ g.bronLink.label }}</a>{% endif %}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {%- endif %}
+
+  <section class="prose" aria-labelledby="genoemd-h" data-nolink>
+    <h2 id="genoemd-h">Waar je {{ b.term }} tegenkomt</h2>
+    <ul>{% for g in b.genoemd %}<li><a href="{{ g.href }}">{{ g.titel }}</a></li>{% endfor %}</ul>
+  </section>
+
+  {%- if b.verwantItems.length %}
+  <section class="prose begrippen" aria-labelledby="zieook-h" data-nolink>
+    <h2 id="zieook-h">Zie ook</h2>
+    {{ begriplijst(b.verwantItems) }}
+    <p><a href="/kennisbank/">Alle begrippen in de kennisbank</a></p>
+  </section>
+  {%- endif %}
+
+  {{ agentdata("lv:kennisbank/" + b.slug, b | stellingenBegrip(begrippen.categorieen), eigenschappen) }}
+
+  <section class="prose bronnen" aria-labelledby="bronnen-h">
+    <h2 id="bronnen-h">Bronnen en methode</h2>
+    {%- if b.bronnen.length %}<ul>{% for x in b.bronnen %}<li><a href="{{ x.href }}" rel="noopener">{{ x.label }}</a></li>{% endfor %}</ul>{% endif %}
+    <p class="t-small muted">Definities in de kennisbank zijn kort gehouden en komen uit de bronnen hierboven of uit de gidsen op deze site, die hun eigen bronnen noemen. De teksten worden met hulp van AI geschreven.</p>
+  </section>
+</article>

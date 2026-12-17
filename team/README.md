@@ -1,6 +1,6 @@
 # Het team van ledvervanger.nl
 
-Negen teams, elk een eigen scheduled task. Regels voor iedereen: `AGENTS.md`. Per team staat de volledige opdracht en de uitgebreide omschrijving van elke rol in het bestand van het team.
+Tien teams, elk een eigen scheduled task. Regels voor iedereen: `AGENTS.md`. Per team staat de volledige opdracht en de uitgebreide omschrijving van elke rol in het bestand van het team.
 
 | Bestand | Team | Rollen (naam, rol) |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ Negen teams, elk een eigen scheduled task. Regels voor iedereen: `AGENTS.md`. Pe
 | `creatie.md` | Creatie | Cato, Vince (mens), Puck, Emma, Sophie (later) |
 | `content.md` | Content en Redactie | Hanna, Merel, Chris, Sem, Anouk, Carlijn, Lotte |
 | `development.md` | Development | Daan, Bente, Pim, Sven, Finn |
+| `interne-links.md` | Interne links | Linde |
 | `review.md` | Review en Compliance | Floor, Quinten, Lex |
 | `ontwikkel.md` | Ontwikkeling van het team | Ada, Hugo |
 
@@ -26,6 +27,7 @@ Bas en Amira (partnermanagement) vervallen zolang Gloeilampgoedkoop de enige par
 22:31  Creatie            ma do
 23:23  Content            schrijft op een branch
 00:47  Development        bouwt op een branch
+02:09  Interne links      linkrapport, kennisbank, links op een branch
 03:17  Review             controleert, merget, deploy, rapport aan Guus
 zo 22:07  Ontwikkeling    terugblik en verbeteringen
 ```

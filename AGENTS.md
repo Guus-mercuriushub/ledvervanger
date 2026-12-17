@@ -22,6 +22,10 @@ Dit bestand geldt voor alle teams. Elk team is een eigen scheduled task en een l
 | Zoekdata | Search Console via OpenSEO (projectId `f46a9b92-0d37-495e-8d7e-7f28c512c590`, property `sc-domain:ledvervanger.nl`; het project staat op markt US/en: geef `location` Nederland en `language` `nl` mee) en Ahrefs (land `nl`). |
 | Playbooks | `docs/seo-playbook.md`, `docs/anti-ai-design.md`, `docs/scrollyselling.md`, `docs/evals.md`, `docs/capaciteit.md`. |
 | Huisstijl en schrijfregels | `DESIGN.md`. |
+| Blogtemplate | Doc "Blogtemplate ledvervanger.nl" (https://claude.ai/artifact/2o7TXMRwM6kiNxPijgrGe5): vaste opbouw van elke gids, schrijfregels, publicatiechecklist. Het sjabloon `src/_includes/article.njk` bouwt de vaste blokken zelf. |
+| Kennisbank | `src/_data/begrippen.js` (begrippen, definities, kenmerken met bron), live op `/kennisbank/`. Begrippagina's ontstaan vanzelf (zie `team/interne-links.md`). |
+| Interne links | `src/_data/linkkaart.js` en `scripts/interne-links.mjs` (draait in de build); rapport op `/agent/links.json`. Team: `team/interne-links.md`. |
+| Agentdata | Blok "Gegevens in tabelvorm" onder de vragen op elke gids en begrippagina, eigenschappen in `src/_data/eigenschappen.js`, alles ook in `/kennisgraaf.json`. De SOP staat in `src/llms.njk` (wordt `/llms.txt`). |
 | Strategie | Doc "Ledvervanger.nl, contentsysteem voor agents" (https://claude.ai/artifact/9uPy7nmXGudhFX5emNi4By). |
 
 ## De teams
@@ -37,6 +41,7 @@ Alle tijden Europe/Amsterdam; werk alleen tussen 19:00 en 05:00.
 | Creatie | ma, do 22:31 | beeld (echt eerst, AI waar nodig) | `team/creatie.md` |
 | Content (nacht) | elke dag 23:23 | pagina's schrijven en verbeteren | `team/content.md` |
 | Development | elke dag 00:47 | techniek, tracking, innovatie bouwen | `team/development.md` |
+| Interne links | elke dag 02:09 | linkstructuur, kennisbank aanvullen, linkrapport | `team/interne-links.md` |
 | Review en Compliance (ochtend) | elke dag 03:17 | feiten, kwaliteit, mergen, deploy, rapport | `team/review.md` |
 | Ontwikkeling | zondag 22:07 | terugblik, verbeteringen aan het team, evals | `team/ontwikkel.md` |
 
@@ -65,7 +70,7 @@ Teams werken zo zelfstandig mogelijk. Deze punten zijn van Guus. Maak er een rij
 8. Merk, afzender, Over ons, footer, algemene voorwaarden en alles juridisch.
 9. Een afkeuring door review die het team betwist.
 
-Wat teams wel zelf doen: pagina's in bestaande clusters, keywords toevoegen binnen de clusters, verbeteringen, interactieve onderdelen en scrollyselling binnen `DESIGN.md`, interne links, technische SEO, beeld binnen budget, nieuwe events binnen de privacyregel, kleine verbeteringen aan `team/*.md` via review.
+Wat teams wel zelf doen: pagina's in bestaande clusters, begrippen in de kennisbank (met bron), keywords toevoegen binnen de clusters, verbeteringen, interactieve onderdelen en scrollyselling binnen `DESIGN.md`, interne links, technische SEO, beeld binnen budget, nieuwe events binnen de privacyregel, kleine verbeteringen aan `team/*.md` via review.
 
 Guus antwoordt in een chat met Claude of door `status` en `antwoord` in `beslissingen` te zetten. Het avondteam verwerkt de antwoorden.
 
@@ -76,10 +81,10 @@ Guus antwoordt in een chat met Claude of door `status` en `antwoord` in `besliss
 3. **Eén zoekintentie per URL.** Heeft een nieuw keyword hetzelfde Ahrefs parent topic als een bestaande URL, of delen ze 3 van de top 5 resultaten, dan wordt het een secundair keyword bij die URL.
 4. **Feiten alleen uit bronnen.** Wattages, maten, lumen, prijzen en voorraad uit GLG-productdata; regelgeving en milieu uit Rijksoverheid, RVO of EU-bronnen. Elke externe bron komt in `bronnen:` van de pagina. Geen bron, dan staat het er niet. Geen verzonnen tests, reviews of metingen.
 5. **Schrijfregels uit `DESIGN.md`.** Je-vorm, korte zinnen, eenheden, geen "de beste", geen uitroeptekens. Onder elke vraagkop eerst een direct antwoord van 40 tot 60 woorden.
-6. **Structuur.** Plat URL-pad, `layout: article.njk`, front matter met `cluster`, `paginatype`, `keyword`, `updated`, `crumbs` (Home › Vervangen › Hub › Artikel), `kort`, en waar van toepassing `faq`, `steps`, `bronnen`, `verwant`. Elk artikel linkt naar zijn hub, naar 2 tot 4 zusterartikelen en naar minstens één GLG-categorie via het `shop`-filter. Nieuw artikel? Zet het in `src/_data/clusters.js` en in `src/llms.txt`.
+6. **Structuur.** Plat URL-pad, `layout: article.njk`, front matter met `cluster`, `paginatype`, `keyword`, `updated`, `crumbs` (Home › Vervangen › Hub › Artikel), `kort`, en waar van toepassing `faq`, `steps`, `bronnen`, `verwant` en `gegevens` (controleerbare kenmerken voor de agentdata: `- { p: "Diameter", w: "26 mm", bron: { label, href } }`). Elke H2 in de tekst komt vanzelf in "In dit artikel"; houd het op 2 tot 5 H2's die elk één deelvraag beantwoorden. Elk artikel linkt in de lopende tekst naar zijn hub, naar 2 tot 4 zusterartikelen en naar minstens één GLG-categorie via het `shop`-filter. Nieuw artikel? Zet het in `src/_data/clusters.js` en in `src/llms.njk`. Een nieuwe vakterm hoort in de kennisbank (`src/_data/begrippen.js`).
 7. **Slugs blijven.** Een gepubliceerde URL wijzig of verwijder je niet (zie "Wat Guus beslist"); moet het toch, dan met een 301 in `vercel.json` en een regel in het wijzigingslog.
 8. **Niets aan de GLG-backend. Geen Over ons-pagina en geen GLG-verwijzing in de footer** (besluit Guus, december 2026).
-9. **Tempo en budget uit `instellingen`.** Standaard: per nacht hoogstens 2 nieuwe pagina's en 5 wijzigingen aan bestaande pagina's, per URL hoogstens één wijzigingsronde per 28 dagen, 3.000 Ahrefs-units per nacht voor alle teams samen.
+9. **Tempo en budget uit `instellingen`.** Standaard: per nacht hoogstens 2 nieuwe pagina's en 5 wijzigingen aan bestaande pagina's (begrippen in `begrippen.js` en woorden in `linkkaart.js` tellen niet mee), per URL hoogstens één wijzigingsronde per 28 dagen, 3.000 Ahrefs-units per nacht voor alle teams samen.
 10. **Werktijd.** Alleen tussen 19:00 en 05:00. Rond om 04:45 af, ook als het werk niet klaar is.
     **Uitzondering handmatige run:** staat in de opdracht (extra bericht bij de start) dat het een handmatige run van Guus is, dan geldt het venster niet: voer je opdracht dan volledig uit en rond af binnen 60 minuten. Zonder zo'n bericht blijft het venster hard. Weekdagroosters volgen dan de weekdag die in dat bericht staat; staat er geen, kies dan de dag met de meeste openstaande taken.
 11. **Alleen review mergt naar `main`** (uitzondering: `docs/` en `labs/`, en het content-team bij groene controles).
@@ -102,7 +107,8 @@ Elke sessie betaalt voor elke regel die hij leest. Werk daarom zo:
 Voordat een team een branch klaarzet en voordat review mergt:
 
 1. `npm ci` en `npm run build` zonder fouten.
-2. `npm run check` groen (sitemap, interne links, orphans, één H1, canonical, clusterlinks, shoplink).
+2. `npm run check` groen (sitemap, interne links, orphans, één H1, canonical, clusterlinks, shoplink, In dit artikel, agentdata, Bronnen en methode, bron bij elk kenmerk in de kennisbank, llms.txt-SOP).
+   Lees ook de samenvatting van `[links]` in de build: geen gids onder 5 uitgaande of 3 inkomende links in de tekst.
 3. `node scripts/design-gate.mjs <gewijzigde url's>` zonder nieuwe FOUT. De gate draait in de cloud met Google Chrome via `playwright-core` en toetst `DESIGN.md` in een echte browser op 390, 768 en 1440 px: overflow, contrast, tikdoelen, verboden stijlen en woorden, afbeeldingen. Zonder URL's draait hij alle pagina's (ruim een minuut); gebruik dat alleen bij wijzigingen aan sjablonen of CSS. Bekende afwijkingen staan in `scripts/design-gate.baseline.json`.
 4. Elke gewijzigde pagina nagelezen op de regels hierboven.
 

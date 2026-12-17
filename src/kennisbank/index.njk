@@ -1,0 +1,56 @@
+---
+layout: base.njk
+mainClass: read
+permalink: /kennisbank/
+updated: "2026-12-17"
+title: "Kennisbank: begrippen rond lampen en LED, van E27 tot lumen | Ledvervanger"
+description: "Alle begrippen rond lampen en LED op een rij: fittingen, lamptypes, starter en voorschakelapparaat, lumen, kelvin en de verboden op TL en PL. Zoek of filter op onderwerp."
+crumbs: [{ name: "Kennisbank", href: "/kennisbank/" }]
+scripts: ["/js/kennisbank.js"]
+---
+{%- from "macros.njk" import kruimels %}
+<article class="wrap kb">
+  {{ kruimels(crumbs) }}
+  <header class="art-head">
+    <h1>Kennisbank: begrippen rond lampen en LED</h1>
+    <p class="t-lead">{{ begrippen.lijst.length }} begrippen, van fitting tot lumen. Elk begrip in één of twee zinnen, met de bron en de gids waar het verder wordt uitgelegd.</p>
+  </header>
+
+  <form class="kb__zoek" role="search" action="/kennisbank/" data-kb-zoek>
+    <label class="kb__veld" for="kb-q"><span class="t-small muted">Zoek een begrip</span>
+      <input id="kb-q" name="q" type="search" autocomplete="off" placeholder="Bijvoorbeeld E27, starter of lumen" data-kb-q>
+    </label>
+    <fieldset class="kb__filter" data-kb-filter hidden>
+      <legend class="t-small muted">Onderwerp</legend>
+      <div class="wijzer__opts">
+        <label class="opt"><input type="radio" name="onderwerp" value="" checked><span>Alles <b>{{ begrippen.lijst.length }}</b></span></label>
+        {%- for c in begrippen.perCategorie %}
+        <label class="opt"><input type="radio" name="onderwerp" value="{{ c.id }}"><span>{{ c.naam }} <b>{{ c.items.length }}</b></span></label>
+        {%- endfor %}
+      </div>
+    </fieldset>
+    <p class="t-small muted kb__teller" aria-live="polite" data-kb-teller></p>
+  </form>
+
+  <nav class="toc" aria-labelledby="toc-h" data-nolink>
+    <h2 id="toc-h" class="toc__kop">Onderwerpen</h2>
+    <ol>{% for c in begrippen.perCategorie %}<li><a href="#{{ c.id }}">{{ c.naam }}</a></li>{% endfor %}</ol>
+  </nav>
+
+  {%- for c in begrippen.perCategorie %}
+  <section class="kb__cat prose" aria-labelledby="{{ c.id }}" data-kb-cat="{{ c.id }}">
+    <h2 id="{{ c.id }}">{{ c.naam }}</h2>
+    <p class="muted">{{ c.line }}.</p>
+    <dl class="kb__lijst">
+      {%- for b in c.items %}
+      <div class="kb__item" id="{{ b.slug }}" data-kb-item data-kb-cat="{{ c.id }}" data-kb-tekst="{{ (b.term + ' ' + b.alias | join(' ') + ' ' + b.kort) | lower }}">
+        <dt>{% if b.artikel or b.eigen %}<a href="{{ b.href }}">{{ b.term }}</a>{% else %}{{ b.term }}{% endif %}</dt>
+        <dd>{{ b.kort }}</dd>
+        <dd class="t-small muted">{% if b.artikel %}Uitgelegd in de gids <a href="{{ b.artikel }}">{{ b.artikelTitel }}</a>{% elif b.eigen %}Genoemd op {{ b.genoemd.length }} pagina's{% elif b.zie %}Meer in de gids <a href="{{ b.zie }}">{{ b.zieTitel }}</a>{% endif %}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+  </section>
+  {%- endfor %}
+  <p class="kb__leeg" data-kb-leeg hidden>Geen begrip gevonden. Zoek op een fitting (E27, GU10), een onderdeel (starter) of een woord als lumen.</p>
+</article>

@@ -47,7 +47,7 @@ for (const [url, p] of Object.entries(pages)) {
   titles[p.title] = url;
   for (const l of p.links) {
     const doel = l.split("#")[0];
-    if (!doel || doel.match(/\.(svg|png|jpg|webp|xml|txt|css|js)$/)) continue;
+    if (!doel || doel.match(/\.(svg|png|jpg|webp|xml|txt|css|js|json)$/)) continue;
     if (!pages[doel]) fouten.push(`${url} linkt naar ${doel}, die niet bestaat`);
   }
 }
@@ -75,6 +75,27 @@ for (const [id, c] of Object.entries(clusters)) {
     if (!/gloeilampgoedkoop\.nl\/[^"]*utm_source=ledvervanger/.test(html)) fouten.push(`${a.href} heeft geen shoplink met UTM`);
   }
 }
+
+// blogtemplate: elke gids heeft In dit artikel, gegevens in tabelvorm (agentdata) en Bronnen en methode;
+// elke begrippagina heeft agentdata; elk kenmerk in de kennisbank heeft een bron of een gids
+const begrippen = (await import("../src/_data/begrippen.js")).default;
+for (const f of htmlFiles.filter((f) => !f.startsWith(path.join(SITE, "assets")))) {
+  const url = urlOf(f), html = fs.readFileSync(f, "utf8");
+  const gids = /<meta property="og:type" content="article">/.test(html) && !url.startsWith("/kennisbank/");
+  if (gids) {
+    if (!/<nav class="toc"/.test(html)) fouten.push(`${url} mist "In dit artikel"`);
+    if (!/id="bronnen-h"/.test(html)) fouten.push(`${url} mist "Bronnen en methode"`);
+  }
+  if ((gids || /^\/kennisbank\/[^/]+\/$/.test(url)) && !/<section class="agentdata"[^>]*data-item="lv:/.test(html)) fouten.push(`${url} mist de gegevens in tabelvorm`);
+  const auto = (html.match(/data-auto="/g) || []).length;
+  if (gids && auto > 40) waarschuwingen.push(`${url} heeft ${auto} automatische links (max 40)`);
+}
+for (const b of begrippen.lijst) {
+  if (!b.kort) fouten.push(`begrip ${b.slug} heeft geen definitie`);
+  for (const g of b.gegevens) if (!g.bronLink) fouten.push(`begrip ${b.slug}: kenmerk "${g.p}" heeft geen bron`);
+}
+if (!fs.existsSync(path.join(SITE, "kennisgraaf.json"))) fouten.push("kennisgraaf.json ontbreekt");
+if (!/SOP: gegevens in tabelvorm/.test(fs.readFileSync(path.join(SITE, "llms.txt"), "utf8"))) fouten.push("llms.txt mist de SOP voor gegevens in tabelvorm");
 
 console.log(`Pagina's: ${Object.keys(pages).length}, in sitemap: ${inSitemap.size}`);
 for (const w of waarschuwingen) console.log("LET OP  " + w);

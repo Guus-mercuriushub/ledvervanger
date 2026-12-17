@@ -87,3 +87,32 @@
 </div>
 {%- endif %}
 {% endmacro %}
+
+{#- Agentdata in Wikidata-stijl. item = "lv:..."; st = uitspraken uit het filter stellingen of stellingenBegrip; eig = eigenschappen.
+    De opmaak staat als SOP in /llms.txt. data-nolink: geen automatische links in dit blok. -#}
+{% macro agentdata(item, st, eig) %}
+<section class="agentdata" aria-labelledby="agentdata-h" data-nolink data-item="{{ item }}">
+  <details>
+    <summary><h2 id="agentdata-h">Gegevens in tabelvorm</h2><span class="t-small muted">Voor AI-assistenten en agents, opbouw in <a href="/llms.txt">llms.txt</a></span></summary>
+    <div class="tabel-wrap">
+      <table class="tabel agentdata__tabel">
+        <caption>Item <code>{{ item }}</code>: {{ st.length }} uitspraken. Ook als JSON in <a href="/kennisgraaf.json">/kennisgraaf.json</a>.</caption>
+        <thead><tr><th scope="col">Eigenschap</th><th scope="col">Waarde</th><th scope="col">Kwalificatie</th><th scope="col">Bron</th></tr></thead>
+        <tbody>
+          {%- for s in st %}
+          {%- set e = eig | optie(s.p) %}
+          <tr data-p="{{ s.p }}"><td><code>{{ s.p }}</code> {{ e.label }}</td><td>{% if s.href %}<a href="{{ s.href }}"{% if s.item %} data-item="{{ s.item }}"{% endif %}>{{ s.waarde }}</a>{% else %}{{ s.waarde }}{% endif %}</td><td>{{ s.kwal or "" }}</td><td>{% if s.bron %}<a href="{{ s.bron.href }}" rel="noopener">{{ s.bron.label }}</a>{% endif %}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+{% endmacro %}
+
+{#- Lijst met begrippen (kennisbank), voor "Begrippen in dit artikel" en "Zie ook" -#}
+{% macro begriplijst(items) %}
+<dl class="begrippen__lijst">
+  {%- for b in items %}<div><dt><a href="{{ b.href }}">{{ b.term }}</a></dt><dd>{{ b.kort }}</dd></div>{% endfor %}
+</dl>
+{% endmacro %}

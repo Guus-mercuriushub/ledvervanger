@@ -93,7 +93,7 @@ const pageCheck = () => {
         if (ratio < (groot ? 3 : 4.5)) add("contrast", "FOUT", sel(el), `contrast ${ratio.toFixed(2)}:1 op "${eigenTekst.slice(0, 40)}"`);
       }
     }
-    if (el.matches("a, button, summary, input, select") && (r.width < 24 || r.height < 24) && !el.closest("p, li") && !el.matches(".skip-link") && r.width * r.height > 0) add("tikdoel", "WARN", sel(el), `${Math.round(r.width)}x${Math.round(r.height)}px (minimaal 24x24)`);
+    if (el.matches("a, button, summary, input, select") && (r.width < 24 || r.height < 24) && !el.closest("p, li, td, dd") && !el.matches(".skip-link") && r.width * r.height > 0) add("tikdoel", "WARN", sel(el), `${Math.round(r.width)}x${Math.round(r.height)}px (minimaal 24x24)`);
     if (el.tagName === "IMG") {
       if (!el.hasAttribute("alt")) add("alt", "FOUT", sel(el), "afbeelding zonder alt-attribuut");
       if (!el.getAttribute("width") || !el.getAttribute("height")) add("img-afmeting", "WARN", sel(el), "width en height ontbreken (layout shift)");
