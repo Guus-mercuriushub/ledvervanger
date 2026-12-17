@@ -122,7 +122,7 @@ const lijst = [
   { slug: "kaarslamp", term: "Kaarslamp", cat: "lamptypes", alias: ["kaarslamp", "kaarslampen", "LED-kaarslamp"], artikel: "/led-kaarslamp/",
     kort: "Een kaarslamp is een lamp in de vorm van een kaarsvlam, meestal met een E14-fitting. Er zijn ook LED-kaarslampen.",
     gegevens: [], verwant: ["e14", "gloeilamp"] },
-  { slug: "kooldraadlamp", term: "Kooldraadlamp", cat: "lamptypes", alias: ["kooldraadlamp", "kooldraadlampen", "Edison lamp", "vintage lamp"], artikel: "/vintage-lamp/",
+  { slug: "kooldraadlamp", term: "Kooldraadlamp", cat: "lamptypes", alias: ["kooldraadlamp", "kooldraadlampen", "Edison lamp", "vintage lamp"], artikel: "/kooldraadlamp/",
     kort: "Een kooldraadlamp of vintage lamp heeft een zichtbare gloeidraad achter helder of goudkleurig glas. Er is ook een LED-versie in dezelfde vorm.",
     gegevens: [], verwant: ["led-filamentlamp", "gloeilamp"] },
 

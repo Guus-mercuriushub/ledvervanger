@@ -28,11 +28,13 @@ export default {
     hub: { label: "Halogeen vervangen door LED", href: "/halogeen-vervangen-door-led/" },
     artikelen: [
       { label: "GU10 fitting", href: "/gu10-fitting/", line: "Herken hem aan de pinnen, 230 V zonder trafo", foto: "spot-erin" },
-      { label: "GU5.3 vervangen door LED", href: "/gu5-3-led/", line: "Eerst de 12V-trafo controleren", foto: "mr16" }
+      { label: "GU5.3 vervangen door LED", href: "/gu5-3-led/", line: "Eerst de 12V-trafo controleren", foto: "mr16" },
+      { label: "GU10 LED kiezen", href: "/gu10-led-kiezen/", line: "Lumen, kleur, dimbaar en maat", foto: "spot-erin" }
     ],
     footer: [
       { label: "GU10", href: "/gu10-fitting/" },
-      { label: "GU5.3", href: "/gu5-3-led/" }
+      { label: "GU5.3", href: "/gu5-3-led/" },
+      { label: "GU10 kiezen", href: "/gu10-led-kiezen/" }
     ]
   },
   // Cluster 9 in de keywordmap; wordt direct na cluster 1 afgewerkt (besluit Guus, 15 dec 2026)
@@ -43,7 +45,8 @@ export default {
       { label: "Gloeilamp kiezen", href: "/gloeilamp/", line: "Fitting, vorm en wattage van de gloeilamp", foto: "woonkamer" },
       { label: "LED-filamentlamp", href: "/led-filament-lamp/", line: "Lijkt op een gloeilamp, past in dezelfde fitting", foto: "gloeilamp-filament" },
       { label: "Vintage lamp", href: "/vintage-lamp/", line: "Edison en kooldraad, ook als LED", foto: "gloeilamp-filament" },
-      { label: "LED-kaarslamp", href: "/led-kaarslamp/", line: "E14, welk wattage vervangt welke", foto: "lampen" }
+      { label: "LED-kaarslamp", href: "/led-kaarslamp/", line: "E14, welk wattage vervangt welke", foto: "lampen" },
+      { label: "Kooldraadlamp", href: "/kooldraadlamp/", line: "Gloeilamp met zichtbare draad, en de LED-versie", foto: "gloeilamp-filament" }
     ],
     footer: []
   }

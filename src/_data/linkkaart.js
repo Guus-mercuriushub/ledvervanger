@@ -11,6 +11,7 @@ export default [
   { woorden: ["TL-buis vervangen", "buis vervangen"], href: "/tl-buis-vervangen/" },
   { woorden: ["inleveren", "inzamelpunt", "inzamelpunten", "milieustraat"], href: "/tl-buis-weggooien/" },
   { woorden: ["LED-spot", "LED-spots", "halogeen"], href: "/halogeen-vervangen-door-led/" },
+  { woorden: ["GU10 LED", "GU10 LED-spot", "GU10 LED-spots", "GU10-spot", "GU10-spots", "GU10 spot", "GU10 spots"], href: "/gu10-led-kiezen/" },
   { woorden: ["LED-PL"], href: "/pl-lamp-vervangen-door-led/" },
   { woorden: ["fitting", "fittingen", "lampvoet"], href: "/fittingen/" },
   { woorden: ["garage", "schuur", "zolder"], href: "/per-plek-in-huis/" },
