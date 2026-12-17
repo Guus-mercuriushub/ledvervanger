@@ -15,22 +15,73 @@ if (root) {
   const euro = (n) => '€ ' + n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const shop = (path, id) => `https://gloeilampgoedkoop.nl/${path}?utm_source=ledvervanger&utm_medium=referral&utm_campaign=vervangwijzer&utm_content=wijzer-${id}`;
 
-  function show(name) {
-    for (const [k, el] of Object.entries(steps)) el.hidden = k !== name;
-    const order = ['type', 'optie', 'uitkomst'];
+  // In de hero: de tegels blijven staan, het paneel eronder opent op zijn plek. Geen sprong naar beneden.
+  const paneel = $('[data-paneel]');
+  const tegels = [...root.querySelectorAll('[data-kies]')];
+  const stil = matchMedia('(prefers-reduced-motion: reduce)');
+  const ORDE = ['type', 'optie', 'uitkomst'];
+  // kritisch gedempte veer (demping 1, respons 0,35 s) als CSS linear(): geen overshoot, zachte landing
+  const VEER = (() => {
+    const w = 2 * Math.PI / 0.35, T = 0.5, pts = [];
+    for (let k = 0; k <= 20; k++) { const t = T * k / 20; pts.push((1 - (1 + w * t) * Math.exp(-w * t)).toFixed(4)); }
+    pts[20] = '1';
+    return CSS.supports('animation-timing-function', 'linear(0, 1)') ? `linear(${pts.join(', ')})` : 'cubic-bezier(.2, .8, .2, 1)';
+  })();
+  let hoogteAnim = null, huidig = 'type';
+
+  function pad(name) {
     root.querySelectorAll('[data-path]').forEach((li) => {
-      const i = order.indexOf(li.dataset.path), cur = order.indexOf(name);
+      const i = ORDE.indexOf(li.dataset.path), cur = ORDE.indexOf(name);
       li.toggleAttribute('aria-current', i === cur);
       if (i === cur) li.setAttribute('aria-current', 'step');
       li.classList.toggle('is-done', i < cur);
     });
   }
+
+  // Wissel van stap. Het paneel groeit of krimpt vanaf de hoogte die nu op het scherm staat, ook midden in een vorige beweging.
+  function show(name) {
+    const richting = Math.sign(ORDE.indexOf(name) - ORDE.indexOf(huidig)) || 1;
+    huidig = name;
+    pad(name);
+    root.classList.toggle('is-gekozen', name !== 'type');
+    const van = paneel.hidden ? 0 : paneel.getBoundingClientRect().height;
+    hoogteAnim?.cancel(); hoogteAnim = null;
+    if (name === 'type') {
+      if (stil.matches || !van) { paneel.hidden = true; return; }
+      hoogteAnim = paneel.animate([{ height: van + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 300, easing: VEER });
+      hoogteAnim.onfinish = () => { paneel.hidden = true; hoogteAnim = null; };
+      return;
+    }
+    paneel.hidden = false;
+    steps.optie.hidden = name !== 'optie';
+    steps.uitkomst.hidden = name !== 'uitkomst';
+    const stap = steps[name];
+    if (stil.matches) { stap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 }); return; }
+    const naar = paneel.getBoundingClientRect().height;
+    if (van !== naar) hoogteAnim = paneel.animate([{ height: van + 'px' }, { height: naar + 'px' }], { duration: 500, easing: VEER });
+    // vooruit schuift de stap van rechts in, terug van links
+    stap.animate([{ transform: `translateX(${richting * 24}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: VEER });
+    // staat het paneel onder de vouw (telefoon), schuif dan net genoeg op
+    requestAnimationFrame(() => {
+      const r = paneel.getBoundingClientRect();
+      if (r.top > innerHeight - 160) scrollBy({ top: r.top - innerHeight + 240, behavior: 'smooth' });
+    });
+  }
+  // binnen een stap (de vraag naar de starter): het paneel groeit mee in plaats van te springen
+  function groei(fn) {
+    const van = paneel.getBoundingClientRect().height;
+    hoogteAnim?.cancel(); hoogteAnim = null;
+    fn();
+    const naar = paneel.getBoundingClientRect().height;
+    if (!stil.matches && van !== naar) hoogteAnim = paneel.animate([{ height: van + 'px' }, { height: naar + 'px' }], { duration: 500, easing: VEER });
+  }
   function focusFirst(el) { const f = el.querySelector('input, button, a'); if (f) f.focus({ preventScroll: true }); }
 
-  // stap 1: soort lamp
-  root.querySelectorAll('input[name="type"]').forEach((r) => r.addEventListener('change', () => {
-    st.type = r.value; st.optie = null; st.starter = null;
+  // stap 1: soort lamp, gekozen met een tegel. Zonder JavaScript is de tegel een link naar de gids.
+  function kiesType(type) {
+    st.type = type; st.optie = null; st.starter = null;
     window.lvTrack?.('wijzer_type', { type: st.type });
+    tegels.forEach((t) => { if (t.dataset.kies === type) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
     const groep = data[st.type];
     $('[data-vraag]').textContent = groep.vraag;
     const box = $('[data-opties]');
@@ -44,6 +95,11 @@ if (root) {
     $('[data-starter]').hidden = true;
     root.querySelectorAll('input[name="starter"]').forEach((s) => { s.checked = false; });
     show('optie'); focusFirst(box);
+  }
+  tegels.forEach((t) => t.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    kiesType(t.dataset.kies);
   }));
 
   // stap 2: maat, en bij een T8 de starter
@@ -51,7 +107,7 @@ if (root) {
     st.optie = o;
     window.lvTrack?.('wijzer_optie', { type: st.type, optie: o.id });
     if (st.type === 'tl' && o.starter && o.nieuwW) {
-      $('[data-starter]').hidden = false;
+      groei(() => { $('[data-starter]').hidden = false; });
       focusFirst($('[data-starter]'));
       return;
     }
@@ -135,24 +191,13 @@ if (root) {
   $('[data-min]').addEventListener('click', () => { st.aantal = Math.max(st.aantal - 1, 1); reken(); });
   $('[data-uren]').addEventListener('change', (e) => { st.uren = Number(e.target.value); reken(); });
 
-  // terug en opnieuw
+  // terug en opnieuw: het paneel sluit, de tegels komen terug en de focus staat op de tegel die je had
   root.querySelectorAll('[data-terug], [data-opnieuw]').forEach((b) => b.addEventListener('click', () => {
     window.lvTrack?.('wijzer_opnieuw', { vanaf: st.type });
+    const vorige = tegels.find((t) => t.dataset.kies === st.type) || tegels[0];
     root.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; });
+    tegels.forEach((t) => t.removeAttribute('aria-current'));
     st.type = st.optie = st.starter = null;
-    show('type'); focusFirst(steps.type);
+    show('type'); vorige?.focus({ preventScroll: true });
   }));
 }
-
-// Hero: een lamprij kiest meteen de soort in de wijzer. Zonder JavaScript gaat de link naar de gids.
-document.querySelectorAll('[data-kies]').forEach((a) => a.addEventListener('click', (e) => {
-  const r = document.querySelector(`[data-wijzer] input[name="type"][value="${a.dataset.kies}"]`);
-  if (!r) return;
-  e.preventDefault();
-  r.checked = true;
-  r.dispatchEvent(new Event('change', { bubbles: true }));
-  const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.getElementById('wijzer').scrollIntoView({ behavior: stil ? 'auto' : 'smooth', block: 'start' });
-  const eerste = document.querySelector('[data-step="optie"] input');
-  if (eerste) eerste.focus({ preventScroll: true });
-}));

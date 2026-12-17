@@ -3,7 +3,7 @@ layout: base.njk
 title: "LED voor je oude gloeilamp, halogeen-, TL- of PL-lamp | Ledvervanger"
 ogTitle: "Ledvervanger: welke LED past in je oude lamp"
 description: "Kies je gloeilamp, halogeenspot, TL-buis of PL-lamp en zie of de LED direct past, wat je armatuur nodig heeft en wat hij per jaar scheelt."
-scripts: ["/js/kaart.js", "/js/wijzer.js", "/js/reken.js"]
+scripts: ["/js/kaart.js", "/js/wijzer.js", "/js/reken.js", "/js/home.js"]
 faq:
   - v: "Past een LED-buis in mijn oude TL-armatuur?"
     a: "Bij een T8-armatuur met starter meestal wel: de oude starter gaat eruit en de LED-starter erin. Zonder starter of bij een T5 is het ombouwen naar netspanning."
@@ -16,48 +16,21 @@ faq:
   - v: "Kan ik nog gewone TL-buizen kopen?"
     a: "Nieuwe T5- en T8-TL-buizen mogen sinds 24 augustus 2023 niet meer in de EU op de markt komen. Winkels mogen hun voorraad nog verkopen. Een LED-buis is de vervanger."
     link: { tekst: "Bekijk LED TL-buizen T8", path: "led-tl/t8-led-tl-buizen.html", blok: "faq-tl" }
-  - v: "Kan ik nog gewone PL-lampen kopen?"
-    a: "Nieuwe PL-insteeklampen mogen sinds 24 februari 2023 niet meer in de EU op de markt komen. Een LED-PL met dezelfde voet is de vervanger."
-    link: { tekst: "Bekijk LED PL-lampen", path: "led-pl.html", blok: "faq-pl" }
 ---
 {%- import "macros.njk" as macros %}
-{%- set rijen = [
-  { type: "halogeen", naam: "Halogeenspot", lijn: "GU10 of GU5.3, in plafond of keuken", o: lampen.halogeen.opties | optie("gu10-50"), gids: "/halogeen-vervangen-door-led/" },
-  { type: "tl", naam: "TL-buis", lijn: "Lange buis in garage, schuur of keuken", o: lampen.tl.opties | optie("t8-120"), gids: "/tl-vervangen-door-led/" },
-  { type: "pl", naam: "PL-lamp", lijn: "Insteeklamp met plastic voet", o: lampen.pl.opties | optie("g24d1-13"), gids: "/pl-lamp-vervangen-door-led/" },
-  { type: "gloeilamp", naam: "Gloeilamp", lijn: "E27 of E14, ook kaarslamp", o: lampen.gloeilamp.opties | optie("e27-40"), gids: "/gloeilamp-vervangen-door-led/" }
+{%- set tegels = [
+  { type: "tl", naam: "TL-buis", lijn: "Lange buis in garage, schuur of keuken", o: lampen.tl.opties | optie("t8-120"), gids: "/tl-vervangen-door-led/", foto: "tl-led-aan", alt: "Brandende LED-buis in een armatuur aan een betonnen plafond" },
+  { type: "halogeen", naam: "Halogeenspot", lijn: "GU10 of GU5.3, in plafond of keuken", o: lampen.halogeen.opties | optie("gu10-50"), gids: "/halogeen-vervangen-door-led/", foto: "wissel", alt: "Twee handen houden een halogeenspot en een LED-spot naast elkaar" },
+  { type: "pl", naam: "PL-lamp", lijn: "Insteeklamp met plastic voet", o: lampen.pl.opties | optie("g24d1-13"), gids: "/pl-lamp-vervangen-door-led/", foto: "pl-eruit", alt: "Hand houdt een PL-insteeklamp met plastic voet onder een armatuur" },
+  { type: "gloeilamp", naam: "Gloeilamp", lijn: "E27 of E14, ook kaarslamp", o: lampen.gloeilamp.opties | optie("e27-40"), gids: "/gloeilamp-vervangen-door-led/", foto: "gloeilamp-filament", alt: "Hanglamp met een filamentlamp die warm licht geeft boven een houten tafel" }
 ] %}
-<section class="hero hero--kies ground-inverse" aria-labelledby="hero-h">
-  <div class="wrap"><div class="hero-text hero__in kies">
-    <div class="kies__tekst">
-      <h1 id="hero-h">Welke LED past in je oude lamp?</h1>
-      <p class="hero__lead">Kies wat er nu in zit. Je ziet of de LED direct past, of er iets om moet en wat hij per jaar scheelt.</p>
-      <nav class="kies__lijst" aria-label="Kies je lamp">
-        {%- for r in rijen %}
-        <a class="kies__rij" href="{{ r.gids }}" data-kies="{{ r.type }}">
-          <span class="kies__naam">{{ r.naam }}<span class="kies__lijn">{{ r.lijn }}</span></span>
-          <span class="kies__watt"><span class="sr-only">van {{ r.o.oudW | nlnum }} watt naar {{ r.o.nieuwW | nlnum }} watt</span><s aria-hidden="true">{{ r.o.oudW | nlnum }} W</s> <b aria-hidden="true">{{ r.o.nieuwW | nlnum }} W</b></span>
-        </a>
-        {%- endfor %}
-      </nav>
-      <p class="kies__hulp">Weet je niet wat je hebt? <a class="link" href="#fittingen">Herken je lamp aan de voet</a></p>
-      <p class="kies__trust">Geen account en geen cookies. Prijzen en voorraad van {{ kaarten.datum }}.</p>
+<section class="hero hero--wijzer ground-inverse" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hw__kop">
+      <h1 id="hero-h">Wat zit er nu in je lamp?</h1>
+      <p class="hero__lead">Kies je lamp en zie welke LED past, of er iets om moet en wat hij per jaar scheelt.</p>
     </div>
-    <div class="kies__beeld">
-      <picture><source media="(min-width: 1024px)" srcset="/img/hero-dicht-960.webp 960w, /img/hero-dicht-1600.webp 1600w" sizes="45vw">{% foto "hero", "Twee handen houden een oude halogeenspot GU10 met glazen reflector en een witte LED-spot GU10 naast elkaar", { eager: true, sizes: "(min-width: 1024px) 50vw, 100vw", style: "--ly-pos: 48% 50%", extra: 'data-source="shoot" data-subject="een halogeenspot en een LED-spot GU10 in twee handen"' } %}</picture>
-      <p class="kies__onderschrift">Links een halogeenspot GU10, rechts een LED-spot GU10: dezelfde voet, dus hij past.</p>
-    </div>
-  </div></div>
-</section>
-
-<section class="section" id="wijzer" aria-labelledby="wijzer-h">
-  <div class="wrap grid grid--top">
-    <div class="span-6 wijzer-intro">
-      <h2 id="wijzer-h">Zoek de LED voor jouw lamp</h2>
-      <p class="t-lead">Kies wat er nu in zit. Je ziet of de LED direct past, wat je armatuur eventueel nodig heeft en wat hij per jaar scheelt.</p>
-      <p class="t-small">Stroom eraf voordat je iets losdraait. Twijfel je? Laat een installateur het doen.</p>
-    </div>
-    <div class="wijzer span-6 start-7" data-wijzer>
+    <div class="wijzer wijzer--hero" id="wijzer" data-wijzer>
       <script type="application/json" id="wijzer-data">{{ lampen | json | safe }}</script>
       <script type="application/json" id="wijzer-kaarten">{{ kaarten.wijzer | json | safe }}</script>
       <ol class="wijzer__path" aria-label="Stappen">
@@ -65,17 +38,19 @@ faq:
         <li data-path="optie">Maat</li>
         <li data-path="uitkomst">Uitkomst</li>
       </ol>
-      <fieldset class="wijzer__step" data-step="type">
-        <legend class="wijzer__q">Wat zit er nu in je lamp?</legend>
-        <div class="wijzer__types">
-          <label class="choice"><input type="radio" name="type" value="tl"><span class="choice__img">{% foto "tl-eruit", "", { sizes: "480px", widths: [960] } %}</span><span class="choice__name">TL-buis</span><span class="choice__line">Lange buis in een armatuur</span></label>
-          <label class="choice"><input type="radio" name="type" value="pl"><span class="choice__img">{% foto "pl-eruit", "", { sizes: "480px", widths: [960] } %}</span><span class="choice__name">PL-lamp</span><span class="choice__line">Insteeklamp met plastic voet</span></label>
-          <label class="choice"><input type="radio" name="type" value="halogeen"><span class="choice__img">{% foto "wissel", "", { sizes: "480px", widths: [960] } %}</span><span class="choice__name">Halogeen</span><span class="choice__line">Spot of steeklampje</span></label>
-          {%- set gp = vergelijk.paren["e27-40"] or vergelijk.paren["e27-25"] %}
-          <label class="choice"><input type="radio" name="type" value="gloeilamp"><span class="choice__img choice__img--pack">{% if gp %}<img src="{{ gp.oud.foto }}" alt="" width="240" height="240" loading="lazy" decoding="async">{% endif %}</span><span class="choice__name">Gloeilamp</span><span class="choice__line">E27 of E14, ook kaarslamp</span></label>
-        </div>
-        <noscript><p class="t-small">Zonder JavaScript werkt de wijzer niet. Lees de gids voor je <a class="link" href="/tl-vervangen-door-led/">TL-buis</a>, <a class="link" href="/pl-lamp-vervangen-door-led/">PL-lamp</a>, <a class="link" href="/halogeen-vervangen-door-led/">halogeenspot</a> of <a class="link" href="/gloeilamp-vervangen-door-led/">gloeilamp</a>.</p></noscript>
-      </fieldset>
+      <nav class="tegels" data-step="type" aria-label="Kies je lamp">
+        {%- for t in tegels %}
+        <a class="tegel" href="{{ t.gids }}" data-kies="{{ t.type }}">
+          <span class="tegel__foto"><span class="tegel__lijst">{% foto t.foto, t.alt, { eager: loop.index < 3, sizes: "(min-width: 1024px) 300px, 50vw", widths: [960, 1600] } %}</span></span>
+          <span class="tegel__tekst">
+            <span class="tegel__naam">{{ t.naam }}</span>
+            <span class="tegel__lijn">{{ t.lijn }}</span>
+            <span class="tegel__watt"><span class="sr-only">van {{ t.o.oudW | nlnum }} watt naar {{ t.o.nieuwW | nlnum }} watt</span><s aria-hidden="true">{{ t.o.oudW | nlnum }} W</s> <b aria-hidden="true">{{ t.o.nieuwW | nlnum }} W</b></span>
+          </span>
+        </a>
+        {%- endfor %}
+      </nav>
+      <div class="wijzer__paneel" data-paneel hidden>
       <fieldset class="wijzer__step" data-step="optie" hidden>
         <legend class="wijzer__q" data-vraag>Welke heb je?</legend>
         <div class="wijzer__opts" data-opties></div>
@@ -93,8 +68,8 @@ faq:
       <div class="wijzer__step wijzer__result" data-step="uitkomst" hidden aria-live="polite">
         <div class="result">
           <div class="result__main">
-            <p class="result__tag" data-tag></p>
-            <h3 class="result__title" data-titel></h3>
+            <h2 class="result__title" data-titel tabindex="-1"></h2>
+            <p class="result__tag" data-tag hidden></p>
             <p class="result__text" data-tekst></p>
             <div class="result__calc" data-calc>
               <div class="calc__watt"><span data-oud></span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h20M16 1.5 21 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-nieuw></span></div>
@@ -132,14 +107,36 @@ faq:
           <button class="wijzer__back" type="button" data-opnieuw>Opnieuw kiezen</button>
         </div>
       </div>
+      </div>
+      <p class="hw__hulp">Weet je niet wat je hebt? <a class="link" href="#fittingen">Herken je lamp aan de voet</a>. Geen account en geen cookies. Prijzen en voorraad van {{ kaarten.datum }}.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="fittingen" aria-labelledby="fit-h">
+<section class="section" id="antwoord" aria-labelledby="antwoord-h">
+  <div class="wrap grid grid--top">
+    <div class="span-5"><h2 id="antwoord-h">Past een LED in je oude lamp?</h2></div>
+    <div class="span-7 start-6 antwoord">
+      <p class="antwoord__kort">Meestal wel. Een LED met dezelfde voet past in hetzelfde armatuur. Bij een TL-buis T8 met starter wissel je de starter mee voor de LED-starter die erbij zit. Bij een halogeenspot op 12 V kijk je eerst naar de trafo. Een gloeilamp of een GU10-spot op 230 V vervang je direct.</p>
+      <table class="antwoord__tabel">
+        <caption class="sr-only">Past een LED, per soort lamp</caption>
+        <thead><tr><th scope="col">Lamp</th><th scope="col">Wat je doet</th><th scope="col">Past</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a class="link" href="/tl-vervangen-door-led/">TL-buis T8</a></th><td>Starter eruit, LED-starter erin</td><td>met LED-starter</td></tr>
+          <tr><th scope="row"><a class="link" href="/pl-lamp-vervangen-door-led/">PL-lamp, 2 pinnen</a></th><td>Zelfde voet (G23, G24d), direct vervangen</td><td>direct</td></tr>
+          <tr><th scope="row"><a class="link" href="/gu10-fitting/">Halogeen GU10</a></th><td>230 V, geen trafo</td><td>direct</td></tr>
+          <tr><th scope="row"><a class="link" href="/gu5-3-led/">Halogeen GU5.3</a></th><td>Eerst de 12V-trafo controleren</td><td>soms trafo erbij</td></tr>
+          <tr><th scope="row"><a class="link" href="/gloeilamp-vervangen-door-led/">Gloeilamp E27 of E14</a></th><td>Zelfde fitting, direct vervangen</td><td>direct</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section ground-surface" id="fittingen" aria-labelledby="fit-h">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div><h2 id="fit-h">Herken je fitting aan de pinnen</h2><p>Haal de lamp eruit en kijk naar de onderkant.</p></div>
+      <div><h2 id="fit-h">Herken je lamp aan de voet</h2><p>Haal de lamp eruit en kijk naar de onderkant. Kies wat je ziet.</p></div>
       <a class="link" href="/fittingen/">Alle fittingen</a>
     </div>
     <div class="grid grid--top fill" data-peek>
@@ -160,105 +157,128 @@ faq:
   </div>
 </section>
 
-<section class="section" id="plekken" style="--hm: 2" aria-labelledby="plek-h">
+<section class="section ground-inverse band" id="bespaar" aria-labelledby="band-h">
+  <div class="wrap band__in">
+    <h2 class="sr-only" id="band-h">Rekenvoorbeeld: een TL-buis van 120 cm</h2>
+    <p class="band__getal" aria-hidden="true"><s>36</s><span class="band__nieuw"><span class="band__tel"></span> W</span></p>
+    <div class="band__tekst">
+      <p class="band__zin">Een TL-buis van 36 watt wordt een LED-buis van 18 watt. Hetzelfde armatuur, dezelfde houders en <strong>de helft</strong> van de stroom.</p>
+      <svg class="band__buis" viewBox="0 0 640 40" role="img" aria-label="Schematische TL-buis T8 van 120 cm die aangaat">
+        <rect class="band__dop" x="0" y="8" width="18" height="24" rx="3"/><rect class="band__dop" x="622" y="8" width="18" height="24" rx="3"/>
+        <rect class="band__glas" x="18" y="12" width="604" height="16" rx="8"/>
+        <rect class="band__licht" x="18" y="12" width="604" height="16" rx="8"/>
+      </svg>
+      <p class="band__schaal"><span>TL-buis T8</span><span>120 cm</span></p>
+    </div>
+  </div>
+</section>
+
+{%- set plekken = [
+  { id: "garage", naam: "Garage", foto: "garage", alt: "Garage met TL-armaturen aan het plafond boven een werkbank", n: 2, wat: "TL-buizen T8 van 120 cm", oud: 36, nieuw: 18, set: "t8-120" },
+  { id: "keuken", naam: "Keuken", foto: "keuken", alt: "Keuken met inbouwspots onder de bovenkastjes boven een houten werkblad", n: 6, wat: "spots GU5.3 onder de kastjes", oud: 20, nieuw: 4, set: "gu53" },
+  { id: "badkamer", naam: "Badkamer", foto: "badkamer", alt: "Badkamer met inbouwspots in het plafond boven een inloopdouche", n: 4, wat: "spots GU10 in het plafond", oud: 50, nieuw: 5, set: "gu10" },
+  { id: "hal", naam: "Hal", foto: "gang", alt: "Hal met trap, kapstok en een bolle hanglamp", n: 1, wat: "hanglamp met een gloeilamp E27 van 40 W", oud: 40, nieuw: 4, shop: "led-filament/standaardlampen.html", shopTekst: "Bekijk LED-lampen E27" }
+] %}
+<section class="section" id="plekken" aria-labelledby="plek-h">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div><h2 id="plek-h">Wat LED per plek in huis scheelt</h2><p>Zoveel betaal je per jaar te veel met de oude lampen. Pas het aantal aan; we rekenen met 3 uur per dag en € 0,30 per kWh.</p></div>
+      <div><h2 id="plek-h">Wat het jou per plek scheelt</h2><p>Kies een plek, stel het aantal lampen en de uren per dag in. We rekenen met € 0,30 per kWh.</p></div>
       <a class="link" href="/per-plek-in-huis/">Alle plekken in huis</a>
     </div>
-    <div class="grid plekken fill">
-      {%- set plekken = [
-        { id: "garage", naam: "Garage", foto: "garage", alt: "Garage met TL-armaturen aan het plafond boven een werkbank", n: 2, wat: "TL-buis T8 van 120 cm", oud: 36, nieuw: 18, set: "t8-120" },
-        { id: "keuken", naam: "Keuken", foto: "keuken", alt: "Keuken met inbouwspots onder de bovenkastjes boven een houten werkblad", n: 6, wat: "spot GU5.3 onder de kastjes", oud: 20, nieuw: 4, set: "gu53" },
-        { id: "badkamer", naam: "Badkamer", foto: "badkamer", alt: "Badkamer met inbouwspots in het plafond boven een inloopdouche", n: 4, wat: "spot GU10 in het plafond", oud: 50, nieuw: 5, set: "gu10" }
-      ] %}
-      {%- for p in plekken %}
-      <article class="plek card span-4" data-reken data-oud="{{ p.oud }}" data-nieuw="{{ p.nieuw }}">
-        <div class="plek__img">{% foto p.foto, p.alt, { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}</div>
-        <div class="plek__body">
-          <h3 class="kop-kaart">{{ p.naam }}</h3>
-          <p class="t-small muted">{{ p.wat }}, {{ p.oud }} W naar {{ p.nieuw }} W</p>
-          <div class="plek__row">
-            <div class="stepper" data-stepper>
-              <span class="stepper__label" id="n-{{ p.id }}">Aantal</span>
-              <button type="button" data-min aria-label="Een lamp minder in de {{ p.naam | lower }}">&minus;</button>
-              <output data-aantal aria-labelledby="n-{{ p.id }}">{{ p.n }}</output>
-              <button type="button" data-plus aria-label="Een lamp meer in de {{ p.naam | lower }}">+</button>
-            </div>
-            <p class="plek__euro"><span data-euro>€ {{ p.oud | besparing(p.nieuw, p.n) | euro }}</span><span class="t-small muted">per jaar te veel</span></p>
-          </div>
+    <div class="rekenaar" data-rekenaar>
+      <div class="rekenaar__keus" role="radiogroup" aria-label="Plek in huis">
+        {%- for p in plekken %}
+        <label class="seg"><input type="radio" name="plek" value="{{ p.id }}"{% if loop.first %} checked{% endif %}><span>{{ p.naam }}</span></label>
+        {%- endfor %}
+      </div>
+      <div class="rekenaar__vlak">
+        <div class="rekenaar__fotos">
+          {%- for p in plekken %}
+          <div class="rekenaar__foto{% if loop.first %} is-on{% endif %}" data-plek-foto="{{ p.id }}">{% foto p.foto, p.alt, { sizes: "(min-width: 1024px) 720px, 100vw", widths: [960, 1600] } %}</div>
+          {%- endfor %}
         </div>
-        <div class="plek__product">{{ macros.kaart(kaarten.sets[p.set], "home", "plek-" ~ p.id, kaarten.datum, "Passende LED voor de " ~ (p.naam | lower), true) }}</div>
-      </article>
+        <div class="rekenaar__som">
+          {%- for p in plekken %}
+          <div class="rekenaar__plek" data-plek="{{ p.id }}" data-oud="{{ p.oud }}" data-nieuw="{{ p.nieuw }}" data-n="{{ p.n }}"{% if not loop.first %} hidden{% endif %}>
+            <h3 class="kop-kaart">{{ p.naam }}: {{ p.wat }}</h3>
+            <p class="t-small muted">{{ p.oud }} W naar {{ p.nieuw }} W per lamp</p>
+          </div>
+          {%- endfor %}
+          <div class="rekenaar__invoer">
+            <div class="stepper" data-r-stepper>
+              <span class="stepper__label" id="r-aantal-l">Aantal lampen</span>
+              <button type="button" data-r-min aria-label="Een lamp minder">&minus;</button>
+              <output data-r-aantal aria-labelledby="r-aantal-l">2</output>
+              <button type="button" data-r-plus aria-label="Een lamp meer">+</button>
+            </div>
+            <div class="schuif">
+              <div class="schuif__top"><label for="r-uren">Uren per dag aan</label><output for="r-uren" data-r-uren-out>3</output></div>
+              <input id="r-uren" type="range" min="1" max="12" step="1" value="3" data-r-uren>
+              <div class="schuif__schaal" aria-hidden="true"><span>1</span><span>6</span><span>12</span></div>
+            </div>
+          </div>
+          <p class="rekenaar__bedrag"><span class="rekenaar__euro" data-r-euro>€ {{ 36 | besparing(18, 2) | euro }}</span><span class="t-small muted">per jaar minder met LED</span></p>
+          <dl class="rekenaar__vgl">
+            <div><dt>Nu</dt><dd data-r-oud>€ {{ (36 * 2 * 3 * 365 / 1000 * 0.3) | euro }}</dd></div>
+            <div><dt>Met LED</dt><dd data-r-nieuw>€ {{ (18 * 2 * 3 * 365 / 1000 * 0.3) | euro }}</dd></div>
+          </dl>
+          {%- for p in plekken %}
+          <div class="rekenaar__shop" data-plek-shop="{{ p.id }}"{% if not loop.first %} hidden{% endif %}>
+            {%- if p.set %}{{ macros.kaart(kaarten.sets[p.set], "home", "plek-" ~ p.id, kaarten.datum, "Passende LED voor de " ~ (p.naam | lower), true) }}
+            {%- else %}<a class="btn btn--primary" href="{{ p.shop | shop('home', 'plek-' ~ p.id) }}" rel="sponsored noopener">{{ p.shopTekst }}</a>{% endif %}
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gidsen" aria-labelledby="gids-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="gids-h">Alle gidsen</h2><p>Per soort lamp: eerst het overzicht, dan de gidsen die één vraag beantwoorden.</p></div>
+    <div class="register">
+      {%- for key in ["tl", "gloeilamp", "halogeen"] %}
+      {%- set c = clusters[key] %}
+      <div class="register__groep">
+        <h3 class="register__kop"><a href="{{ c.hub.href }}">{{ c.hub.label }}</a></h3>
+        <ul>
+          {%- for a in c.artikelen %}
+          <li><a href="{{ a.href }}"><span>{{ a.label }}</span><small>{{ a.line }}</small></a></li>
+          {%- endfor %}
+          {%- if key == "halogeen" %}
+          <li class="register__los"><a href="/pl-lamp-vervangen-door-led/"><span>PL-lamp vervangen door LED</span><small>2 of 4 pinnen, en wat dat betekent</small></a></li>
+          {%- endif %}
+        </ul>
+      </div>
       {%- endfor %}
     </div>
+    <div class="register__kb">
+      <div><h3 class="kop-kaart">Kennisbank</h3><p class="t-small muted">Begrippen van fitting tot lumen, elk met een bron.</p></div>
+      <a class="btn btn--secondary" href="/kennisbank/">Open de kennisbank</a>
+    </div>
   </div>
 </section>
 
-<section class="section" id="stappen" aria-labelledby="stap-h">
+<section class="section" id="regels" aria-labelledby="regels-h">
   <div class="wrap">
-    <div class="section-head section-head--split">
-      <div><h2 id="stap-h">Een TL-buis vervangen in drie stappen</h2><p>Zet de stroom eraf voordat je begint. Het armatuur blijft zoals het was.</p></div>
-      <a class="link" href="/tl-vervangen-door-led/">Lees de hele gids</a>
-    </div>
-    <ol class="grid stap-rij">
-      <li class="span-4">
-        <div class="stap-rij__foto">{% foto "tl-eruit", "Twee handen draaien een TL-buis uit een armatuur aan het plafond", { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}</div>
-        <h3 class="kop-kaart">Stroom eraf, oude buis eruit</h3>
-        <p>Zet de schakelaar en de groep in de meterkast uit. Draai de buis een kwartslag en laat hem uit de houders zakken.</p>
-      </li>
-      <li class="span-4">
-        <div class="stap-rij__foto">{% foto "starter", "Hand draait een starter uit een TL-armatuur", { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}</div>
-        <h3 class="kop-kaart">Starter eruit, LED-starter erin</h3>
-        <p>Draai de oude starter linksom los. De LED-starter die bij de buis zit, gaat op dezelfde plek erin.</p>
-      </li>
-      <li class="span-4">
-        <div class="stap-rij__foto">{% foto "tl-led-aan", "Brandende LED-buis in een armatuur aan een betonnen plafond", { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}</div>
-        <h3 class="kop-kaart">LED-buis erin en aan</h3>
-        <p>Zet de buis in de houders, draai een kwartslag en zet de stroom erop. Het armatuur blijft zoals het was.</p>
-      </li>
+    <div class="section-head"><h2 id="regels-h">Wat er veranderde in de regels</h2><p>Waarom je oude buis of insteeklamp straks niet meer te koop is, en wat je ermee doet.</p></div>
+    <ol class="tijdlijn">
+      <li><p class="tijdlijn__wanneer"><time datetime="2023-02-24">24 februari 2023</time></p><p>Een groot deel van de spaarlampen en enkele soorten TL-buizen mag niet meer nieuw op de markt komen, waaronder de PL-insteeklampen.</p><p class="tijdlijn__bron"><a href="https://www.rijksoverheid.nl/vraag-en-antwoord/afval/welke-fluorescentielampen-kan-ik-niet-meer-kopen" rel="noopener">Bron: Rijksoverheid</a></p></li>
+      <li><p class="tijdlijn__wanneer"><time datetime="2023-08-24">24 augustus 2023</time></p><p>Nieuwe TL-buizen T5 en T8 mogen niet meer op de markt komen. Een LED-buis is de vervanger.</p><p class="tijdlijn__bron"><a href="https://www.rvo.nl/energiemaatregelen/gf2" rel="noopener">Bron: RVO</a></p></li>
+      <li><p class="tijdlijn__wanneer">Nu</p><p>Wat nog op voorraad is, mag verkocht worden. Daarna is de LED-versie met dezelfde voet de vervanger.</p><p class="tijdlijn__bron"><a href="https://www.rvo.nl/energiemaatregelen/gf2" rel="noopener">Bron: RVO</a></p></li>
+      <li><p class="tijdlijn__wanneer">Inleveren</p><p>Oude TL- en spaarlampen bevatten kwik. <a class="link" href="/tl-buis-weggooien/">Lever ze in</a> bij een inzamelpunt, niet bij het restafval.</p><p class="tijdlijn__bron"><a href="https://www.rijksoverheid.nl/vraag-en-antwoord/afval/welke-fluorescentielampen-kan-ik-niet-meer-kopen" rel="noopener">Bron: Rijksoverheid</a></p></li>
     </ol>
-  </div>
-</section>
-
-<section class="section statement ground-brand" id="bespaar" aria-label="Rekenvoorbeeld uit de garage">
-  <div class="wrap">
-    <p class="mo-wh__text">Een TL-buis van 36 watt wordt een LED-buis van 18 watt. Hetzelfde armatuur, dezelfde houders en <strong>de helft</strong> van de stroom. Alleen de starter wissel je mee.</p>
-  </div>
-</section>
-
-<section class="section" id="vergelijk" aria-labelledby="verg-h">
-  <div class="wrap grid grid--top">
-    <div class="span-6 vergelijk" data-vergelijk data-oud="50" data-nieuw="5">
-      <h2 id="verg-h">Wat een halogeenspot per jaar kost</h2>
-      <p class="t-lead">Eén spot van 50 W tegen een LED-spot van 5 W, bij € 0,30 per kWh.</p>
-      <div class="range">
-        <div class="range__top"><label for="uren-range">Uren per dag aan</label><output for="uren-range" data-uren-out>3</output></div>
-        <input id="uren-range" type="range" min="1" max="12" step="1" value="3" data-uren-range>
-      </div>
-      <dl class="bars">
-        <div class="bar bar--oud"><dt>Halogeen 50 W: <span class="bar__val" data-kost-oud>€ 16,43</span></dt><dd><span class="bar__track"><span class="bar__fill" style="--v: .25"></span></span></dd></div>
-        <div class="bar bar--nieuw"><dt>LED 5 W: <span class="bar__val" data-kost-nieuw>€ 1,64</span></dt><dd><span class="bar__track"><span class="bar__fill" style="--v: .025"></span></span></dd></div>
-      </dl>
-      <p class="vergelijk__diff">Per spot <strong data-kost-diff>€ 14,78</strong> per jaar minder.</p>
-      <div class="btn-row"><a class="link" href="{{ 'led/gu10-spots.html' | shop('home', 'vergelijk-gu10') }}" rel="sponsored noopener">Bekijk LED-spots GU10</a><a class="link" href="/halogeen-vervangen-door-led/">Halogeen vervangen door LED</a></div>
-    </div>
-    <div class="frame frame--photo span-6 start-7 vergelijk__img">
-      {% foto "woonkamer-spots", "Woonkamer in de avond met warm licht uit inbouwspots in het plafond", { sizes: "(min-width: 1024px) 1400px, 100vw", cls: "frame__img" } %}
-    </div>
   </div>
 </section>
 
 <section class="section" id="vragen" aria-labelledby="faq-h">
   <div class="wrap grid grid--top">
-    <div class="span-6 vragen-kop">
-      <h2 id="faq-h">Vragen over LED vervangen</h2>
-      <div class="faq">
+    <div class="span-5"><h2 id="faq-h">Vragen over LED vervangen</h2></div>
+    <div class="span-7 start-6 faq">
       {%- for q in faq %}
       <div class="faq__item"><h3>{{ q.v }}</h3><p>{{ q.a }}</p>{% if q.link %}<p><a class="link" href="{{ q.link.path | shop('home', q.link.blok) }}" rel="sponsored noopener">{{ q.link.tekst }}</a></p>{% endif %}</div>
       {%- endfor %}
-      </div>
     </div>
-    <div class="frame frame--photo span-6 start-7 vragen-img">{% foto "lampen", "Een TL-buis, een starter, een PL-lamp en een halogeenspot naast elkaar op een eiken tafel", { sizes: "(min-width: 1024px) 640px, 100vw", cls: "frame__img" } %}</div>
   </div>
 </section>

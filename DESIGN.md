@@ -44,7 +44,7 @@ Een abstracte bliksem uit twee schuine, afgeronde parallellogrammen: de bovenste
 - Elke foto één keer per pagina.
 
 ## Beweging
-De kit-motionlaag (`src/assets/motion`): hero komt één keer binnen, kaarten tillen 2px op bij hover, foto's zoomen 1.03 in hun kader. Twee scroll-momenten op de startpagina: `pinned-chapters` (stappen) en `word-highlight` (besparingszin). Scrollyselling in gekozen secties van andere pagina's: zie `docs/scrollyselling.md`. Alles staat stil bij `prefers-reduced-motion`.
+De kit-motionlaag (`src/assets/motion`): hero komt één keer binnen, kaarten tillen 2px op bij hover, foto's zoomen 1.03 in hun kader. Eén scroll-moment op de startpagina: de band in `#bespaar` telt 36 af naar 18 W en de buis gaat aan (CSS `animation-timeline: view()`, zonder ondersteuning staat er 18). De wijzer in de hero opent op zijn plek: druk-feedback op pointer-down (schaal .97), het paneel groeit vanaf de hoogte die op het scherm staat met een kritisch gedempte veer, vooruit schuift van rechts, terug van links. Productkaarten volgen je vinger 1:1 bij vegen, met weerstand aan de rand. Scrollyselling in gekozen secties van andere pagina's: zie `docs/scrollyselling.md`. Alles staat stil bij `prefers-reduced-motion`.
 
 ## Tekst
 - Nederlands, je-vorm, korte zinnen, feiten met eenheid (W, mm, €).

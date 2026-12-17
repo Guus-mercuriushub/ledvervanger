@@ -32,15 +32,52 @@ function init(el) {
     if (e.key === 'ArrowRight') { ga(i + 1); }
     else if (e.key === 'ArrowLeft') { ga(i - 1); }
   });
+  // Vegen volgt de vinger 1:1 (vanaf waar je pakte), met weerstand bij de eerste en laatste.
+  // Bij loslaten bepaalt de snelheid waar de veeg naartoe gaat (zoals scrollen uitloopt).
   const veeg = el.querySelector('[data-kaart-veeg]');
-  let x0 = null;
-  veeg.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-  veeg.addEventListener('pointercancel', () => { x0 = null; });
-  veeg.addEventListener('pointerup', (e) => {
+  const stil = matchMedia('(prefers-reduced-motion: reduce)');
+  const fotos = () => [...veeg.querySelectorAll('.pkaart__foto')];
+  const rek = (d, dim) => (d * dim * 0.55) / (dim + 0.55 * Math.abs(d));
+  let x0 = null, y0 = 0, richting = null, spoor = [];
+  const zet = (dx) => {
+    const f = fotos().find((n) => n.classList.contains('is-on'));
+    if (!f) return;
+    const rand = (dx > 0 && i === 0) || (dx < 0 && i === n - 1);
+    const x = rand ? rek(dx, veeg.clientWidth) : dx;
+    f.style.transition = 'none';
+    f.style.transform = `translateX(${x}px)`;
+  };
+  const los = () => { for (const f of fotos()) { f.style.transition = ''; f.style.transform = ''; } };
+  veeg.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    x0 = e.clientX; y0 = e.clientY; richting = null; spoor = [{ x: e.clientX, t: e.timeStamp }];
+  });
+  veeg.addEventListener('pointermove', (e) => {
+    if (x0 == null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (!richting) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      richting = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (richting === 'y') { x0 = null; return; }
+      veeg.setPointerCapture?.(e.pointerId);
+    }
+    spoor.push({ x: e.clientX, t: e.timeStamp }); if (spoor.length > 6) spoor.shift();
+    if (!stil.matches) zet(dx);
+  });
+  const einde = (e, telt) => {
     if (x0 == null) return;
     const dx = e.clientX - x0; x0 = null;
-    if (dx < -40) ga(i + 1); else if (dx > 40) ga(i - 1);
-  });
+    if (!telt || richting !== 'x') { los(); return; }
+    const a = spoor[0], b = spoor[spoor.length - 1];
+    const v = b && a && b.t > a.t ? (b.x - a.x) / (b.t - a.t) * 1000 : 0; // px per seconde
+    const eind = dx + (v / 1000) * 0.998 / (1 - 0.998);
+    const drempel = Math.min(80, veeg.clientWidth / 4);
+    los();
+    if (eind < -drempel) ga(i + 1); else if (eind > drempel) ga(i - 1);
+  };
+  veeg.addEventListener('pointerup', (e) => einde(e, true));
+  veeg.addEventListener('pointercancel', (e) => einde(e, false));
+  veeg.addEventListener('click', (e) => { if (richting === 'x') { e.preventDefault(); e.stopPropagation(); } }, true);
 }
 window.lvKaart = init;
 document.querySelectorAll('[data-kaart]').forEach(init);
