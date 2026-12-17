@@ -43,7 +43,8 @@ export default {
       { label: "Gloeilamp kiezen", href: "/gloeilamp/", line: "Fitting, vorm en wattage van de gloeilamp", foto: "woonkamer" },
       { label: "LED-filamentlamp", href: "/led-filament-lamp/", line: "Lijkt op een gloeilamp, past in dezelfde fitting", foto: "gloeilamp-filament" },
       { label: "Vintage lamp", href: "/vintage-lamp/", line: "Edison en kooldraad, ook als LED", foto: "gloeilamp-filament" },
-      { label: "LED-kaarslamp", href: "/led-kaarslamp/", line: "E14, welk wattage vervangt welke", foto: "lampen" }
+      { label: "LED-kaarslamp", href: "/led-kaarslamp/", line: "E14, welk wattage vervangt welke", foto: "lampen" },
+      { label: "Kooldraadlamp", href: "/kooldraadlamp/", line: "Gloeilamp met zichtbare draad, en de LED-versie", foto: "gloeilamp-filament" }
     ],
     footer: []
   }
