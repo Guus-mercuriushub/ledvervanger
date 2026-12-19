@@ -31,7 +31,9 @@ export default {
       { label: "GU5.3 vervangen door LED", href: "/gu5-3-led/", line: "Eerst de 12V-trafo controleren", foto: "mr16" },
       { label: "GU10 LED kiezen", href: "/gu10-led-kiezen/", line: "Lumen, kleur, dimbaar en maat", foto: "spot-erin" },
       { label: "Halogeen lampjes", href: "/halogeen-lampjes/", line: "G4, GY6.35, G9 en R7s met hun LED", foto: "mr16" },
-      { label: "LED trafo", href: "/led-trafo/", line: "Het bereik van je 12V-trafo", foto: "mr16" }
+      { label: "LED trafo", href: "/led-trafo/", line: "Het bereik van je 12V-trafo", foto: "mr16" },
+      { label: "GU10 dimbaar", href: "/gu10-dimbaar/", line: "Dimbare spots en de dimmer die erbij past", foto: "spot-erin" },
+      { label: "Halogeen", href: "/halogeen/", line: "Wat het is en waarom je het vervangt", foto: "mr16" }
     ],
     footer: [
       { label: "GU10", href: "/gu10-fitting/" },
