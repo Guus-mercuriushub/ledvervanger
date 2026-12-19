@@ -37,3 +37,10 @@ Het lab voegt hieronder per run toe: datum, thema, bron, wat we overnemen en wat
 - **Techniek:** `@property` met `<integer>` plus `counter()` laat het getal meetellen (36 naar 18 W) zonder JavaScript. De echte waarde staat in een verborgen tekst voor schermlezers, de teller is `aria-hidden`. `animation-range: contain 0% contain 100%` loopt precies over de vastgezette fase.
 - **Doen:** de scroll verandert het getal en de buis, en alleen dat. Tekening op schaal met uitsnede en maatlijn. Onder 768 px en bij reduced motion staat alles onder elkaar met beide buizen zichtbaar.
 - **Laten:** gloed om de aangaande buis (geen gradients), een teller die iets anders telt dan de tekst zegt.
+
+### 2026-12-19, thema: kleurtemperatuurkiezer (prototype labs/kleurtemperatuur)
+- **Bron: Coolblue, kelvin uitgelegd** (https://www.coolblue.nl/en/advice/everything-on-kelvin.html). Schaal 2700 K (extra warm) tot 6500 K (koel), met woorden naast de getallen. Overgenomen: getal en woord samen. Niet overgenomen: een eigen indeling tussen de standen; de bron geeft alleen de uitersten.
+- **Bron: MDN, ARIA slider role** (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/slider_role). Gebruik een native invoer in plaats van een eigen slider. Overgenomen: native radio-invoer, `output` met `aria-live`. Zonder JavaScript staan alle vier de standen onder elkaar.
+- **Bron: US DOE, kleurafstembare LED** (https://www.energy.gov/eere/ssl/understanding-led-color-tunable-products). Kleurtemperatuur en helderheid zijn aparte eigenschappen. Overgenomen: alleen kleurtemperatuur in dit prototype, geen helderheid vermengd.
+- **Doen:** vlak naast wit papier als vergelijking (geen verloop, geen gloed); één groot getal als uitkomst.
+- **Laten:** een slider met vrije waarde bij 4 vaste lampstanden; schermkleur als bewijs presenteren (de kleuren zijn indicatief en dat staat erbij).

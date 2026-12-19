@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kleurtemperatuurkiezer, prototype | Ledvervanger</title>
+<style>
+@font-face { font-family: "Mona Sans"; src: url("mona-sans-latin.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+:root {
+  --p-bg: #ffffff; --p-surface: #f1f3f5; --p-ink: #0f1720; --p-muted: #4a5562;
+  --p-inv-bg: #0f1720; --p-inv-ink: #ffffff; --p-inv-muted: #a9b3be;
+  --p-lime: #c8f04d; --p-lime-deep: #3d5a00;
+  --font: "Mona Sans", system-ui, sans-serif;
+  --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --r: 8px; --btn-h: 48px; --gutter: 16px;
+  --licht: #ffe1b8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { font: 400 16px/1.55 var(--font); color: var(--p-inv-ink); background: var(--p-inv-bg); }
+h1, h2 { font-weight: 400; font-stretch: 104%; text-wrap: balance; margin: 0; line-height: 1.04; }
+h1 { font-size: clamp(2.4rem, 8vw, 5.4rem); letter-spacing: -0.04em; max-inline-size: 11ch; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); letter-spacing: -0.03em; }
+p { margin: 0; }
+.wrap { width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.muted { color: var(--p-inv-muted); }
+.kop { padding-block: var(--s-7) var(--s-6); }
+.lead { margin-top: var(--s-5); max-inline-size: 38ch; font-size: 1.125rem; }
+.kiezer { display: grid; gap: var(--s-7); padding-bottom: var(--s-8); }
+@media (min-width: 900px) { .kiezer { grid-template-columns: 7fr 5fr; column-gap: var(--s-8); align-items: end; } }
+/* de muur: vlak, geen verloop. Naast wit papier als vergelijking. */
+.muur { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--r); overflow: hidden; min-block-size: 280px; }
+.muur .vlak { background: var(--licht); color: var(--p-ink); padding: var(--s-5); display: flex; align-items: end; }
+.muur .papier { background: #fff; color: var(--p-ink); padding: var(--s-5); display: flex; align-items: end; }
+.muur small { font-size: .875rem; }
+.uitkomst { display: grid; gap: var(--s-5); }
+.getal { font-size: clamp(3.5rem, 12vw, 7rem); font-weight: 300; font-stretch: 108%; letter-spacing: -0.05em; line-height: .95; font-variant-numeric: tabular-nums; }
+.getal span { font-size: .3em; letter-spacing: 0; margin-inline-start: .15em; }
+.naam { font-size: 1.5rem; font-stretch: 104%; letter-spacing: -0.02em; }
+.opties { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.opties label { position: relative; }
+.opties input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.opties span { display: grid; place-items: center; min-width: 76px; height: var(--btn-h); padding-inline: var(--s-4); border: 1px solid #5f6c7a; border-radius: var(--r); font-weight: 500; font-variant-numeric: tabular-nums; }
+.opties input:checked + span { background: var(--p-lime); border-color: var(--p-lime); color: var(--p-inv-bg); }
+.opties input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+.js-only { display: none; }
+.js .js-only { display: block; }
+.js .zonder-js { display: none; }
+input[type=range] { inline-size: 100%; min-block-size: var(--btn-h); accent-color: #c8f04d; }
+.statisch { display: grid; gap: var(--s-3); padding: 0; list-style: none; margin: 0; }
+.statisch li { display: grid; grid-template-columns: 6ch 1fr; gap: var(--s-4); align-items: center; }
+.statisch i { display: block; block-size: 48px; border-radius: var(--r); }
+.bron { padding-block: var(--s-6) var(--s-8); font-size: .875rem; max-inline-size: 70ch; }
+.bron a { color: var(--p-lime); }
+@media (prefers-reduced-motion: no-preference) { .muur .vlak { transition: background-color .2s ease-out; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<main>
+<div class="wrap kop">
+  <h1>Welk wit licht wil je?</h1>
+  <p class="lead muted">Lage kelvin is warm, hoge kelvin is koel. Kies een stand en zie naast wit papier hoe de kamer kleurt.</p>
+</div>
+<div class="wrap kiezer">
+  <div class="muur" aria-hidden="true">
+    <div class="vlak"><small id="v-naam">Je muur bij 2700 K</small></div>
+    <div class="papier"><small>Wit papier</small></div>
+  </div>
+  <div class="uitkomst">
+    <p class="getal" aria-live="polite"><output id="uit" for="k">2700</output><span>K</span></p>
+    <p class="naam" id="naam">Extra warm</p>
+    <form class="js-only" onsubmit="return false">
+      <fieldset style="border:0;padding:0;margin:0 0 var(--s-4)">
+        <legend class="muted" style="padding:0;margin-bottom:var(--s-3);font-size:.875rem">Kleurtemperatuur in kelvin</legend>
+        <div class="opties" id="opties"></div>
+      </fieldset>
+    </form>
+    <ul class="statisch zonder-js" aria-label="Alle standen">
+      <li><b>2700 K</b><i style="background:#ffe1b8"></i></li>
+      <li><b>3000 K</b><i style="background:#ffe9cc"></i></li>
+      <li><b>4000 K</b><i style="background:#fff4e6"></i></li>
+      <li><b>6500 K</b><i style="background:#eef3ff"></i></li>
+    </ul>
+    <p class="muted" style="font-size:.875rem">Schermkleuren zijn indicatief; je scherm en je lamp wijken af.</p>
+  </div>
+</div>
+<div class="wrap bron muted">
+  <p>Bronnen: <a href="https://www.coolblue.nl/en/advice/everything-on-kelvin.html">Coolblue, kelvin uitgelegd</a> (schaal 2700 K extra warm tot 6500 K koel); <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/slider_role">MDN, slider role</a> (gebruik native invoer); <a href="https://www.energy.gov/eere/ssl/understanding-led-color-tunable-products">US DOE, kleurafstembare LED</a>.</p>
+</div>
+</main>
+<script>
+(function(){
+  var s=[{k:2700,n:'Extra warm',c:'#ffe1b8'},{k:3000,n:'Warm',c:'#ffe9cc'},{k:4000,n:'Neutraal',c:'#fff4e6'},{k:6500,n:'Koel',c:'#eef3ff'}];
+  var box=document.getElementById('opties'),uit=document.getElementById('uit'),nm=document.getElementById('naam'),vn=document.getElementById('v-naam');
+  function kies(i){var x=s[i];uit.textContent=x.k;nm.textContent=x.n;vn.textContent='Je muur bij '+x.k+' K';document.documentElement.style.setProperty('--licht',x.c);
+    if(window.lvTrack){try{window.lvTrack('kleurtemp_kies',{k:x.k})}catch(e){}}}
+  s.forEach(function(x,i){var l=document.createElement('label');l.innerHTML='<input type="radio" name="k" value="'+x.k+'"'+(i==0?' checked':'')+'><span>'+x.k+' K</span>';
+    l.firstChild.addEventListener('change',function(){kies(i)});box.appendChild(l)});
+})();
+</script>
+</body>
+</html>
