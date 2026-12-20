@@ -35,6 +35,7 @@ Werk per run het deelonderwerp uit in `docs/seo-playbook.md` (per punt: bron, st
 
 - Geen links kopen of ruilen, geen massaal gegenereerde pagina's, geen verborgen tekst (spam policies).
 - Nieuw cluster, nieuw paginatype of een keyword dat geen zoekintentie heeft die GLG bedient: beslissing voor Guus.
+- Past een kandidaat niet bij de clusters, kijk dan eerst of GLG het voert voordat je een beslissing maakt: via `agent/glg/index.json` (en het categoriebestand), de Magento-koppeling alleen als dat ontbreekt. Noteer wat je vond in de beslissing. De sitemap-URL van GLG staat niet vast; zoek die niet op, gebruik de index.
 - Ahrefs-units tellen mee voor `ahrefs_units_per_nacht`; stop als je op 80 % zit.
 - Voor OpenSEO geldt: het project heet "Default" en staat op markt US/en. Geef bij elke call `location` Nederland en `language` `nl` mee.
 
