@@ -16,6 +16,7 @@ export default [
   { woorden: ["GU10 LED", "GU10 LED-spot", "GU10 LED-spots", "GU10-spot", "GU10-spots", "GU10 spot", "GU10 spots"], href: "/gu10-led-kiezen/" },
   { woorden: ["halogeen lampjes", "halogeenlampjes", "halogeenlampje", "steeklampje", "steeklampjes", "capsulelamp", "capsulelampen"], href: "/halogeen-lampjes/" },
   { woorden: ["LED trafo", "LED-trafo", "LED-trafo's", "LED-driver", "LED-drivers", "halogeentrafo", "halogeentrafo's"], href: "/led-trafo/" },
+  { woorden: ["inbouwspots zonder trafo", "inbouwspot zonder trafo", "LED inbouwspots", "LED-inbouwspots", "inbouwspots", "inbouwspot", "spots zonder trafo", "spot zonder trafo"], href: "/led-inbouwspots-zonder-trafo/" },
   { woorden: ["LED-PL"], href: "/pl-lamp-vervangen-door-led/" },
   { woorden: ["fitting", "fittingen", "lampvoet"], href: "/fittingen/" },
   { woorden: ["garage", "schuur", "zolder"], href: "/per-plek-in-huis/" },
