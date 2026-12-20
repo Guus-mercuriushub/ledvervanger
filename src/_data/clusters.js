@@ -33,7 +33,8 @@ export default {
       { label: "Halogeen lampjes", href: "/halogeen-lampjes/", line: "G4, GY6.35, G9 en R7s met hun LED", foto: "mr16" },
       { label: "LED trafo", href: "/led-trafo/", line: "Het bereik van je 12V-trafo", foto: "mr16" },
       { label: "GU10 dimbaar", href: "/gu10-dimbaar/", line: "Dimbare spots en de dimmer die erbij past", foto: "spot-erin" },
-      { label: "Halogeen", href: "/halogeen/", line: "Wat het is en waarom je het vervangt", foto: "mr16" }
+      { label: "Halogeen", href: "/halogeen/", line: "Wat het is en waarom je het vervangt", foto: "mr16" },
+      { label: "LED inbouwspots zonder trafo", href: "/led-inbouwspots-zonder-trafo/", line: "GU10 op 230 V, geen trafo nodig", foto: "spot-erin" }
     ],
     footer: [
       { label: "GU10", href: "/gu10-fitting/" },
