@@ -10,7 +10,7 @@ export default {
   parent: "Mercuriushub",
   city: "Nijmegen",
   updated: "2026-12-14",
-  glgBlogHalogeen: "https://gloeilampgoedkoop.nl/blog/halogeen-vervangen-door-led",
+  glgBlogHalogeen: "https://gloeilampgoedkoop.nl/blog/halogeen-vervangen-door-led?utm_source=ledvervanger&utm_medium=referral&utm_campaign=blog-halogeen&utm_content=uitleg",
   nav: [
     { label: "Fittingen", href: "/fittingen/" },
     { label: "Per plek in huis", href: "/per-plek-in-huis/" }

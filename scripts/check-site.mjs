@@ -60,6 +60,19 @@ for (const url of Object.keys(pages)) {
   if (!inkomend) fouten.push(`${url} heeft geen inkomende interne link`);
 }
 
+// elke link naar gloeilampgoedkoop.nl buiten "Bronnen en methode", gegevens en privacy draagt utm_source=ledvervanger
+for (const [url, pg] of Object.entries(pages)) {
+  if (url === "/privacy/") continue;
+  const f = path.join(SITE, url, "index.html");
+  if (!fs.existsSync(f)) continue;
+  let h = fs.readFileSync(f, "utf8");
+  const i = h.indexOf('id="bronnen-h"');
+  if (i > 0) h = h.slice(0, h.lastIndexOf("<h2", i));
+  h = h.replace(/<tr data-p=[\s\S]*?<\/tr>/g, ""); // agentdata: databronnen zijn uitgezonderd
+  for (const [, href] of h.matchAll(/<a\s[^>]*href="(https?:\/\/(?:www\.)?gloeilampgoedkoop\.nl[^"]*)"/g))
+    if (!/utm_source=ledvervanger/.test(href)) fouten.push(`${url}: shoplink zonder UTM: ${href}`);
+}
+
 // clusterregels
 for (const [id, c] of Object.entries(clusters)) {
   const hub = pages[c.hub.href];
