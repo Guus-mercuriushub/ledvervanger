@@ -42,6 +42,19 @@ export default {
       { label: "GU10 kiezen", href: "/gu10-led-kiezen/" }
     ]
   },
+  // Cluster 3 in de keywordmap: fittingen
+  fittingen: {
+    naam: "fitting",
+    hub: { label: "Welke fitting heb ik?", href: "/fittingen/" },
+    artikelen: [
+      { label: "G9 LED-lamp kiezen", href: "/g9-led/", line: "230 V, zonder trafo, vermogen en dimbaar", foto: "lampen" },
+      { label: "G4 LED-lampje kiezen", href: "/g4-led/", line: "Eerst de spanning: 12 V, 24 V of 6 V", foto: "mr16" }
+    ],
+    footer: [
+      { label: "G9", href: "/g9-led/" },
+      { label: "G4", href: "/g4-led/" }
+    ]
+  },
   // Cluster 9 in de keywordmap; wordt direct na cluster 1 afgewerkt (besluit Guus, 15 dec 2026)
   gloeilamp: {
     naam: "gloeilamp",
