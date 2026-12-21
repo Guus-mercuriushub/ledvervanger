@@ -79,6 +79,19 @@ for (const [id, c] of Object.entries(clusters)) {
 // blogtemplate: elke gids heeft In dit artikel, gegevens in tabelvorm (agentdata) en Bronnen en methode;
 // elke begrippagina heeft agentdata; elk kenmerk in de kennisbank heeft een bron of een gids
 const BRON_BASELINE = JSON.parse(fs.readFileSync(new URL("./check-bronnen.baseline.json", import.meta.url), "utf8"));
+// geen dunne pagina's (besluit Guus, 21-12-2026): lopende tekst tussen "In dit artikel" en "Vragen"
+// (zonder kort antwoord, vragen, tabellen in agentdata en bronnen) minstens MIN_WOORDEN, een hub minstens MIN_WOORDEN_HUB
+const MIN_WOORDEN = 600, MIN_WOORDEN_HUB = 400;
+const LENGTE_BASELINE = JSON.parse(fs.readFileSync(new URL("./check-lengte.baseline.json", import.meta.url), "utf8"));
+const HUBS = new Set(Object.values(clusters).map((c) => c.hub.href));
+const telWoorden = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ")
+  .replace(/&[a-z#0-9]+;/g, " ").split(/\s+/).filter((x) => /[a-zA-Z0-9]/.test(x)).length;
+const lopendeTekst = (html) => {
+  const i = html.indexOf("</nav>", html.indexOf('class="toc"'));
+  if (i < 0) return 0;
+  const eind = ['aria-labelledby="vragen"', 'class="agentdata"', 'aria-labelledby="bronnen-h"'].map((m) => html.indexOf(m, i)).filter((x) => x > 0);
+  return telWoorden(html.slice(i, eind.length ? Math.min(...eind) : undefined));
+};
 const begrippen = (await import("../src/_data/begrippen.js")).default;
 for (const f of htmlFiles.filter((f) => !f.startsWith(path.join(SITE, "assets")))) {
   const url = urlOf(f), html = fs.readFileSync(f, "utf8");
@@ -91,6 +104,13 @@ for (const f of htmlFiles.filter((f) => !f.startsWith(path.join(SITE, "assets"))
     if (!bs || !/<li>/.test(bs[0])) {
       if (BRON_BASELINE.includes(url)) waarschuwingen.push(`${url} heeft geen bronnenlijst (baseline)`);
       else fouten.push(`${url} heeft geen bronnenlijst in "Bronnen en methode"`);
+    }
+  }
+  if (gids) {
+    const min = HUBS.has(url) ? MIN_WOORDEN_HUB : MIN_WOORDEN, n = lopendeTekst(html);
+    if (n < min) {
+      if (LENGTE_BASELINE.includes(url)) waarschuwingen.push(`${url} heeft ${n} woorden lopende tekst, minimaal ${min} (baseline)`);
+      else fouten.push(`${url} heeft ${n} woorden lopende tekst, minimaal ${min} (dunne pagina)`);
     }
   }
   if ((gids || /^\/kennisbank\/[^/]+\/$/.test(url)) && !/<section class="agentdata"[^>]*data-item="lv:/.test(html)) fouten.push(`${url} mist de gegevens in tabelvorm`);
