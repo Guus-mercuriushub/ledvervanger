@@ -78,6 +78,7 @@ for (const [id, c] of Object.entries(clusters)) {
 
 // blogtemplate: elke gids heeft In dit artikel, gegevens in tabelvorm (agentdata) en Bronnen en methode;
 // elke begrippagina heeft agentdata; elk kenmerk in de kennisbank heeft een bron of een gids
+const BRON_BASELINE = JSON.parse(fs.readFileSync(new URL("./check-bronnen.baseline.json", import.meta.url), "utf8"));
 const begrippen = (await import("../src/_data/begrippen.js")).default;
 for (const f of htmlFiles.filter((f) => !f.startsWith(path.join(SITE, "assets")))) {
   const url = urlOf(f), html = fs.readFileSync(f, "utf8");
@@ -85,6 +86,12 @@ for (const f of htmlFiles.filter((f) => !f.startsWith(path.join(SITE, "assets"))
   if (gids) {
     if (!/<nav class="toc"/.test(html)) fouten.push(`${url} mist "In dit artikel"`);
     if (!/id="bronnen-h"/.test(html)) fouten.push(`${url} mist "Bronnen en methode"`);
+    // een gids zonder bronnenlijst: fout, tenzij hij in de baseline staat (te herstellen door content)
+    const bs = html.match(/<section class="prose bronnen"[\s\S]*?<\/section>/);
+    if (!bs || !/<li>/.test(bs[0])) {
+      if (BRON_BASELINE.includes(url)) waarschuwingen.push(`${url} heeft geen bronnenlijst (baseline)`);
+      else fouten.push(`${url} heeft geen bronnenlijst in "Bronnen en methode"`);
+    }
   }
   if ((gids || /^\/kennisbank\/[^/]+\/$/.test(url)) && !/<section class="agentdata"[^>]*data-item="lv:/.test(html)) fouten.push(`${url} mist de gegevens in tabelvorm`);
   const auto = (html.match(/data-auto="/g) || []).length;
