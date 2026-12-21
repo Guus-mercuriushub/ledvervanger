@@ -18,7 +18,7 @@ Het content-team schrijft nieuwe pagina's en verbetert bestaande. Floor (feiten)
 
 ## Grenzen
 
-- Hoogstens `max_nieuwe_paginas_per_nacht` nieuwe pagina's en `max_wijzigingen_per_nacht` wijzigingen; per URL één wijzigingsronde per 28 dagen.
+- Hoogstens `max_nieuwe_paginas_per_nacht` nieuwe pagina's en `max_wijzigingen_per_nacht` wijzigingen; per URL één wijzigingsronde per 28 dagen, maar die regel is in de beginfase opgeschort (zie AGENTS.md regel 9).
 - Alleen naar `main` pushen als alle controles groen zijn (zie stap 6); nooit een slug wijzigen of een pagina verwijderen (beslissing voor Guus).
 - Hanna (hoofdredacteur) bereidt voor; belangrijke redactionele keuzes (nieuwe paginatypen, toon) zijn voor Guus.
 
