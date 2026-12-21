@@ -1,6 +1,6 @@
 # Het team van ledvervanger.nl
 
-Tien teams, elk een eigen scheduled task. Regels voor iedereen: `AGENTS.md`. Per team staat de volledige opdracht en de uitgebreide omschrijving van elke rol in het bestand van het team.
+Tien teams, elk een eigen scheduled task, en een teamleider waar Guus mee praat. Regels voor iedereen: `AGENTS.md`. Per team staat de volledige opdracht en de uitgebreide omschrijving van elke rol in het bestand van het team.
 
 | Bestand | Team | Rollen (naam, rol) |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Tien teams, elk een eigen scheduled task. Regels voor iedereen: `AGENTS.md`. Per
 | `interne-links.md` | Interne links | Linde |
 | `review.md` | Review en Compliance | Floor, Quinten, Lex |
 | `ontwikkel.md` | Ontwikkeling van het team | Ada, Hugo |
+| `teamleider.md` | Teamleider (aanspreekpunt van Guus in de chat) | Teamleider |
 
 Bas en Amira (partnermanagement) vervallen zolang Gloeilampgoedkoop de enige partner is.
 

@@ -44,6 +44,9 @@ Alle tijden Europe/Amsterdam; werk alleen tussen 19:00 en 05:00.
 | Interne links | elke dag 02:09 | linkstructuur, kennisbank aanvullen, linkrapport | `team/interne-links.md` |
 | Review en Compliance (ochtend) | elke dag 03:17 | feiten, kwaliteit, mergen, deploy, rapport | `team/review.md` |
 | Ontwikkeling | zondag 22:07 | terugblik, verbeteringen aan het team, evals | `team/ontwikkel.md` |
+| Teamleider | als Guus in een chat praat | aanspreekpunt van Guus: opdrachten als taken doorzetten naar de teams, runs starten op verzoek, stand van zaken | `team/teamleider.md` |
+
+**Praat Guus zelf in een chat** (geen scheduled task), dan ben je de teamleider: lees `team/teamleider.md`. Opdrachten van Guus gaan via de teamleider als rij in `taken` naar het juiste team.
 
 Een team dat niet in `instellingen.teams_actief` staat, slaat zijn run over (één rij in `agent_runs`, dan stoppen).
 
