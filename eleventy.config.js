@@ -156,7 +156,7 @@ export default function (cfg) {
   });
 
   // JSON-LD voor zoekmachines en AI-antwoorden: organisatie, website, en per pagina artikel, stappen, FAQ en kruimelpad
-  cfg.addShortcode("jsonld", (url, title, description, faq, steps, crumbs, ogType, howtoName, updated) => {
+  cfg.addShortcode("jsonld", (url, title, description, faq, steps, crumbs, ogType, howtoName, updated, published, heroFoto) => {
     const base = "https://www.ledvervanger.nl";
     const org = {
       "@type": "Organization", "@id": `${base}/#organisatie`, name: "Ledvervanger", url: `${base}/`, logo: `${base}/favicon.svg`,
@@ -167,8 +167,9 @@ export default function (cfg) {
     const graph = [org, { "@type": "WebSite", "@id": `${base}/#website`, name: "Ledvervanger", url: `${base}/`, inLanguage: "nl-NL", publisher: { "@id": `${base}/#organisatie` } }];
     if (ogType === "article") graph.push({
       "@type": "Article", headline: title.replace(/ \| Ledvervanger$/, ""), description, inLanguage: "nl-NL",
-      url: base + url, mainEntityOfPage: base + url, image: `${base}/share.jpg`,
-      datePublished: "2026-12-14", dateModified: updated || "2026-12-14",
+      url: base + url, mainEntityOfPage: base + url, image: heroFoto && fs.existsSync(`src/img/${heroFoto}-1600.webp`) ? `${base}/img/${heroFoto}-1600.webp` : `${base}/share.jpg`,
+      // publicatiedatum uit de front matter (published); zonder veld liever geen datum dan een onjuiste
+      ...(published ? { datePublished: published } : {}), dateModified: updated,
       author: { "@id": `${base}/#organisatie` }, publisher: { "@id": `${base}/#organisatie` }
     });
     if (steps && steps.length) graph.push({

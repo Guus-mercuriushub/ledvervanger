@@ -113,6 +113,7 @@ for (const f of htmlFiles.filter((f) => !f.startsWith(path.join(SITE, "assets"))
   const gids = /<meta property="og:type" content="article">/.test(html) && !url.startsWith("/kennisbank/");
   if (gids) {
     if (!/<nav class="toc"/.test(html)) fouten.push(`${url} mist "In dit artikel"`);
+    if (!/"datePublished":"\d{4}-\d\d-\d\d"/.test(html)) fouten.push(`${url} mist de publicatiedatum: zet published: "JJJJ-MM-DD" in de front matter`);
     if (!/id="bronnen-h"/.test(html)) fouten.push(`${url} mist "Bronnen en methode"`);
     // een gids zonder bronnenlijst: fout, tenzij hij in de baseline staat (te herstellen door content)
     const bs = html.match(/<section class="prose bronnen"[\s\S]*?<\/section>/);

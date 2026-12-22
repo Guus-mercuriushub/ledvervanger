@@ -43,7 +43,7 @@
 <link rel="modulepreload" href="/assets/moments/{{ m }}/moment.js">
 {%- endfor %}
 {%- endif %}
-<script type="application/ld+json">{% jsonld page.url, title, description, faq, steps, crumbs, ogType, howtoName, (updated or site.updated) %}</script>
+<script type="application/ld+json">{% jsonld page.url, title, description, faq, steps, crumbs, ogType, howtoName, (updated or site.updated), published, heroFoto %}</script>
 </head>
 <body>
 <!-- type: product (een gids voor LED die een webwinkel uitgeeft)
