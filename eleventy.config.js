@@ -3,7 +3,7 @@ import fs from "node:fs";
 export default function (cfg) {
   cfg.addPassthroughCopy({
     "src/css": "css", "src/js": "js", "src/assets": "assets", "src/img": "img", "src/fonts": "fonts",
-    "src/favicon.svg": "favicon.svg", "src/apple-touch-icon.png": "apple-touch-icon.png", "src/merk": "merk", "src/share.jpg": "share.jpg", "src/robots.txt": "robots.txt"
+    "src/favicon.svg": "favicon.svg", "src/favicon.ico": "favicon.ico", "src/favicon-96x96.png": "favicon-96x96.png", "src/apple-touch-icon.png": "apple-touch-icon.png", "src/merk": "merk", "src/share.jpg": "share.jpg", "src/robots.txt": "robots.txt"
   });
 
   // Shoplink naar Gloeilampgoedkoop met UTM per pagina en blok
