@@ -230,8 +230,18 @@ legend { padding: 0; }
 .art-head { display: grid; gap: var(--s-5); max-width: 900px; }
 .art-head .t-lead { max-width: 58ch; }
 .art-meta { font-size: var(--t-small); color: var(--muted); }
-.art-hero { margin-top: var(--s-8); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 21 / 9; }
+.art-top { margin-top: var(--s-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+.art-top .kort, .art-top .toc { margin-top: 0; max-width: none; }
+.art-hero { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
+.art-hero picture, .art-hero img { display: block; }
 .art-hero img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+@media (min-width: 900px) {
+  .art-top--foto { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: "kort hero" "toc hero"; column-gap: var(--s-8); row-gap: var(--s-6); align-items: start; }
+  .art-top--foto .kort { grid-area: kort; }
+  .art-top--foto .toc { grid-area: toc; }
+  .art-top--foto .art-hero { grid-area: hero; aspect-ratio: auto; align-self: stretch; min-height: 320px; }
+  .art-top--foto .art-hero picture, .art-top--foto .art-hero img { position: absolute; inset: 0; width: 100%; height: 100%; }
+}
 .kort { margin-top: var(--s-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); max-width: 900px; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
 .kort .t-label { color: var(--accent-text); }
 .kort p:not(.t-label) { font-size: var(--t-lead); line-height: 1.5; }
@@ -286,7 +296,7 @@ legend { padding: 0; }
 .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--card-gap); margin-top: var(--s-8); }
 @media (max-width: 639px) {
   .read { padding-top: calc(var(--nav) + var(--s-6)); }
-  .art-hero { aspect-ratio: 4 / 3; margin-top: var(--s-6); }
+  .art-top { margin-top: var(--s-6); }
   .kort { padding: var(--s-5); margin-top: var(--s-6); }
   .prose h2 { margin-top: var(--s-8); }
   .tabel { font-size: var(--t-small); }
@@ -536,6 +546,7 @@ main > .hero.hero--kies { height: auto; min-height: 100vh; min-height: 100svh; }
 
 /* ---------------------------------------------------------------- blogtemplate: In dit artikel, begrippen, agentdata, automatische links */
 .toc { margin-top: var(--s-6); max-width: 900px; }
+@media (min-width: 640px) { .toc.toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--toc-rijen, 3), auto); gap: 0 var(--s-6); } }
 .toc__kop { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; font-stretch: 100%; color: var(--muted); margin: 0 0 var(--s-3); }
 .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); counter-reset: toc; }
 .toc li { counter-increment: toc; font-size: var(--t-body); }
