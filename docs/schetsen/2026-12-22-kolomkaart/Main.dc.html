@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Leesbreedte blogpagina: drie opties</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.pg{background:#fff;border:1px solid #d5d9de;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.nav{height:22px;background:#0f1720}
+.in{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px}
+.ln{height:6px;border-radius:3px;background:#c9ced4}
+.lnk{height:6px;border-radius:3px;background:#e3e6e9}
+.h1{height:16px;border-radius:4px;background:#0f1720;width:78%}
+.h2{height:10px;border-radius:3px;background:#0f1720;width:55%;margin-top:6px}
+.kort{background:#eef1f4;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.img{background:#b9c3cc;border-radius:8px;display:flex;align-items:center;justify-content:center;font:500 11px/1.2 Inter,system-ui,sans-serif;color:#33404d}
+.lbl{font:600 10px/1.2 Inter,system-ui,sans-serif;color:#33404d}
+.side{background:#f6f8f9;border:1px dashed #8a96a3;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.card{background:#fff;border:1px solid #c9ced4;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.btn{height:14px;border-radius:7px;background:#c7e33a}
+.guide{border-left:2px solid #2f6fd6;border-right:2px solid #2f6fd6;padding:0 6px}
+.tag{font:600 10px/1 Inter,system-ui,sans-serif;color:#2f6fd6}
+</style>
+</helmet>
+<div style="width: 1760px; box-sizing: border-box; padding: 56px; background: #f3f4f5; font-family: Inter, system-ui, sans-serif; color: #0f1720; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Blogpagina op desktop: hoe breed loopt de tekst?</h1>
+<p style="margin: 0; font-size: 18px; color: #4a5561; max-width: 1100px">Schets, geen echt ontwerp. Grijze balken zijn tekstregels. Blauwe lijnen tonen hoe breed de lopende tekst is. De nieuwe kop (kort antwoord, In dit artikel, foto) is in alle drie gelijk.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 13px; font-weight: 600; color: #4a5561; text-transform: uppercase; letter-spacing: 0.06em">Nu = optie 1</div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 600">Zo laten</h2>
+</div>
+<div class="pg">
+<div class="nav"></div>
+<div class="in">
+<div class="h1"></div><div class="ln" style="width:70%"></div><div class="lnk" style="width:40%"></div>
+<div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; margin-top: 6px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="kort"><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div></div><div class="lbl">In dit artikel 1–6</div></div>
+<div class="img" style="min-height: 110px">Foto</div>
+</div>
+<div class="guide" style="width: 56%; display: flex; flex-direction: column; gap: 7px; margin-top: 10px">
+<div class="tag">tekst 720 px</div>
+<div class="h2"></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12"><div class="ln" style="width: {{r.w}}"></div></sc-for>
+<div class="h2"></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12"><div class="ln" style="width: {{r.w}}"></div></sc-for>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #33404d">Smalle tekst links, rechts blijft het leeg. Rustig, maar op een breed scherm voelt de pagina half af.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 13px; font-weight: 600; color: #2f6fd6; text-transform: uppercase; letter-spacing: 0.06em">Optie 2 · advies</div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 600">Zijkolom die meeschuift</h2>
+</div>
+<div class="pg">
+<div class="nav"></div>
+<div class="in">
+<div class="h1"></div><div class="ln" style="width:70%"></div><div class="lnk" style="width:40%"></div>
+<div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; margin-top: 6px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="kort"><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div></div><div class="lbl">In dit artikel 1–6</div></div>
+<div class="img" style="min-height: 110px">Foto</div>
+</div>
+<div style="display: grid; grid-template-columns: 56fr 30fr; gap: 14%; margin-top: 10px; align-items: start">
+<div class="guide" style="display: flex; flex-direction: column; gap: 7px">
+<div class="tag">tekst 720 px</div>
+<div class="h2"></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12"><div class="ln" style="width: {{r.w}}"></div></sc-for>
+<div class="h2"></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12"><div class="ln" style="width: {{r.w}}"></div></sc-for>
+</div>
+<div class="side" style="margin-top: 18px">
+<div class="lbl">In dit artikel</div>
+<div class="ln" style="background:#2f6fd6;width:80%"></div>
+<div class="lnk" style="width:70%"></div><div class="lnk" style="width:85%"></div><div class="lnk" style="width:60%"></div>
+<div class="card" style="margin-top: 6px"><div class="img" style="height: 46px; font-size: 9px">Product</div><div class="ln" style="width:80%"></div><div class="btn"></div></div>
+<div class="lbl" style="color:#2f6fd6;font-weight:500">schuift mee bij scrollen</div>
+</div>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #33404d">Tekst blijft even goed leesbaar. Rechts staan de inhoud (met waar je bent) en een productkaart met shoplink. Op mobiel valt de kolom weg.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 13px; font-weight: 600; color: #4a5561; text-transform: uppercase; letter-spacing: 0.06em">Optie 3 · afgeraden</div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 600">Tekst breder maken</h2>
+</div>
+<div class="pg">
+<div class="nav"></div>
+<div class="in">
+<div class="h1"></div><div class="ln" style="width:70%"></div><div class="lnk" style="width:40%"></div>
+<div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; margin-top: 6px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="kort"><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div></div><div class="lbl">In dit artikel 1–6</div></div>
+<div class="img" style="min-height: 110px">Foto</div>
+</div>
+<div class="guide" style="width: 72%; display: flex; flex-direction: column; gap: 7px; margin-top: 10px">
+<div class="tag">tekst ± 880 px</div>
+<div class="h2"></div>
+<sc-for list="{{rowsWide}}" as="r" hint-placeholder-count="9"><div class="ln" style="width: {{r.w}}"></div></sc-for>
+<div class="h2"></div>
+<sc-for list="{{rowsWide}}" as="r" hint-placeholder-count="9"><div class="ln" style="width: {{r.w}}"></div></sc-for>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #33404d">Minder lege ruimte, maar regels van 90 tot 100 tekens. Lastiger lezen, en nog steeds geen plek voor de shop.</p>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const w = ['100%','96%','100%','92%','98%','70%','100%','94%','100%','97%','88%','60%'];
+    const ww = ['100%','97%','100%','95%','99%','100%','93%','98%','55%'];
+    return { rows: w.map((x) => ({ w: x })), rowsWide: ww.map((x) => ({ w: x })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Kolomkaart in drie standen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#0f1720}a:hover{color:#3d5a00}
+.kaart{width:300px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
+.toc{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.toc li{display:flex;gap:10px;align-items:baseline;padding:6px 0 6px 12px;border-left:2px solid #dde1e5;font-size:14px;line-height:1.35;color:#4a5562}
+.toc li.on{border-left:3px solid #3d5a00;padding-left:11px;color:#0f1720;font-weight:600}
+.toc li.klaar{color:#4a5562}
+.nr{font-variant-numeric:tabular-nums;color:#4a5562;font-weight:400;min-width:12px}
+.prod{background:#f1f3f5;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.foto{background:#fff;border-radius:10px;height:150px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#4a5562}
+.knop{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;background:#c8f04d;color:#0f1720;font-size:15px;font-weight:500;text-decoration:none}
+.kop{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#4a5562;margin:0}
+.uitleg{font-size:15px;line-height:1.5;color:#33404d;margin:0}
+.stand{font-size:13px;font-weight:600;color:#2f6fd6;text-transform:uppercase;letter-spacing:.06em}
+</style>
+</helmet>
+<div style="width: 1200px; box-sizing: border-box; padding: 56px; background: #ffffff; font-family: 'Mona Sans', system-ui, sans-serif; color: #0f1720; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.03em">De kolomkaart, op ware grootte</h1>
+<p class="uitleg" style="max-width: 860px">Rechts naast de tekst, 300 px breed. Hij plakt onder de navigatiebalk en schuift mee tot het einde van het artikel. Voorbeeld: /tl-buis-vervangen/.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="stand">1 · Bovenaan het artikel</div>
+<div class="kaart">
+<p class="kop">In dit artikel</p>
+<ol class="toc">
+<li class="on"><span class="nr">1</span>De maten: meet de buis, lees de watt</li>
+<li><span class="nr">2</span>Starter of niet?</li>
+<li><span class="nr">3</span>Stap voor stap: een T8 met starter</li>
+<li><span class="nr">4</span>Ombouwen naar netspanning</li>
+<li><span class="nr">5</span>Passende LED-buizen</li>
+</ol>
+<div class="prod">
+<div class="foto">Productfoto GLG</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 16px; font-weight: 500; line-height: 1.3">Lighto LED TL-buis T8, 120 cm, 18 W</div>
+<div style="font-size: 13px; color: #4a5562">Vervangt een TL-buis van 36 W</div>
+</div>
+<a class="knop" href="#">Bekijk bij Gloeilampgoedkoop</a>
+<a href="#" style="font-size: 14px; text-underline-offset: 3px">Alle LED TL-buizen</a>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="stand">2 · Halverwege (sectie 3)</div>
+<div class="kaart">
+<p class="kop">In dit artikel</p>
+<ol class="toc">
+<li class="klaar"><span class="nr">1</span>De maten: meet de buis, lees de watt</li>
+<li class="klaar"><span class="nr">2</span>Starter of niet?</li>
+<li class="on"><span class="nr">3</span>Stap voor stap: een T8 met starter</li>
+<li><span class="nr">4</span>Ombouwen naar netspanning</li>
+<li><span class="nr">5</span>Passende LED-buizen</li>
+</ol>
+<div class="prod">
+<div class="foto">Productfoto GLG</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 16px; font-weight: 500; line-height: 1.3">LED-starter voor T8</div>
+<div style="font-size: 13px; color: #4a5562">Nodig bij stap 2 van deze sectie</div>
+</div>
+<a class="knop" href="#">Bekijk bij Gloeilampgoedkoop</a>
+<a href="#" style="font-size: 14px; text-underline-offset: 3px">Alle starters</a>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="stand">3 · Bij de vragen en bronnen</div>
+<div class="kaart">
+<p class="kop">In dit artikel</p>
+<ol class="toc">
+<li class="klaar"><span class="nr">1</span>De maten: meet de buis, lees de watt</li>
+<li class="klaar"><span class="nr">2</span>Starter of niet?</li>
+<li class="klaar"><span class="nr">3</span>Stap voor stap: een T8 met starter</li>
+<li class="klaar"><span class="nr">4</span>Ombouwen naar netspanning</li>
+<li class="klaar"><span class="nr">5</span>Passende LED-buizen</li>
+</ol>
+<a href="#" style="font-size: 14px; text-underline-offset: 3px">Terug naar boven</a>
+</div>
+<p class="uitleg" style="font-size: 14px">Productkaart valt weg: onderaan staan de vragen, bronnen en de productkaarten al in de tekst.</p>
+</div>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; border-top: 1px solid #dde1e5; padding-top: 24px">
+<p class="uitleg"><b>Inhoud.</b> Zelfde lijst als boven in het artikel. Het stuk dat je leest is vet met een groene streep. Klikken springt naar dat stuk.</p>
+<p class="uitleg"><b>Product.</b> Past bij het stuk dat je leest, uit de GLG-data van die pagina. Heeft een stuk geen eigen product, dan blijft het vorige staan. Elke klik telt als shop_klik met UTM.</p>
+<p class="uitleg"><b>Mobiel en tablet.</b> Geen kolom. Inhoud staat bovenaan zoals nu, de productkaart staat in de tekst bij het stuk waar hij hoort.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
