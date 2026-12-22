@@ -44,7 +44,7 @@ verwant:
   - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
 scripts: ["/js/kaart.js"]
 ---
-{%- from "macros.njk" import kaart, veilig %}
+{%- from "macros.njk" import kaart, veilig, kolomfoto %}
 <div class="prose">
   <h2 id="maten">De maten: meet de buis, lees de watt</h2>
   <p>Op het uiteinde van de buis staat het wattage, bijvoorbeeld 36W. Een T8 is 26 mm dik, ongeveer een duim, met aan elk uiteinde twee pinnen (G13). Een T5 is 16 mm, ongeveer een pink. Twijfel je welke je hebt, lees dan <a href="/t8-of-t5/">T8 of T5</a>; alle lengtes staan bij <a href="/led-tl-buis-maten/">de maten van TL-buizen</a>.</p>
@@ -63,16 +63,14 @@ scripts: ["/js/kaart.js"]
   </table>
 </div>
 
-<div class="art-split">
-  <div class="prose">
+<div class="prose">
     <h2 id="starter">Starter of niet?</h2>
     <p>Een starter is een busje van een paar centimeter, vaak wit of blauw, in een houder naast of onder de buis. Je draait hem er met een kwartslag uit.</p>
     <h3>Met starter</h3>
     <p>Het armatuur heeft een gewoon voorschakelapparaat. De LED-buis past direct; de oude starter maakt plaats voor de <a href="/led-starter/">LED-starter</a>.</p>
     <h3>Zonder starter</h3>
     <p>Dan zit er meestal een elektronisch <a href="/voorschakelapparaat/">voorschakelapparaat</a> (HF) in. De LED-buizen van Gloeilampgoedkoop werken daar niet op: het armatuur moet om naar netspanning, of je kiest een <a href="/led-tl-armatuur-of-buis/">nieuw LED-armatuur</a>.</p>
-  </div>
-  <div class="art-split__img">{% foto "starter", "Hand draait een starter uit een TL-armatuur", { sizes: "(min-width: 1024px) 460px, 100vw", widths: [960, 1600], w: 1856, h: 2304 } %}</div>
+  {{ kolomfoto("starter", "Hand draait een starter uit een TL-armatuur", "Een starter draai je met een kwartslag uit de houder.") }}
 </div>
 
 <div class="prose">

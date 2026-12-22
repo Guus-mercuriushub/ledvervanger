@@ -5,7 +5,7 @@ ogType: article
 ---
 {#- Vaste blogopbouw (doc "Blogtemplate ledvervanger.nl"): kop en byline, kort antwoord, In dit artikel, beeld, inhoud,
     vragen, gegevens in tabelvorm, bronnen en methode, begrippen, meer in het cluster, lees ook. -#}
-{%- from "macros.njk" import kruimels, agentdata, begriplijst %}
+{%- from "macros.njk" import kruimels, agentdata, begriplijst, kolomkaart %}
 {%- set body = content | h2ids %}
 {%- set termen = begrippen.perPagina[page.url] or [] %}
 {%- set inhoud = body | toc %}
@@ -37,8 +37,21 @@ ogType: article
   </nav>
   </div>
 
-  {{ body | safe }}
+  {%- set hs = body | hoofdstukken(kaarten) %}
+  {{ hs.pre | safe }}
+  {%- for k in hs.kapitels %}
+  <section class="kap{% if k.foto %} kap--foto{% endif %}" aria-labelledby="{{ k.id }}">
+    <div class="kap__kop">{{ k.kop | safe }}</div>
+    <aside class="kap__rechts"{% if not k.foto %} aria-label="Hoofdstuk {{ loop.index }}: inhoud en product" data-kolomkaart{% endif %}>
+      {%- if k.foto %}<div class="kap__plak">{{ k.foto | safe }}</div>
+      {%- else %}{{ kolomkaart(k, hs.kapitels, loop.index, faq, termen) }}{% endif %}
+    </aside>
+    <div class="kap__tekst">{{ k.rest | safe }}</div>
+  </section>
+  {%- endfor %}
 
+  <div class="kap kap--slot">
+  <div class="kap__kop">
   {%- if faq %}
   <section class="prose" aria-labelledby="vragen">
     <h2 id="vragen">Vragen</h2>
@@ -58,6 +71,9 @@ ogType: article
     {%- endif %}
     <p class="t-small muted">Zo is deze gids gemaakt: de tekst wordt met hulp van AI geschreven. Feiten komen alleen uit {% if bronnen %}de bronnen hierboven en {% endif %}de productgegevens van Gloeilampgoedkoop{% if not bronnen %} en uit de gidsen waar deze pagina naar linkt, die hun eigen bronnen noemen{% endif %}; prijzen en voorraad zijn van {{ kaarten.datum }}. Staat iets niet in een bron, dan staat het niet op deze pagina. Besparingen zijn berekend met € 0,30 per kWh en 3 uur per dag, tenzij anders vermeld.</p>
   </section>
+  </div>
+  <aside class="kap__rechts" aria-label="Inhoud van dit artikel" data-kolomkaart>{{ kolomkaart(null, hs.kapitels, 0, faq, termen) }}</aside>
+  </div>
 
   {%- if termen.length %}
   <section class="prose begrippen" aria-labelledby="begrippen-h" data-nolink>
