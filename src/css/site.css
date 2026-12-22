@@ -742,7 +742,7 @@ main > .hero.hero--wijzer { height: auto; min-height: 0; padding-bottom: var(--s
 @media (max-width: 639px) { .rekenaar__keus { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--r-md); justify-self: stretch; } .seg span { justify-content: center; width: 100%; padding: 0 var(--s-3); border-radius: var(--r-sm); } }
 
 /* ---------------------------------------------------------------- alle gidsen als register */
-.register { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); }
+.register { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); }
 .register__kop { font-size: var(--t-card); font-family: var(--font-text); font-weight: 500; letter-spacing: -0.01em; font-stretch: 100%; padding-bottom: var(--s-3); border-bottom: 2px solid var(--ink); margin-bottom: var(--s-2); }
 .register__kop a { color: inherit; text-decoration: none; display: inline-flex; min-height: 32px; align-items: center; }
 .register__kop a:hover { text-decoration: underline; text-underline-offset: 4px; }
