@@ -7,7 +7,7 @@ if (root) {
   const $ = (s) => root.querySelector(s);
   const steps = { type: $('[data-step="type"]'), optie: $('[data-step="optie"]'), uitkomst: $('[data-step="uitkomst"]') };
   const PRIJS = 0.3;
-  const BLOG = 'https://gloeilampgoedkoop.nl/blog/halogeen-vervangen-door-led';
+  const BLOG = 'https://gloeilampgoedkoop.nl/blog/halogeen-vervangen-door-led?utm_source=ledvervanger&utm_medium=referral&utm_campaign=blog-halogeen&utm_content=wijzer';
   const GIDS = { tl: '/tl-vervangen-door-led/', pl: '/pl-lamp-vervangen-door-led/', halogeen: '/halogeen-vervangen-door-led/', gloeilamp: '/gloeilamp-vervangen-door-led/' };
   const st = { type: null, optie: null, starter: null, aantal: 1, uren: 3 };
 
