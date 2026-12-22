@@ -27,6 +27,64 @@ export default function (cfg) {
   cfg.addFilter("bevat", (s, x) => String(s || "").includes(x));
   // Elke H2 in de inhoud krijgt een id (voor "In dit artikel" en om naar te linken)
   cfg.addFilter("h2ids", (html) => String(html).replace(/<h2(?![^>]*\sid=)([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs, txt) => `<h2 id="${slugify(txt)}"${attrs}>${txt}</h2>`));
+  // Rechterkolom per hoofdstuk: knipt de inhoud bij elke H2 in hoofdstukken (kop, rest), met open wrappers
+  // (bijvoorbeeld div.prose) netjes gesloten en heropend. Een <figure class="kap-foto"> in een hoofdstuk gaat naar de
+  // rechterkolom; zonder foto komt daar de kolomkaart met het product van het hoofdstuk (data-set uit de kaart-macro,
+  // anders dat van het vorige hoofdstuk, anders het eerste van de pagina).
+  cfg.addFilter("hoofdstukken", (html, kaarten) => {
+    const VOID = new Set(["img", "br", "hr", "input", "meta", "link", "source", "wbr", "col", "area", "base", "embed", "track"]);
+    const re = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
+    const stack = [];
+    const segs = []; // { open, body, close, h2: id|null }
+    let open = "", body = "", last = 0, inH2 = false, h2id = null, h2start = 0;
+    const sluit = () => stack.slice().reverse().map((t) => `</${t.name}>`).join("");
+    const heropen = () => stack.map((t) => t.raw).join("");
+    const push = (kind) => { segs.push({ open, body, close: sluit(), kind, id: h2id }); };
+    let m;
+    while ((m = re.exec(html))) {
+      if (!m[2]) continue;
+      const [raw, slash, naam0, attrs] = m, naam = naam0.toLowerCase();
+      if (!slash && naam === "h2") {
+        body += html.slice(last, m.index); last = m.index;
+        push(segs.some((x) => x.kind === "kop") || segs.length ? "rest" : "pre");
+        // kop-segment begint hier
+        open = heropen(); body = ""; inH2 = true;
+        const idm = /\sid="([^"]+)"/.exec(attrs); h2id = idm ? idm[1] : null;
+        continue;
+      }
+      if (slash && naam === "h2" && inH2) {
+        body += html.slice(last, m.index + raw.length); last = m.index + raw.length;
+        segs.push({ open, body, close: sluit(), kind: "kop", id: h2id });
+        open = heropen(); body = ""; inH2 = false;
+        continue;
+      }
+      if (slash) { const i = stack.map((t) => t.name).lastIndexOf(naam); if (i >= 0) stack.length = i; }
+      else if (!VOID.has(naam) && !/\/\s*$/.test(attrs)) stack.push({ name: naam, raw });
+    }
+    body += html.slice(last);
+    segs.push({ open, body, close: sluit(), kind: segs.length ? "rest" : "pre", id: h2id });
+    const leeg = (b) => !b.replace(/\s+/g, "");
+    const stuk = (x) => (leeg(x.body) ? "" : x.open + x.body + x.close);
+    const pre = segs.filter((x) => x.kind === "pre").map(stuk).join("");
+    const kapitels = [];
+    for (const x of segs) {
+      if (x.kind === "kop") kapitels.push({ id: x.id, tekst: kaal(x.body), kop: stuk(x), rest: "" });
+      else if (x.kind === "rest" && kapitels.length) kapitels[kapitels.length - 1].rest += stuk(x);
+    }
+    const eerste = (/data-set="([^"]+)"/.exec(html) || [])[1];
+    let vorige = eerste, camp = (/data-campagne="([^"]+)"/.exec(html) || [])[1];
+    for (const k of kapitels) {
+      const alles = k.kop + k.rest;
+      const f = /<figure class="kap-foto"[\s\S]*?<\/figure>/.exec(alles);
+      if (f) { k.foto = f[0]; k.kop = k.kop.replace(f[0], ""); k.rest = k.rest.replace(f[0], ""); }
+      const sm = /data-set="([^"]+)"/.exec(alles);
+      k.set = sm ? sm[1] : vorige; vorige = k.set;
+      const label = (new RegExp(`data-set="${k.set}"[^>]*data-label="([^"]*)"`).exec(html) || [])[1];
+      const s = k.set && kaarten && kaarten.sets && kaarten.sets[k.set];
+      if (s) k.product = { ...(s.items[0] || {}), cat: s.cat, campagne: camp || "gids", label };
+    }
+    return { pre, kapitels };
+  });
   // "In dit artikel": de H2's uit de inhoud, in volgorde
   cfg.addFilter("toc", (html) => [...String(html).matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], tekst: kaal(m[2]) })));
 

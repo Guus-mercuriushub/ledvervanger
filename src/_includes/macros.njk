@@ -18,7 +18,7 @@
 {% macro kaart(set, campagne, blok, datum, label, plat) %}
 {%- if set and set.items.length %}
 {%- set n = set.items.length %}
-<article class="pkaart{% if plat %} pkaart--plat{% endif %}" data-kaart aria-roledescription="carrousel" aria-label="{{ label or 'Passende LED' }}">
+<article class="pkaart{% if plat %} pkaart--plat{% endif %}" data-kaart data-set="{{ set.id }}" data-campagne="{{ campagne }}" data-label="{{ label }}" aria-roledescription="carrousel" aria-label="{{ label or 'Passende LED' }}">
   <div class="pkaart__beeld" data-kaart-veeg>
     {%- for p in set.items %}
     <div class="pkaart__foto{% if loop.first %} is-on{% else %} is-na{% endif %}" data-i="{{ loop.index0 }}"{% if not loop.first %} aria-hidden="true"{% endif %}><img src="{{ p.foto }}" alt="{{ p.naam }}" width="240" height="240" loading="lazy" decoding="async" draggable="false"></div>
@@ -115,4 +115,41 @@
 <dl class="begrippen__lijst">
   {%- for b in items %}<div><dt><a href="{{ b.href }}">{{ b.term }}</a></dt><dd>{{ b.kort }}</dd></div>{% endfor %}
 </dl>
+{% endmacro %}
+
+{#- Foto in de rechterkolom van een hoofdstuk (desktop); op mobiel staat hij onder de H2. Zet hem ergens in het hoofdstuk: het sjabloon haalt hem eruit. -#}
+{% macro kolomfoto(naam, alt, bijschrift, opties) %}
+<figure class="kap-foto" style="--pos: {{ (opties and opties.pos) or '50% 50%' }}">
+  <div class="kap-foto__img">{% foto naam, alt, { sizes: "(min-width: 1160px) 480px, 100vw", widths: [960, 1600], w: 1856, h: 2304 } %}</div>
+  <figcaption class="t-small muted">{{ bijschrift }}</figcaption>
+</figure>
+{% endmacro %}
+
+{#- Kolomkaart in de rechterkolom: inhoud met het huidige hoofdstuk gemarkeerd en een product dat bij het hoofdstuk past.
+    k is het hoofdstuk (null bij vragen en bronnen: dan alleen "Terug naar boven"). -#}
+{% macro kolomkaart(k, kapitels, nr, faq, termen) %}
+<div class="kap__plak kkaart">
+  <p class="kkaart__kop">In dit artikel</p>
+  <ol class="kkaart__toc">
+    {%- for h in kapitels %}
+    <li{% if k and h.id == k.id %} class="is-nu"{% elif k and loop.index < nr %} class="is-klaar"{% elif not k %} class="is-klaar"{% endif %}><a href="#{{ h.id }}"{% if k and h.id == k.id %} aria-current="location"{% endif %}>{{ h.tekst }}</a></li>
+    {%- endfor %}
+    {%- if faq %}<li class="is-klaar"><a href="#vragen">Vragen</a></li>{% endif %}
+    <li class="is-klaar"><a href="#bronnen-h">Bronnen en methode</a></li>
+  </ol>
+  {%- if k and k.product %}
+  {%- set p = k.product %}
+  <div class="kkaart__prod">
+    {%- if p.naam %}
+    <div class="kkaart__img"><img src="{{ p.foto }}" alt="{{ p.naam }}" width="240" height="240" loading="lazy" decoding="async"></div>
+    <p class="kkaart__naam">{{ p.naam }}</p>
+    <p class="t-small muted">{{ p.regel }}</p>
+    <a class="btn btn--secondary" href="{{ p.path | shop(p.campagne, 'kolomkaart-' ~ k.id) }}" rel="sponsored noopener">Bekijk bij Gloeilampgoedkoop</a>
+    {%- endif %}
+    {%- if p.cat %}<a class="kkaart__cat" href="{{ p.cat | shop(p.campagne, 'kolomkaart-cat-' ~ k.id) }}" rel="sponsored noopener">{{ ('Meer ' ~ p.label) if p.label else 'Meer in deze categorie' }}</a>{% endif %}
+  </div>
+  {%- elif not k %}
+  <a class="kkaart__cat" href="#toc-h">Terug naar boven</a>
+  {%- endif %}
+</div>
 {% endmacro %}

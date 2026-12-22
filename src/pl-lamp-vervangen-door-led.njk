@@ -34,16 +34,14 @@ verwant:
   - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "gang", line: "Gang en badkamer: wat zit er meestal?" }
 scripts: ["/js/kaart.js"]
 ---
-{%- from "macros.njk" import kaart, veilig %}
-<div class="art-split">
-  <div class="prose">
+{%- from "macros.njk" import kaart, veilig, kolomfoto %}
+<div class="prose">
     <h2 id="pinnen">Tel de pinnen</h2>
     <h3>2 pinnen</h3>
     <p>Een gewoon voorschakelapparaat; de starter zit in de voet van de lamp. De LED-PL past direct.</p>
     <h3 id="vier-pinnen">4 pinnen</h3>
     <p>Een elektronisch voorschakelapparaat of een losse starter. Kijk of de LED daarop werkt voordat je hem bestelt.</p>
-  </div>
-  <div class="art-split__img">{% foto "pl-c", "Een PL-C insteeklamp met twee pinnen, van dichtbij", { sizes: "(min-width: 1024px) 460px, 100vw", widths: [960, 1600], w: 1856, h: 2304 } %}</div>
+  {{ kolomfoto("pl-c", "Een PL-C insteeklamp met twee pinnen, van dichtbij", "Een PL-C insteeklamp van dichtbij: de pinnen zitten in de voet.") }}
 </div>
 
 <div class="prose">
