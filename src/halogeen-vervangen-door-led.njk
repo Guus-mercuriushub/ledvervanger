@@ -2,7 +2,10 @@
 layout: article.njk
 permalink: /halogeen-vervangen-door-led/
 cluster: halogeen
-title: "Halogeen vervangen door LED: GU10, GU5.3 en de 12V-trafo | Ledvervanger"
+paginatype: hub
+keyword: "halogeen vervangen door led"
+updated: "2026-12-22"
+title: "Halogeen vervangen door LED: GU10 en GU5.3 | Ledvervanger"
 description: "Vervang je halogeenspots door LED: herken GU10 en GU5.3, zie of je 12V-trafo met LED werkt en of je kunt dimmen. Met de besparing per jaar in euro's."
 h1: "Halogeenspot vervangen door LED"
 lead: "Een halogeenspot van 50 W wordt een LED-spot van een paar watt. Bij GU10 is het draaien en klaar. Bij 12 V let je op de trafo."
@@ -19,18 +22,22 @@ steps:
   - t: "Zoek de trafo"
     p: "Meestal ligt hij boven het plafond, naast de spot."
   - t: "Lees het etiket"
-    p: "Staat er LED op, of een minimum van 0 W? Dan past een LED-spot direct."
+    p: "Schrijf merk, type en bereik in watt op. Dat bereik geldt voor halogeen, niet voor LED."
   - t: "Tel het verbruik op"
-    p: "Staat er een minimum, tel dan het verbruik op van alle LED-spots op die trafo."
-  - t: "Onder het minimum: een LED-driver"
-    p: "Kom je onder het minimum, dan heb je een LED-driver nodig. Laat die aansluiten door een installateur."
+    p: "Tel het verbruik op van alle LED-spots op die trafo. Vier spots van 3 W zijn 12 W."
+  - t: "Zoek de trafo op bij de lampfabrikant"
+    p: "Staat de trafo in de lijst met jouw aantal watts, dan past het. Past het niet, laat dan een LED-driver plaatsen door een installateur."
 faq:
   - v: "Waarom flikkert mijn LED-spot?"
-    a: "Bij 12 V meestal door de trafo, die te weinig belasting krijgt. Bij 230 V vaak door een dimmer die niet voor LED is. Kijk bij <a href=\"#trafo\">de trafo</a>."
+    a: "Bij 12 V vaak door een trafo die niet bij de LED-spot past. Bij 230 V vaak door een dimmer die niet voor LED is. Kijk bij <a href=\"#trafo\">de trafo</a>."
   - v: "Wordt een LED-spot ook heet?"
     a: "Hij wordt warm, niet heet. Een halogeenspot van 50 W wordt zo heet dat je je eraan brandt."
   - v: "Kan ik toch halogeen blijven gebruiken?"
     a: "Ja, bijvoorbeeld bij een oude dimmer. Gloeilampgoedkoop verkoopt ook halogeenspots."
+bronnen:
+  - { label: "RVO: vervang TL8-buizen door ledbuizen", href: "https://www.rvo.nl/energiemaatregelen/gf2", wat: "halogeenlampen per lamptype uitgefaseerd vanaf 2016; bestaande voorraden mogen nog verkocht worden" }
+  - { label: "RVO: vervang spots met halogeenlampen door ledspots", href: "https://www.rvo.nl/energiemaatregelen/gf10", wat: "een ledspot geeft evenveel licht met minder vermogen en minder warmte" }
+  - { label: "Signify: compatibiliteitslijst trafo's en LED-lampen, oktober 2025", href: "https://www.assets.signify.com/is/content/PhilipsLighting/Assets/philips-lighting/united-kingdom/20250912-eu-led-lamp-low-voltage-dimmer-compatability-list.pdf", wat: "per geteste trafo het bereik voor halogeen en het bereik voor Philips LED-lampen; een aanbeveling, geen garantie" }
 verwant:
   - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "badkamer", line: "Spots in keuken en badkamer" }
   - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
@@ -50,7 +57,7 @@ scripts: ["/js/kaart.js"]
 
 <div class="prose">
   <h2 id="trafo">De 12V-trafo</h2>
-  <p>Oude elektronische halogeentrafo's hebben vaak een minimale belasting, bijvoorbeeld 20 W. Een LED-spot verbruikt minder. Dan regelt de trafo niet goed en flikkert de spot, of hij gaat uit en aan.</p>
+  <p>Op een halogeentrafo staat een bereik in watt, bijvoorbeeld 20 tot 70 W. Dat geldt voor halogeen. Voor LED is het bereik lager: Signify noteert bij trafo's van 20 tot 70 W een bereik van 4 tot 14 W aan Philips LED-lampen. Past de combinatie niet, dan kan de spot flikkeren. Alle bereiken staan bij <a href="/led-trafo/">LED trafo</a>.</p>
   <ol class="stappen">
     {%- for s in steps %}<li><h3>{{ s.t }}</h3><p>{{ s.p }}</p></li>{% endfor %}
   </ol>
