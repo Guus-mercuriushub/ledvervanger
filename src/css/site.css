@@ -775,19 +775,21 @@ main > .hero.hero--wijzer { height: auto; min-height: 0; padding-bottom: var(--s
   .rekenaar__keus { box-shadow: inset 0 0 0 1px var(--p-ink); }
 }
 
-/* ---- Rechterkolom per hoofdstuk: foto of kolomkaart (besluit Guus, 22 december 2026) ----
-   Tekst blijft 720 px. Vanaf 1160 px staat rechts per hoofdstuk een foto of de kolomkaart, sticky binnen dat hoofdstuk. */
+/* ---- Rechterkolom: foto per hoofdstuk of één meescrollende kolomkaart (besluit Guus, 22 december 2026) ----
+   Tekst blijft 720 px. Vanaf 1160 px plakt rechts één kaart per segment (.kapgroep); een hoofdstuk met foto (.kap--foto)
+   breekt het segment, zodat de foto de kaart omhoog duwt. */
 .kap { display: grid; grid-template-columns: minmax(0, 1fr); }
-.kap__kop > .prose, .kap__tekst > .prose { max-width: 720px; }
+.kap__kop > .prose, .kap__tekst > .prose, .kap__slot > .prose { max-width: 720px; }
 .kap__tekst > .prose:first-child > :first-child { margin-top: var(--s-5); }
-.kap .faq { max-width: 720px; }
-.kap .agentdata { max-width: none; }
+.kap .faq, .kap__slot .faq { max-width: 720px; }
+.kap__slot .agentdata { max-width: none; }
 .kap-foto { margin: 0; }
 .kap-foto__img { aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
 .kap-foto__img img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
 .kap-foto figcaption { margin-top: var(--s-3); }
-.kap__rechts:not([data-kolomkaart]) { margin-top: var(--s-5); }
-.kap__rechts[data-kolomkaart] { display: none; }
+.kap__rechts { margin-top: var(--s-5); }
+.kapgroep__rechts { display: none; }
+.kapgroep__tekst { min-width: 0; }
 .kkaart { display: grid; gap: var(--s-5); align-content: start; }
 .kkaart__kop { margin: 0; font-size: 14px; font-weight: 500; color: var(--muted); }
 .kkaart__toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: kk; }
@@ -797,6 +799,10 @@ main > .hero.hero--wijzer { height: auto; min-height: 0; padding-bottom: var(--s
 .kkaart__toc a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .kkaart__toc li.is-nu { border-left: 3px solid var(--accent-text); padding-left: 11px; }
 .kkaart__toc li.is-nu a { color: var(--ink); font-weight: 600; }
+/* alle producten van het segment in één cel: de kaart houdt zijn hoogte als het product wisselt */
+.kkaart__wissel { display: grid; align-items: start; }
+.kkaart__wissel > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s 200ms; }
+.kkaart__wissel > .is-on { opacity: 1; visibility: visible; transition: opacity 200ms ease; }
 .kkaart__prod { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-lg); background: var(--surface); }
 .kkaart__img { aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--p-paper); }
 .kkaart__img img { width: 100%; height: 100%; object-fit: contain; padding: 4%; }
@@ -806,11 +812,19 @@ main > .hero.hero--wijzer { height: auto; min-height: 0; padding-bottom: var(--s
 .kkaart__cat { font-size: 14px; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
 .kkaart__cat:hover { text-decoration-color: currentColor; }
 @media (min-width: 1160px) {
-  .kap { grid-template-columns: minmax(0, 720px) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "kop rechts" "tekst rechts"; column-gap: var(--s-8); }
-  .kap__kop { grid-area: kop; }
-  .kap__tekst { grid-area: tekst; }
-  .kap__rechts, .kap__rechts:not([data-kolomkaart]), .kap__rechts[data-kolomkaart] { display: block; grid-area: rechts; margin-top: 0; padding-top: var(--s-9); max-width: 480px; }
+  .kap--foto, .kapgroep { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 1fr); column-gap: var(--s-8); }
+  .kap--foto { grid-template-rows: auto 1fr; grid-template-areas: "kop rechts" "tekst rechts"; }
+  .kap--foto > .kap__kop { grid-area: kop; }
+  .kap--foto > .kap__tekst { grid-area: tekst; }
+  .kap--foto > .kap__rechts { grid-area: rechts; margin-top: 0; }
+  .kap--foto > .kap__rechts, .kapgroep__rechts { display: block; padding-top: var(--s-9); max-width: 480px; }
   .kap__plak { position: sticky; top: calc(var(--nav) + var(--s-5)); }
   .kkaart { max-width: 320px; }
 }
-@media (prefers-reduced-motion: reduce) { .kap__plak { position: static; } }
+/* laag scherm (laptop): kaart zonder productfoto, zodat de knop in beeld blijft */
+@media (min-width: 1160px) and (max-height: 840px) {
+  .kkaart { gap: var(--s-4); }
+  .kkaart__toc a { padding: 5px 0; }
+  .kkaart__img { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .kkaart__wissel > *, .kkaart__wissel > .is-on { transition: none; } }

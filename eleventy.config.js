@@ -83,7 +83,23 @@ export default function (cfg) {
       const s = k.set && kaarten && kaarten.sets && kaarten.sets[k.set];
       if (s) k.product = { ...(s.items[0] || {}), cat: s.cat, campagne: camp || "gids", label };
     }
-    return { pre, kapitels };
+    // Rechterkolom in segmenten: opeenvolgende hoofdstukken zonder foto delen één kolomkaart, een foto breekt het segment.
+    // Vragen en bronnen (slot) horen bij het laatste segment; eindigt de gids met een foto, dan krijgen ze een eigen segment.
+    const segmenten = [];
+    for (const k of kapitels) {
+      const vorig = segmenten[segmenten.length - 1];
+      if (k.foto) segmenten.push({ foto: true, kapitels: [k] });
+      else if (vorig && !vorig.foto) vorig.kapitels.push(k);
+      else segmenten.push({ kapitels: [k] });
+    }
+    if (!segmenten.length || segmenten[segmenten.length - 1].foto) segmenten.push({ kapitels: [] });
+    segmenten[segmenten.length - 1].slot = true;
+    // Eén productblok per situatie in het segment; de kaart wisselt ertussen (src/js/kolomkaart.js)
+    for (const s of segmenten) {
+      s.producten = [];
+      for (const k of s.kapitels) if (k.product && !s.producten.some((p) => p.set === k.set)) s.producten.push({ ...k.product, set: k.set, kapId: k.id });
+    }
+    return { pre, kapitels, segmenten };
   });
   // "In dit artikel": de H2's uit de inhoud, in volgorde
   cfg.addFilter("toc", (html) => [...String(html).matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], tekst: kaal(m[2]) })));

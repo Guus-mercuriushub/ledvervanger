@@ -125,31 +125,33 @@
 </figure>
 {% endmacro %}
 
-{#- Kolomkaart in de rechterkolom: inhoud met het huidige hoofdstuk gemarkeerd en een product dat bij het hoofdstuk past.
-    k is het hoofdstuk (null bij vragen en bronnen: dan alleen "Terug naar boven"). -#}
-{% macro kolomkaart(k, kapitels, nr, faq, termen) %}
+{#- Kolomkaart in de rechterkolom: één kaart per segment (hoofdstukken tussen twee foto's). Zonder JavaScript toont hij de stand
+    van het eerste hoofdstuk; src/js/kolomkaart.js wisselt markering en product mee met het scrollen.
+    seg.producten: één blok per situatie, gestapeld in dezelfde cel zodat de hoogte gelijk blijft. -#}
+{% macro kolomkaart(seg, kapitels, faq) %}
+{%- set nu = seg.kapitels[0].id if seg.kapitels.length else ('vragen' if faq else 'bronnen-h') %}
 <div class="kap__plak kkaart">
   <p class="kkaart__kop">In dit artikel</p>
   <ol class="kkaart__toc">
     {%- for h in kapitels %}
-    <li{% if k and h.id == k.id %} class="is-nu"{% elif k and loop.index < nr %} class="is-klaar"{% elif not k %} class="is-klaar"{% endif %}><a href="#{{ h.id }}"{% if k and h.id == k.id %} aria-current="location"{% endif %}>{{ h.tekst }}</a></li>
+    <li{% if h.id == nu %} class="is-nu"{% endif %}><a href="#{{ h.id }}"{% if h.id == nu %} aria-current="location"{% endif %}>{{ h.tekst }}</a></li>
     {%- endfor %}
-    {%- if faq %}<li class="is-klaar"><a href="#vragen">Vragen</a></li>{% endif %}
-    <li class="is-klaar"><a href="#bronnen-h">Bronnen en methode</a></li>
+    {%- if faq %}<li{% if nu == 'vragen' %} class="is-nu"{% endif %}><a href="#vragen"{% if nu == 'vragen' %} aria-current="location"{% endif %}>Vragen</a></li>{% endif %}
+    <li{% if nu == 'bronnen-h' %} class="is-nu"{% endif %}><a href="#bronnen-h"{% if nu == 'bronnen-h' %} aria-current="location"{% endif %}>Bronnen en methode</a></li>
   </ol>
-  {%- if k and k.product %}
-  {%- set p = k.product %}
-  <div class="kkaart__prod">
-    {%- if p.naam %}
-    <div class="kkaart__img"><img src="{{ p.foto }}" alt="{{ p.naam }}" width="240" height="240" loading="lazy" decoding="async"></div>
-    <p class="kkaart__naam">{{ p.naam }}</p>
-    <p class="t-small muted">{{ p.regel }}</p>
-    <a class="btn btn--secondary" href="{{ p.path | shop(p.campagne, 'kolomkaart-' ~ k.id) }}" rel="sponsored noopener">Bekijk bij Gloeilampgoedkoop</a>
-    {%- endif %}
-    {%- if p.cat %}<a class="kkaart__cat" href="{{ p.cat | shop(p.campagne, 'kolomkaart-cat-' ~ k.id) }}" rel="sponsored noopener">{{ ('Meer ' ~ p.label) if p.label else 'Meer in deze categorie' }}</a>{% endif %}
+  <div class="kkaart__wissel">
+    {%- for p in seg.producten %}
+    <div class="kkaart__prod{% if loop.first and seg.kapitels[0].product %} is-on{% endif %}" data-kk="{{ p.set }}">
+      {%- if p.naam %}
+      <div class="kkaart__img"><img src="{{ p.foto }}" alt="{{ p.naam }}" width="240" height="240" loading="lazy" decoding="async"></div>
+      <p class="kkaart__naam">{{ p.naam }}</p>
+      <p class="t-small muted">{{ p.regel }}</p>
+      <a class="btn btn--secondary" href="{{ p.path | shop(p.campagne, 'kolomkaart-' ~ p.kapId) }}" rel="sponsored noopener">Bekijk bij Gloeilampgoedkoop</a>
+      {%- endif %}
+      {%- if p.cat %}<a class="kkaart__cat" href="{{ p.cat | shop(p.campagne, 'kolomkaart-cat-' ~ p.kapId) }}" rel="sponsored noopener">{{ ('Meer ' ~ p.label) if p.label else 'Meer in deze categorie' }}</a>{% endif %}
+    </div>
+    {%- endfor %}
+    {%- if seg.slot %}<div class="kkaart__slot{% if not seg.kapitels.length %} is-on{% endif %}" data-kk="slot"><a class="kkaart__cat" href="#toc-h">Terug naar boven</a></div>{% endif %}
   </div>
-  {%- elif not k %}
-  <a class="kkaart__cat" href="#toc-h">Terug naar boven</a>
-  {%- endif %}
 </div>
 {% endmacro %}
