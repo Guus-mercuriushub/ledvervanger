@@ -26,6 +26,7 @@ const BRON = {
   kwik: { label: "Antwoord van de minister op Kamervragen (2019)", href: "https://zoek.officielebekendmakingen.nl/ah-tk-20182019-2991.pdf" },
   signifyPl: { label: "Signify: vervangers voor PL-lampen (CFL-ni), 2023", href: "https://www.assets.signify.com/is/content/Signify/Assets/signify/netherlands/20230425-nl-cfl-ni-replacement-2023.pdf" },
   signifyVoorraad: { label: "Signify: het einde van de fluorescentielamp in 2023 (Duits, pdf)", href: "https://www.assets.signify.com/is/content/Signify/Assets/signify/germany/20221205-sf-3-pager-legislation-de.pdf" },
+  signifyTrafo: { label: "Signify: compatibiliteitslijst trafo's en LED-lampen, oktober 2025 (Engels, pdf)", href: "https://www.assets.signify.com/is/content/PhilipsLighting/Assets/philips-lighting/united-kingdom/20250912-eu-led-lamp-low-voltage-dimmer-compatability-list.pdf" },
   glg: { label: "Productgegevens Gloeilampgoedkoop", href: "https://gloeilampgoedkoop.nl/" }
 };
 
@@ -136,9 +137,9 @@ const lijst = [
     gegevens: [{ p: "Soorten", w: "conventioneel (spoel, met starter) en elektronisch (HF, zonder starter)", bron: "rvoT5" }],
     verwant: ["starter", "t5", "2g11"] },
   { slug: "trafo", term: "Trafo", cat: "onderdelen", alias: ["trafo", "trafo's", "transformator"],
-    kort: "Een trafo zet 230 V om naar 12 V voor spots met een GU5.3-voet. Een halogeentrafo heeft een minimale belasting, die een LED-spot soms niet haalt.",
-    uitleg: ["Haalt de LED-spot de minimale belasting niet, dan kan hij flikkeren. Tel het wattage van alle spots op de trafo op en vergelijk het met het bereik op het etiket.", "Kies bij een 12V-trafo een LED-spot voor 12 V, niet voor 24 V."],
-    gegevens: [{ p: "Uitgangsspanning bij GU5.3", w: "12 V", bron: null }, { p: "Minimale belasting halogeentrafo (voorbeeld)", w: "20 W", bron: null }],
+    kort: "Een trafo zet 230 V om naar 12 V voor spots met een GU5.3-voet. Het wattbereik op een halogeentrafo geldt voor halogeen; voor LED is het bereik lager.",
+    uitleg: ["Past de trafo niet bij de LED-spot, dan kan de spot flikkeren. Tel het wattage van alle spots op de trafo op en zoek de trafo op in de lijst van de lampfabrikant.", "Kies bij een 12V-trafo een LED-spot voor 12 V, niet voor 24 V."],
+    gegevens: [{ p: "Uitgangsspanning bij GU5.3", w: "12 V", bron: null }, { p: "LED-bereik van geteste trafo's van 20 tot 70 W", w: "4 tot 14 W (Philips LED-lampen)", bron: "signifyTrafo" }],
     zie: "/gu5-3-led/", verwant: ["gu53", "halogeenspot", "dimmer"] },
   { slug: "dimmer", term: "Dimmer", cat: "onderdelen", alias: ["dimmer", "dimmers", "dimbaar", "dimbare"],
     kort: "Een LED dim je alleen als de lamp dimbaar is én de dimmer geschikt is voor LED. Een oude gloeilampdimmer kan een LED laten flikkeren of zoemen.",
