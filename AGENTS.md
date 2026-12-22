@@ -88,10 +88,21 @@ Guus antwoordt in een chat met Claude of door `status` en `antwoord` in `besliss
 6. **Structuur.** Plat URL-pad, `layout: article.njk`, front matter met `cluster`, `paginatype`, `keyword`, `updated`, `crumbs` (Home › Vervangen › Hub › Artikel), `kort`, en waar van toepassing `faq`, `steps`, `bronnen`, `verwant` en `gegevens` (controleerbare kenmerken voor de agentdata: `- { p: "Diameter", w: "26 mm", bron: { label, href } }`). Elke H2 in de tekst komt vanzelf in "In dit artikel"; houd het op 2 tot 5 H2's die elk één deelvraag beantwoorden. Elk artikel linkt in de lopende tekst naar zijn hub, naar 2 tot 4 zusterartikelen en naar minstens één GLG-categorie via het `shop`-filter. Nieuw artikel? Zet het in `src/_data/clusters.js` en in `src/llms.njk`. Een nieuwe vakterm hoort in de kennisbank (`src/_data/begrippen.js`).
 7. **Slugs blijven.** Een gepubliceerde URL wijzig of verwijder je niet (zie "Wat Guus beslist"); moet het toch, dan met een 301 in `vercel.json` en een regel in het wijzigingslog.
 8. **Niets aan de GLG-backend. Geen Over ons-pagina en geen GLG-verwijzing in de footer** (besluit Guus, december 2026).
-9. **Tempo en budget uit `instellingen`.** Standaard: per nacht hoogstens 4 nieuwe pagina's (besluit Guus, 21 december 2026) en 5 wijzigingen aan bestaande pagina's (begrippen in `begrippen.js` en woorden in `linkkaart.js` tellen niet mee), per URL hoogstens één wijzigingsronde per 28 dagen (**opgeschort in de beginfase**, besluit Guus 21 december 2026: een pagina mag vaker worden gewijzigd tot Guus dit intrekt; de evaluatie na 28 dagen begint dan bij de laatste wijziging), 3.000 Ahrefs-units per nacht voor alle teams samen.
+9. **Tempo en budget uit `instellingen`.** Standaard: per nacht hoogstens 4 nieuwe pagina's (besluit Guus, 21 december 2026) en 5 wijzigingen aan bestaande pagina's (tijdelijk hoger: zie "Ruime modus") (begrippen in `begrippen.js` en woorden in `linkkaart.js` tellen niet mee), per URL hoogstens één wijzigingsronde per 28 dagen (**opgeschort in de beginfase**, besluit Guus 21 december 2026: een pagina mag vaker worden gewijzigd tot Guus dit intrekt; de evaluatie na 28 dagen begint dan bij de laatste wijziging), 3.000 Ahrefs-units per nacht voor alle teams samen.
 10. **Werktijd.** Alleen tussen 19:00 en 05:00. Rond om 04:45 af, ook als het werk niet klaar is.
     **Uitzondering handmatige run:** staat in de opdracht (extra bericht bij de start) dat het een handmatige run van Guus is, dan geldt het venster niet: voer je opdracht dan volledig uit en rond af binnen 60 minuten. Zonder zo'n bericht blijft het venster hard. Weekdagroosters volgen dan de weekdag die in dat bericht staat; staat er geen, kies dan de dag met de meeste openstaande taken.
 11. **Alleen review mergt naar `main`** (uitzondering: `docs/` en `labs/`, en het content-team bij groene controles).
+
+## Ruime modus (tot en met 3 januari 2027)
+
+Besluit Guus, 22 december 2026: er is tijdelijk meer Claude-gebruik beschikbaar. Staat `instellingen.ruime_modus_tot` op een datum vandaag of later, dan geldt:
+
+1. **Meer per nacht.** De limieten in `instellingen` zijn verhoogd (8 nieuwe pagina's, 15 wijzigingen, 50 nieuwe keywords per SEO-run). Haal ze waar de keywordmap en de taken het toelaten.
+2. **Meer taken per run.** Is je eerste taak klaar en is het nog voor 04:45, pak dan de volgende eigen taak (of verbetering uit `backlog` in je eigen rol), tot je wachtrij leeg is. Dat geldt ook voor development ("één onderdeel tegelijk" betekent: één tegelijk afmaken, daarna het volgende), design-lab (hoogstens 2 prototypes) en ontwikkeling (hoogstens 5 verbeterpunten).
+3. **Grondiger in plaats van zuinig.** De regels onder "Zuinig werken" over lezen, toolcalls en screenshots gelden niet streng: lees wat de kwaliteit verbetert, open meer bronnen, maak extra screenshots. Kwaliteit gaat voor snelheid.
+4. **Wat niet verandert:** de harde regels (keywordmap, clustervolgorde, bronnen, schrijfregels, geen dunne pagina's), wat Guus beslist, de controles, review als poort naar `main`, de werktijd, en de budgetten die geld kosten: Ahrefs-units en AI-beeldcredits.
+
+Na `ruime_modus_tot` gelden de gewone limieten weer; de teamleider zet ze op 4 januari terug.
 
 ## Zuinig werken
 
