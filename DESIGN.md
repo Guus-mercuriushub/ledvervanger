@@ -37,6 +37,8 @@ Een abstracte bliksem uit twee schuine, afgeronde parallellogrammen: de bovenste
 - Ritme: nacht bovenin (nav en hero), witte secties, één nachtband met het limoen woord (de besparingszin), nacht in de afsluiting.
 - Navigatie: kaartenmenu onder "Vervangen". Afsluiting: foto-slot met kolommen eronder.
 
+- Kop van een gids: kruimelpad, H1, lead en "Bijgewerkt op" over de volle breedte; daaronder op desktop twee kolommen (links het korte antwoord met "In dit artikel" in twee kolommen, rechts de foto even hoog, uitsnede via `heroPos`). Mobiel: kort antwoord, foto, In dit artikel. Zonder foto staat alles over de volle breedte (besluit Guus, 21 december 2026).
+
 ## Beeld
 - Foto's: ultrarealistisch, warm licht, echte handen en echte armaturen. Geen illustraties of iconen als decor.
 - Echte foto's gaan voor. AI-beeld is toegestaan waar een echte foto ontbreekt, binnen het weekbudget in `instellingen`; op AI-sfeerbeelden geen onnodige personen, geen tekst of logo's in beeld, en nooit een AI-beeld als productfoto.

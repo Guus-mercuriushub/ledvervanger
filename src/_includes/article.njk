@@ -16,23 +16,26 @@ ogType: article
     <p class="t-lead">{{ lead }}</p>
     <p class="art-meta">Bijgewerkt op <time datetime="{{ updated or site.updated }}">{{ (updated or site.updated) | datumNL }}</time> door de redactie van Ledvervanger, een initiatief van Gloeilampgoedkoop.</p>
   </header>
-  {%- if heroFoto %}
-  <div class="art-hero" style="--pos: {{ heroPos or '50% 50%' }}">{% foto heroFoto, heroAlt, { eager: true, sizes: "(min-width: 1440px) 1280px, 100vw" } %}</div>
-  {%- endif %}
+  <div class="art-top{% if heroFoto %} art-top--foto{% endif %}">
   {%- if kort %}
   <section class="kort" aria-label="Kort antwoord">
     {%- for k in kort %}<p>{{ k | safe }}</p>{% endfor %}
   </section>
   {%- endif %}
+  {%- if heroFoto %}
+  <div class="art-hero" style="--pos: {{ heroPos or '50% 50%' }}">{% foto heroFoto, heroAlt, { eager: true, sizes: "(min-width: 1440px) 1280px, 100vw" } %}</div>
+  {%- endif %}
   <nav class="toc" aria-labelledby="toc-h" data-nolink>
     <h2 id="toc-h" class="toc__kop">In dit artikel</h2>
-    <ol>
+    {%- set tocN = inhoud.length + (1 if faq else 0) + 1 + (1 if termen.length else 0) %}
+    <ol style="--toc-rijen: {{ ((tocN + 1) / 2) | round(0, "floor") }}">
       {%- for h in inhoud %}<li><a href="#{{ h.id }}">{{ h.tekst }}</a></li>{% endfor %}
       {%- if faq %}<li><a href="#vragen">Vragen</a></li>{% endif %}
       <li><a href="#bronnen-h">Bronnen en methode</a></li>
       {%- if termen.length %}<li><a href="#begrippen-h">Begrippen</a></li>{% endif %}
     </ol>
   </nav>
+  </div>
 
   {{ body | safe }}
 
