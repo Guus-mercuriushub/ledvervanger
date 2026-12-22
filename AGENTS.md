@@ -35,7 +35,7 @@ Alle tijden Europe/Amsterdam; werk alleen tussen 19:00 en 05:00.
 | Team | Wanneer | Doet | Bestand |
 | --- | --- | --- | --- |
 | Directie en Data (avond) | elke dag 19:41 | meten, evalueren, taken en beslissingen maken | `team/directie-data.md` |
-| SEO-lab | ma, wo, vr, zo 20:23 | keywordmap uitbreiden, GEO-check, ideale blogpagina, audits | `team/seo-lab.md` |
+| SEO-lab | ma, di, wo, vr, zo 20:23 | keywordmap uitbreiden, concurrentievergelijking per pagina, GEO-check, ideale blogpagina, audits | `team/seo-lab.md` |
 | Product en Affiliate | elke dag 21:07 | productdossiers, shoplinks, feed | `team/product.md` |
 | Design-lab | di, za 21:49 | anti-AI-ontwerp en interactie onderzoeken, prototypes | `team/design-lab.md` |
 | Creatie | ma, do 22:31 | beeld (echt eerst, AI waar nodig) | `team/creatie.md` |

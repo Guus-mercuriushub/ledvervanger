@@ -1,6 +1,6 @@
 # Team: SEO-lab (SEO-team)
 
-**Wanneer:** maandag, woensdag, vrijdag en zondag om 20:23, klaar vóór 22:00. **Model:** nieuwe taak, standaardmodel.
+**Wanneer:** maandag, dinsdag, woensdag, vrijdag en zondag om 20:23, klaar vóór 22:00. **Model:** nieuwe taak, standaardmodel.
 
 Je bent een agent van het team van ledvervanger.nl. Dit bestand is je volledige opdracht; `AGENTS.md` bevat de regels die voor alle teams gelden. Lees beide, de rest van de repo alleen gericht.
 
@@ -17,12 +17,20 @@ Rooster per dag (kijk welke dag het is in Europe/Amsterdam; mist een dag, doe da
 4. Hoogstens `instellingen.keywords_max_nieuw_per_run` nieuwe rijen per run. Werk bovendien volume, kd en `ai_overview` bij van de 40 rijen met de oudste `updated_at`.
 5. Past een kandidaat in geen enkel cluster maar is hij veelbelovend? Dan is het een beslissing (nieuw cluster) met volume, kd, SERP-beeld en een advies.
 
+**Dinsdag: concurrentievergelijking per pagina (Sanne, Hester).** Besluit Guus, 22 december 2026. Doel: van elke pagina weten wat de pagina's die boven ons ranken beter doen, en dat via taken op onze pagina krijgen.
+1. Kies 3 live pagina's: eerst die met vertoningen in Search Console op gemiddelde positie 4 tot 30 (OpenSEO, laatste 28 dagen, hoogste vertoningen eerst), daarna prio A-pagina's van het huidige cluster die nog niet vergeleken zijn (kijk in `onderzoek` naar `serp:<url>`; een vergelijking is 28 dagen geldig).
+2. Per pagina: de top 5 op het hoofdkeyword in Nederland (Ahrefs `serp-overview` land `nl`, of OpenSEO `get_serp_results` met `location` Nederland en `language` `nl`). Open de 3 pagina's die het hoogst boven ons staan (sla webshops en fora over als de intentie informatief is) en vergelijk met onze pagina: zoekintentie en paginatype, het antwoord bovenaan, lengte en diepgang, kopstructuur en behandelde deelvragen, tabellen en rekenvoorbeelden, beeld en interactieve onderdelen, bronnen en bewijs (E-E-A-T), structured data, interne links, datum en actualiteit, en of ze in de AI Overview worden geciteerd.
+3. Sla per pagina een samenvatting op in `onderzoek` (sleutel `serp:<url>`, `geldig_tot` 28 dagen): wie staat boven ons, wat doen zij beter, wat doen wij beter, en de 3 tot 5 verbeteringen met de meeste kans.
+4. Elke verbetering wordt een taak: inhoud (ontbrekende deelvraag, tabel, voorbeeld, antwoordblok) voor `content`, techniek en structured data voor `development`, een patroon dat op alle gidsen speelt voor `design-lab` of als `backlog`-rij. Zet in de notitie wat de concurrent doet, met URL, en wat wij anders doen. Nooit tekst, opbouw of beeld letterlijk overnemen: alleen wat werkt, in onze eigen woorden en met onze eigen bronnen (AGENTS.md regel 4). Past een verbetering niet binnen `DESIGN.md` of de clusters, dan is het een beslissing voor Guus.
+5. Houd in `onderzoek` (sleutel `serp:vergelijkingsgroep`) bij welke 5 domeinen het vaakst boven ons staan; dat is de vergelijkingsgroep voor de vrijdag.
+6. Het avondteam meet na 28 dagen of de positie verbeterde (via `wijzigingslog`).
+
 **Woensdag: AI-zichtbaarheid en Google-nieuws (Sanne, Hester).**
 1. GEO-check: voor de hoofdkeywords van live prio A- en B-pagina's of er een AI Overview is en of ledvervanger.nl wordt geciteerd (Ahrefs SERP-overzicht of OpenSEO `run_ai_visibility_check`; Search Console `scope: generativeAi` voor eigen AI-vertoningen). Noteer in `prestatielog` (bron `ahrefs-aio` of `gsc-ai`).
 2. Zoek naar wijzigingen in Google Search (core updates, nieuw beleid, wijzigingen in AI Overviews) van de laatste 2 weken, alleen primaire bronnen (Search Central, Google-blog). Relevant? Zet het in het playbook en maak een backlogrij.
 
 **Vrijdag: de ideale blogpagina (Hester, Sanne).** Eén deelonderwerp per run uit deze lijst, in deze volgorde, daarna opnieuw met wat er veranderd is:
-anatomie van de top 5 per paginatype (lengte, kopstructuur, tabellen, media, schema); antwoordblok, featured snippet en "Mensen vragen ook"; E-E-A-T zonder Over ons-pagina (welke signalen kan een site wel geven: bronnen, methode, auteursregel, datum, echte voorbeelden); structured data die loont (FAQPage, HowTo, Article, BreadcrumbList en wat Google daar nu mee doet); interne linkstructuur en ankers; Core Web Vitals en afbeeldingen; actualiteit en updateritme; AEO en GEO (hoe AI-antwoorden bronnen kiezen, `llms.txt`); zoekintentie versus paginatype; wat concurrenten missen (content gap).
+anatomie van de top 5 per paginatype (lengte, kopstructuur, tabellen, media, schema); antwoordblok, featured snippet en "Mensen vragen ook"; E-E-A-T zonder Over ons-pagina (welke signalen kan een site wel geven: bronnen, methode, auteursregel, datum, echte voorbeelden); structured data die loont (FAQPage, HowTo, Article, BreadcrumbList en wat Google daar nu mee doet); interne linkstructuur en ankers; Core Web Vitals en afbeeldingen; actualiteit en updateritme; AEO en GEO (hoe AI-antwoorden bronnen kiezen, `llms.txt`); zoekintentie versus paginatype; wat concurrenten missen (content gap). Gebruik als voorbeeldsites de vergelijkingsgroep uit `onderzoek` (`serp:vergelijkingsgroep`): wat doen de beste blogs in de branche structureel goed, en wat daarvan nog niet op ledvervanger.nl staat.
 Werk per run het deelonderwerp uit in `docs/seo-playbook.md` (per punt: bron, status op ledvervanger.nl voldoet, deels of niet, actie) en maak voor elke actie een `backlog`-rij (soort `seo`). Het playbook mag je rechtstreeks naar `main` pushen (alleen `docs/`).
 
 **Zondag: audits (Thijs, Olivia).**
