@@ -5,6 +5,7 @@ const menu = document.querySelector('[data-menu]');
 const scherm = document.querySelector('[data-zoekscherm]');
 const kop = document.querySelector('[data-kop]');
 const klein = matchMedia('(max-width: 899px)');
+const stil = matchMedia('(prefers-reduced-motion: reduce)');
 
 if (menu && scherm && kop) {
   const tg = kop.querySelector('[data-menu-tg]');
@@ -35,9 +36,53 @@ if (menu && scherm && kop) {
     tg.setAttribute('aria-expanded', String(!!open));
     tg.setAttribute('aria-label', open ? 'Sluiten' : 'Menu');
   }
+  // ---------------------------------------------------------------- uitrollen vanaf de muis
+  // Een scherm rolt uit vanaf de plek van de muis (x) naar beneden en opzij, en rolt daar ook weer in.
+  // Zonder x (typen in een zoekveld, telefoon) verschijnt het met een korte overgang; bij prefers-reduced-motion meteen.
+  const loopt = new Map();
+  let plek = null;
+  const rol = (el, x) => `inset(0px ${Math.max(0, el.clientWidth - x - 100)}px 100% ${Math.max(0, x - 100)}px round 0px 0px 24px 24px)`;
+  const VOL = 'inset(0px 0px 0% 0px round 0px 0px 0px 0px)';
+  function beweeg(el, van, naar, tijd, klaar) {
+    const oud = loopt.get(el);
+    // halverwege omkeren gaat verder vanaf de stand die op het scherm staat
+    if (oud && van.clipPath) { const nu = getComputedStyle(el).clipPath; if (nu !== 'none') van = { clipPath: nu }; }
+    oud?.cancel();
+    const a = el.animate([van, naar], { duration: tijd, easing: 'cubic-bezier(.35, .15, .15, 1)' });
+    loopt.set(el, a);
+    a.onfinish = () => { loopt.delete(el); klaar?.(); };
+  }
+  const netjes = (el) => { el.getAnimations().forEach((a) => { if (a !== loopt.get(el)) a.cancel(); }); el.style.display = ''; el.style.zIndex = ''; el.inert = false; };
+  function rolUit(el, x, vorig) {
+    netjes(el);
+    plek = klein.matches ? null : x;
+    if (stil.matches) return;
+    if (plek == null) { beweeg(el, { opacity: 0 }, { opacity: 1 }, 200); return; }
+    // van menu naar zoeken of terug: het vorige scherm blijft eronder staan tot het nieuwe vol is
+    if (vorig) { loopt.get(vorig)?.cancel(); loopt.delete(vorig); vorig.style.display = 'block'; vorig.inert = true; vorig.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }); el.style.zIndex = 56; }
+    beweeg(el, { clipPath: rol(el, plek) }, { clipPath: VOL }, 580, () => { netjes(el); if (vorig && open) netjes(vorig); });
+  }
+  function rolIn(el) {
+    const ander = el === menu ? scherm : menu;
+    loopt.get(ander)?.cancel(); loopt.delete(ander); netjes(ander);
+    if (stil.matches || plek == null || klein.matches) { loopt.get(el)?.cancel(); loopt.delete(el); netjes(el); return; }
+    el.style.display = 'block'; el.inert = true;
+    beweeg(el, { clipPath: VOL }, { clipPath: rol(el, plek) }, 280, () => netjes(el));
+  }
+
+  // ---------------------------------------------------------------- openen met de muis
+  // Even stilstaan op een kopje of op Zoeken is genoeg. Klikken zet het scherm vast; anders sluit het
+  // als de muis naar een leeg stuk van de balk gaat.
+  let viaMuis = false, onder = null, rust = null, wacht = 0;
+  const vergeet = () => { clearTimeout(wacht); wacht = 0; };
+  const midden = (b) => { const k = b.getBoundingClientRect(); return k.width ? k.left + k.width / 2 : null; };
+  const klikX = (e, b) => (e.detail && e.clientX ? e.clientX : midden(b));
+
   function sluit(focus = true) {
     if (!open) return;
-    const naar = terug; open = null; terug = null; stand();
+    vergeet(); rust = onder; viaMuis = false;
+    const el = open === 'menu' ? menu : scherm;
+    const naar = terug; open = null; terug = null; stand(); rolIn(el);
     if (focus && naar?.isConnected) naar.focus({ preventScroll: true });
   }
   // op een breed scherm is er altijd een lamp, voet of plek gekozen; op een telefoon begint alles dicht
@@ -54,12 +99,25 @@ if (menu && scherm && kop) {
     b.addEventListener('click', () => kies(klein.matches && li.classList.contains('aan') ? null : li, l));
   }
 
-  const toonMenu = (t) => { if (open !== 'menu') { terug = document.activeElement; zetEerste(); } if (t) menu.dataset.t = t; open = 'menu'; stand(); menu.scrollTop = 0; };
+  const toonMenu = (t, x = null) => {
+    const was = open;
+    vergeet();
+    if (!was) terug = document.activeElement;
+    if (was !== 'menu') zetEerste();
+    if (t) menu.dataset.t = t;
+    open = 'menu'; stand(); menu.scrollTop = 0;
+    if (was !== 'menu') rolUit(menu, x, was && scherm);
+  };
   knoppen.forEach((b) => b.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    if (open === 'menu' && kop.contains(b) && b.dataset.k === menu.dataset.t) { terug = b; sluit(); return; }
-    toonMenu(b.dataset.k);
+    if (open === 'menu' && kop.contains(b) && b.dataset.k === menu.dataset.t) {
+      // wie uit gewoonte klikt nadat het menu al openrolde, zet het vast in plaats van het te sluiten
+      if (viaMuis) { viaMuis = false; return; }
+      terug = b; sluit(); return;
+    }
+    viaMuis = false;
+    toonMenu(b.dataset.k, klikX(e, b));
   }));
   tg.addEventListener('click', (e) => { e.preventDefault(); if (open) sluit(); else toonMenu(klein.matches ? 'lamp' : null); });
 
@@ -75,8 +133,9 @@ if (menu && scherm && kop) {
   const laad = () => (zoeker ||= Promise.all([import('/js/zoeken/scherm.js'), fetch('/zoek-index.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })])
     .then(([m, index]) => m.startZoeken({ wortel: scherm, index, beeld }))
     .catch((e) => { zoeker = null; console.warn('zoeken', e); return null; }));
-  async function zoek(q) {
-    if (open !== 'zoek') { if (!open) terug = document.activeElement; open = 'zoek'; stand(); }
+  async function zoek(q, x = null) {
+    vergeet();
+    if (open !== 'zoek') { const was = open; if (!was) terug = document.activeElement; open = 'zoek'; stand(); rolUit(scherm, x, was && menu); }
     if (q !== undefined) veld.value = q;
     // de focus meteen, zodat het toetsenbord op een telefoon open blijft
     veld.focus({ preventScroll: true });
@@ -85,7 +144,8 @@ if (menu && scherm && kop) {
     if (!z) { scherm.querySelector('[data-begrepen]').textContent = 'Zoeken lukt nu niet. Kijk bij Lamp vervangen in het menu.'; return; }
     if (open === 'zoek') z.toon();
   }
-  zoekers.forEach((b) => b.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (open === 'zoek') sluit(); else zoek(); }));
+  zoekers.forEach((b) => b.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); 
+    if (open === 'zoek' && viaMuis) { viaMuis = false; veld.focus({ preventScroll: true }); } else if (open === 'zoek') sluit(); else { viaMuis = false; zoek(undefined, klikX(e, b)); } }));
   document.querySelectorAll('[data-zoekveld]').forEach((f) => {
     const i = f.querySelector('input');
     const door = () => { const v = i.value; i.value = ''; zoek(v); terug = i; };
@@ -93,6 +153,34 @@ if (menu && scherm && kop) {
     i.addEventListener('input', () => { if (i.value && !i.isComposing) door(); });
     f.addEventListener('submit', (e) => { e.preventDefault(); door(); });
   });
+
+  // ---------------------------------------------------------------- muis boven de balk
+  const haken = [...kopKnoppen, ...zoekers.filter((b) => kop.contains(b))];
+  const muis = (e) => e.pointerType === 'mouse' && !klein.matches && !e.buttons;
+  const magDicht = () => viaMuis && !(open === 'zoek' && veld.value);
+  for (const b of haken) {
+    const isZoek = zoekers.includes(b);
+    let x = 0;
+    // pointermove en niet pointerenter: een pagina die onder een stilstaande muis laadt, klapt zo niet vanzelf open
+    b.addEventListener('pointermove', (e) => {
+      if (!muis(e)) return;
+      x = e.clientX;
+      if (onder === b) return;
+      onder = b; vergeet();
+      if (rust === b || (isZoek ? open === 'zoek' : open === 'menu' && menu.dataset.t === b.dataset.k)) return;
+      // beelden en zoekindex alvast ophalen, dan staan ze er als het scherm uitrolt
+      if (isZoek) laad(); else menu.querySelectorAll(`.mn__pn--${b.dataset.k} img[loading]`).forEach((i) => { i.loading = 'eager'; });
+      if (open === 'zoek' && veld.value) return;
+      wacht = setTimeout(() => { if (!open) viaMuis = true; if (isZoek) zoek(undefined, x); else toonMenu(b.dataset.k, x); }, 110);
+    });
+    b.addEventListener('pointerleave', () => { if (onder === b) { onder = null; vergeet(); } if (rust === b) rust = null; });
+  }
+  kop.addEventListener('pointermove', (e) => {
+    if (!muis(e) || onder || wacht || !open || !magDicht() || tg.contains(e.target)) return;
+    wacht = setTimeout(() => { wacht = 0; if (open && magDicht()) sluit(false); }, 350);
+  });
+  for (const el of [menu, scherm]) el.addEventListener('pointerenter', vergeet);
+  tg.addEventListener('pointerenter', vergeet);
 
   // ---------------------------------------------------------------- sluiten
   for (const el of [menu, scherm]) el.addEventListener('click', (e) => { if (e.target.closest('a[href]') && !(e.metaKey || e.ctrlKey || e.shiftKey)) sluit(false); });
