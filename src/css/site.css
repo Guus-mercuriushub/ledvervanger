@@ -830,3 +830,12 @@ main > .hero.hero--wijzer { height: auto; min-height: 0; padding-bottom: var(--s
   .kkaart__img { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .kkaart__wissel > *, .kkaart__wissel > .is-on { transition: none; } }
+
+/* ---------------------------------------------------------------- melding na de uitschakellink van de meting (track.js) */
+.meetmelding {
+  position: fixed; z-index: 45; left: var(--gut); right: var(--gut); bottom: calc(var(--s-4) + var(--bar, 0px) + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); max-width: 560px;
+  padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: var(--bg); color: var(--ink);
+}
+.meetmelding p { margin: 0; font-size: var(--t-body); }
+.meetmelding .btn { flex: none; }
