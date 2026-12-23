@@ -1,0 +1,926 @@
+[
+ {
+  "q": "gu10 fitting",
+  "ok": [
+   "/gu10-fitting/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "tl buis vervangen door led",
+  "ok": [
+   "/tl-vervangen-door-led/",
+   "/tl-buis-vervangen/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "led starter",
+  "ok": [
+   "/led-starter/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "voorschakelapparaat",
+  "ok": [
+   "/voorschakelapparaat/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "kooldraadlamp",
+  "ok": [
+   "/kooldraadlamp/",
+   "/vintage-lamp/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "pl lamp vervangen",
+  "ok": [
+   "/pl-lamp-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "t8 of t5",
+  "ok": [
+   "/t8-of-t5/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "e27",
+  "ok": [
+   "/kennisbank/e27/",
+   "/fittingen/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "g9 led dimbaar",
+  "ok": [
+   "/g9-led/"
+  ],
+  "sit": "klein",
+  "soort": "precies"
+ },
+ {
+  "q": "led trafo 12v",
+  "ok": [
+   "/led-trafo/",
+   "/kennisbank/trafo/",
+   "/gu5-3-led/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "gloeilamp vervangen door led",
+  "ok": [
+   "/gloeilamp-vervangen-door-led/",
+   "/gloeilamp/",
+   "/led-filament-lamp/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "kleurtemperatuur",
+  "ok": [
+   "/kennisbank/kleurtemperatuur/",
+   "/kennisbank/lichtkleurcode/"
+  ],
+  "sit": null,
+  "soort": "precies"
+ },
+ {
+  "q": "klein lampje met 2 pinnetjes",
+  "ok": [
+   "/g4-led/",
+   "/halogeen-lampjes/",
+   "/fittingen/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "lampje met twee lusjes ipv pinnen",
+  "ok": [
+   "/g9-led/",
+   "/halogeen-lampjes/"
+  ],
+  "sit": "klein",
+  "soort": "omschrijving"
+ },
+ {
+  "q": "lange witte buis aan plafond garage",
+  "ok": [
+   "/tl-vervangen-door-led/",
+   "/per-plek-in-huis/#garage",
+   "/tl-buis-vervangen/",
+   "/led-tl-buis-maten/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "dun tl buisje onder keukenkastje",
+  "ok": [
+   "/t8-of-t5/",
+   "/per-plek-in-huis/#keuken",
+   "/led-tl-buis-maten/",
+   "/tl-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "lamp met plastic voet en 2 pinnen",
+  "ok": [
+   "/pl-lamp-vervangen-door-led/",
+   "/fittingen/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "spotje dat je moet indrukken en draaien",
+  "ok": [
+   "/gu10-fitting/",
+   "/gu10-led-kiezen/",
+   "/halogeen-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "spotje dat je er zo uit trekt 2 dunne pinnetjes",
+  "ok": [
+   "/gu5-3-led/",
+   "/halogeen-vervangen-door-led/",
+   "/fittingen/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "wit cilindertje naast de tl lamp",
+  "ok": [
+   "/led-starter/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "lamp met zichtbare draadjes erin goud glas",
+  "ok": [
+   "/vintage-lamp/",
+   "/kooldraadlamp/",
+   "/led-filament-lamp/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "lamp in de vorm van een vlammetje",
+  "ok": [
+   "/led-kaarslamp/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "staafje lamp met contact aan beide kanten",
+  "ok": [
+   "/halogeen-lampjes/",
+   "/kennisbank/r7s/",
+   "/fittingen/"
+  ],
+  "sit": "klein",
+  "soort": "omschrijving"
+ },
+ {
+  "q": "lamp met dikke schroefdraad",
+  "ok": [
+   "/kennisbank/e27/",
+   "/fittingen/",
+   "/gloeilamp/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "peertje met kleine schroefdraad",
+  "ok": [
+   "/kennisbank/e14/",
+   "/fittingen/",
+   "/led-kaarslamp/",
+   "/gloeilamp/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "lamp zonder schroefdraad met twee nokjes aan de zijkant",
+  "ok": [
+   "/kennisbank/b22d/",
+   "/fittingen/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "lange platte lamp 4 pinnen op een rij",
+  "ok": [
+   "/pl-lamp-vervangen-door-led/",
+   "/fittingen/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "zwaar blokje in de tl bak",
+  "ok": [
+   "/voorschakelapparaat/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "kastje boven plafond waar de spotjes op zitten",
+  "ok": [
+   "/led-trafo/",
+   "/gu5-3-led/",
+   "/kennisbank/trafo/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "dubbel gebogen buisje in plafondlamp",
+  "ok": [
+   "/pl-lamp-vervangen-door-led/",
+   "/per-plek-in-huis/#gang"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "ouderwets peertje",
+  "ok": [
+   "/gloeilamp/",
+   "/gloeilamp-vervangen-door-led/",
+   "/vintage-lamp/",
+   "/kooldraadlamp/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "zon lamp die eruitziet als een gloeilamp maar led is",
+  "ok": [
+   "/led-filament-lamp/",
+   "/gloeilamp-vervangen-door-led/",
+   "/vintage-lamp/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "ik weet niet welke lamp ik heb",
+  "ok": [
+   "/fittingen/",
+   "/vervangen/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "hoe heet het lampje uit een kroonluchter",
+  "ok": [
+   "/led-kaarslamp/",
+   "/kennisbank/e14/"
+  ],
+  "sit": null,
+  "soort": "omschrijving"
+ },
+ {
+  "q": "hallogeen spotjes",
+  "ok": [
+   "/halogeen-vervangen-door-led/",
+   "/halogeen/",
+   "/gu10-led-kiezen/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "tlbuis vervange",
+  "ok": [
+   "/tl-buis-vervangen/",
+   "/tl-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "gu 10 led kiesen",
+  "ok": [
+   "/gu10-led-kiezen/",
+   "/gu10-fitting/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "voorschakel aparaat",
+  "ok": [
+   "/voorschakelapparaat/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "kaarslmap e14",
+  "ok": [
+   "/led-kaarslamp/",
+   "/kennisbank/e14/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "tl lap 120cm led",
+  "ok": [
+   "/tl-vervangen-door-led/",
+   "/led-tl-buis-maten/",
+   "/led-tl-buis-kiezen/"
+  ],
+  "sit": "t8-120",
+  "soort": "tikfout"
+ },
+ {
+  "q": "gloeilmap 40 wat",
+  "ok": [
+   "/gloeilamp/",
+   "/gloeilamp-vervangen-door-led/",
+   "/led-filament-lamp/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "kooldraat lamp",
+  "ok": [
+   "/kooldraadlamp/",
+   "/vintage-lamp/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "fillament lamp",
+  "ok": [
+   "/led-filament-lamp/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "vitting lamp herkennen",
+  "ok": [
+   "/fittingen/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "trafoo voor ledspots",
+  "ok": [
+   "/led-trafo/",
+   "/gu5-3-led/",
+   "/kennisbank/trafo/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "statrer tl",
+  "ok": [
+   "/led-starter/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "pl lapm 4 pins",
+  "ok": [
+   "/pl-lamp-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "dimbaare gu10",
+  "ok": [
+   "/gu10-dimbaar/",
+   "/gu10-led-kiezen/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "gu5,3 ledspod",
+  "ok": [
+   "/gu5-3-led/"
+  ],
+  "sit": null,
+  "soort": "tikfout"
+ },
+ {
+  "q": "halogen lampjs g4",
+  "ok": [
+   "/g4-led/",
+   "/halogeen-lampjes/"
+  ],
+  "sit": "klein",
+  "soort": "tikfout"
+ },
+ {
+  "q": "tl lamp knippert",
+  "ok": [
+   "/led-starter/",
+   "/tl-buis-vervangen/",
+   "/voorschakelapparaat/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "tl buis wordt zwart aan de uiteinden",
+  "ok": [
+   "/led-starter/",
+   "/tl-buis-vervangen/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "led spotjes flikkeren",
+  "ok": [
+   "/led-trafo/",
+   "/halogeen-vervangen-door-led/",
+   "/gu5-3-led/",
+   "/gu10-dimbaar/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "tl bromt",
+  "ok": [
+   "/voorschakelapparaat/",
+   "/led-starter/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "ledlamp zoemt met dimmer",
+  "ok": [
+   "/gu10-dimbaar/",
+   "/kennisbank/dimmer/",
+   "/gloeilamp-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "tl gaat niet aan alleen de uiteinden gloeien",
+  "ok": [
+   "/led-starter/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "nieuwe tl buis erin maar doet het nog steeds niet",
+  "ok": [
+   "/led-starter/",
+   "/voorschakelapparaat/",
+   "/tl-buis-vervangen/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "tl buis gebroken wat nu",
+  "ok": [
+   "/tl-buis-weggooien/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "led buis past niet in oude tl bak",
+  "ok": [
+   "/tl-vervangen-door-led/",
+   "/voorschakelapparaat/",
+   "/led-tl-armatuur-of-buis/",
+   "/led-tl-buis-maten/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "halogeenspot wordt heel heet",
+  "ok": [
+   "/halogeen-vervangen-door-led/",
+   "/halogeen/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "led buis knippert meteen na plaatsen",
+  "ok": [
+   "/led-starter/",
+   "/tl-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "geen starter in mijn tl armatuur",
+  "ok": [
+   "/voorschakelapparaat/",
+   "/led-starter/",
+   "/tl-vervangen-door-led/",
+   "/led-tl-armatuur-of-buis/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "dimmer werkt niet met led lampen",
+  "ok": [
+   "/kennisbank/dimmer/",
+   "/gu10-dimbaar/",
+   "/gloeilamp-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "mn gloeilamp is gesprongen welke led moet ik hebben",
+  "ok": [
+   "/gloeilamp-vervangen-door-led/",
+   "/gloeilamp/",
+   "/led-filament-lamp/"
+  ],
+  "sit": null,
+  "soort": "probleem"
+ },
+ {
+  "q": "tl 120 cm",
+  "ok": [
+   "/led-tl-buis-maten/",
+   "/tl-vervangen-door-led/",
+   "/led-tl-buis-kiezen/"
+  ],
+  "sit": "t8-120",
+  "soort": "maat"
+ },
+ {
+  "q": "tl buis 58w",
+  "ok": [
+   "/led-tl-buis-maten/",
+   "/tl-vervangen-door-led/",
+   "/led-tl-buis-kiezen/"
+  ],
+  "sit": "t8-150",
+  "soort": "maat"
+ },
+ {
+  "q": "led tl 60 cm",
+  "ok": [
+   "/led-tl-buis-kiezen/",
+   "/led-tl-buis-maten/",
+   "/tl-vervangen-door-led/"
+  ],
+  "sit": "t8-60",
+  "soort": "maat"
+ },
+ {
+  "q": "tl 36 watt welke led",
+  "ok": [
+   "/led-tl-buis-maten/",
+   "/tl-vervangen-door-led/",
+   "/led-tl-buis-kiezen/"
+  ],
+  "sit": "t8-120",
+  "soort": "maat"
+ },
+ {
+  "q": "tl buis 85 cm 21 watt",
+  "ok": [
+   "/led-tl-buis-maten/",
+   "/t8-of-t5/"
+  ],
+  "sit": "t5-85",
+  "soort": "maat"
+ },
+ {
+  "q": "buis 16 mm dik",
+  "ok": [
+   "/t8-of-t5/",
+   "/led-tl-buis-maten/",
+   "/kennisbank/g5/"
+  ],
+  "sit": null,
+  "soort": "maat"
+ },
+ {
+  "q": "gu10 50 watt led vervanger",
+  "ok": [
+   "/gu10-led-kiezen/",
+   "/halogeen-vervangen-door-led/",
+   "/gu10-fitting/"
+  ],
+  "sit": "gu10-50",
+  "soort": "maat"
+ },
+ {
+  "q": "e27 40w",
+  "ok": [
+   "/gloeilamp-vervangen-door-led/",
+   "/led-filament-lamp/",
+   "/gloeilamp/",
+   "/kennisbank/e27/"
+  ],
+  "sit": "e27-40",
+  "soort": "maat"
+ },
+ {
+  "q": "90 cm tl buis led",
+  "ok": [
+   "/led-tl-buis-maten/",
+   "/led-tl-buis-kiezen/"
+  ],
+  "sit": null,
+  "soort": "maat"
+ },
+ {
+  "q": "kaarslamp 40w",
+  "ok": [
+   "/led-kaarslamp/",
+   "/gloeilamp-vervangen-door-led/",
+   "/gloeilamp/"
+  ],
+  "sit": "e14k-40",
+  "soort": "maat"
+ },
+ {
+  "q": "pl 26w 2 pins",
+  "ok": [
+   "/pl-lamp-vervangen-door-led/"
+  ],
+  "sit": "g24d3-26",
+  "soort": "maat"
+ },
+ {
+  "q": "12v spotje 35w",
+  "ok": [
+   "/gu5-3-led/",
+   "/led-trafo/",
+   "/halogeen-vervangen-door-led/"
+  ],
+  "sit": "gu53-35",
+  "soort": "maat"
+ },
+ {
+  "q": "licht in garage",
+  "ok": [
+   "/per-plek-in-huis/#garage",
+   "/tl-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "plek"
+ },
+ {
+  "q": "keuken spotjes onder kastje",
+  "ok": [
+   "/per-plek-in-huis/#keuken",
+   "/halogeen-vervangen-door-led/",
+   "/gu5-3-led/"
+  ],
+  "sit": null,
+  "soort": "plek"
+ },
+ {
+  "q": "badkamer inbouwspots",
+  "ok": [
+   "/per-plek-in-huis/#badkamer",
+   "/led-inbouwspots-zonder-trafo/",
+   "/gu10-led-kiezen/",
+   "/halogeen-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "plek"
+ },
+ {
+  "q": "lamp in de schuur",
+  "ok": [
+   "/per-plek-in-huis/#schuur",
+   "/tl-vervangen-door-led/",
+   "/led-tl-armatuur-of-buis/"
+  ],
+  "sit": null,
+  "soort": "plek"
+ },
+ {
+  "q": "hal plafondlamp",
+  "ok": [
+   "/per-plek-in-huis/#gang",
+   "/pl-lamp-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "plek"
+ },
+ {
+  "q": "woonkamer lamp boven eettafel",
+  "ok": [
+   "/per-plek-in-huis/#woonkamer",
+   "/led-filament-lamp/",
+   "/gloeilamp-vervangen-door-led/",
+   "/vintage-lamp/"
+  ],
+  "sit": null,
+  "soort": "plek"
+ },
+ {
+  "q": "werkbank verlichting hobbykamer",
+  "ok": [
+   "/per-plek-in-huis/#hobby",
+   "/tl-vervangen-door-led/",
+   "/led-tl-armatuur-of-buis/"
+  ],
+  "sit": null,
+  "soort": "plek"
+ },
+ {
+  "q": "philips tl-d 36w/840",
+  "ok": [
+   "/tl-vervangen-door-led/",
+   "/led-tl-buis-maten/",
+   "/led-tl-buis-kiezen/",
+   "/kennisbank/lichtkleurcode/"
+  ],
+  "sit": "t8-120",
+  "soort": "merk/typecode"
+ },
+ {
+  "q": "pl-c 18w 2p",
+  "ok": [
+   "/pl-lamp-vervangen-door-led/"
+  ],
+  "sit": "g24d2-18",
+  "soort": "merk/typecode"
+ },
+ {
+  "q": "osram dulux s 9w",
+  "ok": [
+   "/pl-lamp-vervangen-door-led/"
+  ],
+  "sit": "g23-9",
+  "soort": "merk/typecode"
+ },
+ {
+  "q": "s10 starter",
+  "ok": [
+   "/led-starter/"
+  ],
+  "sit": null,
+  "soort": "merk/typecode"
+ },
+ {
+  "q": "mr16 12v",
+  "ok": [
+   "/gu5-3-led/",
+   "/led-trafo/",
+   "/halogeen-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "merk/typecode"
+ },
+ {
+  "q": "goedkope gu10 ledspots kopen",
+  "ok": [
+   "/gu10-led-kiezen/",
+   "/gu10-fitting/",
+   "/gu10-dimbaar/"
+  ],
+  "sit": null,
+  "soort": "koopvraag"
+ },
+ {
+  "q": "waar koop ik nog tl buizen",
+  "ok": [
+   "/tl-buis-vervangen/",
+   "/kennisbank/tl-verbod/",
+   "/tl-buis-weggooien/",
+   "/t8-of-t5/"
+  ],
+  "sit": null,
+  "soort": "koopvraag"
+ },
+ {
+  "q": "led tl buis prijs",
+  "ok": [
+   "/led-tl-buis-kiezen/",
+   "/tl-vervangen-door-led/"
+  ],
+  "sit": null,
+  "soort": "koopvraag"
+ },
+ {
+  "q": "g4 led 12v kopen",
+  "ok": [
+   "/g4-led/",
+   "/halogeen-lampjes/"
+  ],
+  "sit": "klein",
+  "soort": "koopvraag"
+ },
+ {
+  "q": "dimbare spotjes gu10 prijs",
+  "ok": [
+   "/gu10-dimbaar/",
+   "/gu10-led-kiezen/"
+  ],
+  "sit": null,
+  "soort": "koopvraag"
+ },
+ {
+  "q": "tl lampen wegdoen containerpark",
+  "ok": [
+   "/tl-buis-weggooien/"
+  ],
+  "sit": null,
+  "soort": "belgisch/spreektaal"
+ },
+ {
+  "q": "neonlamp in de garage vervangen",
+  "ok": [
+   "/tl-vervangen-door-led/",
+   "/tl-buis-vervangen/",
+   "/per-plek-in-huis/#garage"
+  ],
+  "sit": null,
+  "soort": "belgisch/spreektaal"
+ },
+ {
+  "q": "welke vijs heeft mijn lamp",
+  "ok": [
+   "/fittingen/",
+   "/kennisbank/e27/",
+   "/kennisbank/e14/"
+  ],
+  "sit": null,
+  "soort": "belgisch/spreektaal"
+ },
+ {
+  "q": "h7 autolamp",
+  "ok": [],
+  "sit": null,
+  "soort": "buiten"
+ },
+ {
+  "q": "ledstrip onder de kastjes",
+  "ok": [],
+  "sit": null,
+  "soort": "buiten"
+ },
+ {
+  "q": "fietslamp achterlicht",
+  "ok": [],
+  "sit": null,
+  "soort": "buiten"
+ },
+ {
+  "q": "tuinlampjes op zonne energie",
+  "ok": [],
+  "sit": null,
+  "soort": "buiten"
+ }
+]

@@ -33,7 +33,7 @@ Alle links werken en gaan naar bestaande pagina's. Bestaande inhoud van de homep
 Alle links naar GLG lopen via het `shop`-filter, met een eigen blok per plek, zodat de kliks per onderdeel te meten zijn.
 
 ## Zoeken
-Alleen een eenvoudige eerste versie: suggesties uit bestaande gidsen en begrippen, zonder nieuwe afhankelijkheid of dienst. Zoeken dat begrijpt wat iemand bedoelt is een latere opdracht.
+Uitgewerkt in `labs/zoeken/` (werkend ontwerp `zoeken.html`, bouwopdracht in de README daar). Eigen taak, na deze testversie. In de testversie alvast: het zoekveld in de opening en "Zoeken" in het menu als gewoon formulier naar `/vervangen/`, zodat niets dood is.
 
 ## Beweging, alleen deze drie
 1. Bij scrollen in de opening schuift de scheiding van gloeilamp naar LED en gaat hij aan.

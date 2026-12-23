@@ -1,0 +1,946 @@
+[
+{
+"q": "led tl buis",
+"ok": [
+"/led-tl-buis-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl",
+"ok": [
+"/led-tl-buis-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl buis",
+"ok": [
+"/led-tl-buis-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl lamp",
+"ok": [
+"/led-tl-buis-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl verlichting",
+"ok": [
+"/led-tl-buis-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl buis led",
+"ok": [
+"/led-tl-buis-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl lamp",
+"ok": [
+"/led-tl-buis-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl buizen",
+"ok": [
+"/led-tl-buis-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl led verlichting",
+"ok": [
+"/led-tl-buis-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl lamp led",
+"ok": [
+"/led-tl-buis-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl armatuur compleet",
+"ok": [
+"/led-tl-armatuur-of-buis/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl armatuur",
+"ok": [
+"/led-tl-armatuur-of-buis/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl armatuur",
+"ok": [
+"/led-tl-armatuur-of-buis/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl armaturen",
+"ok": [
+"/led-tl-armatuur-of-buis/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl led armatuur",
+"ok": [
+"/led-tl-armatuur-of-buis/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led armatuur tl",
+"ok": [
+"/led-tl-armatuur-of-buis/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl balk led",
+"ok": [
+"/led-tl-armatuur-of-buis/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl buis 120cm",
+"ok": [
+"/led-tl-buis-maten/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl buis 150cm",
+"ok": [
+"/led-tl-buis-maten/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl buis 120 cm",
+"ok": [
+"/led-tl-buis-maten/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl 150cm",
+"ok": [
+"/led-tl-buis-maten/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl buis 90 cm",
+"ok": [
+"/led-tl-buis-maten/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl buis 60 cm",
+"ok": [
+"/led-tl-buis-maten/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl 120 cm",
+"ok": [
+"/led-tl-buis-maten/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl led 120cm",
+"ok": [
+"/led-tl-buis-maten/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl lamp 60 cm",
+"ok": [
+"/led-tl-buis-maten/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl buis vervangen",
+"ok": [
+"/tl-buis-vervangen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl lamp vervangen",
+"ok": [
+"/tl-buis-vervangen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "starter tl lamp",
+"ok": [
+"/led-starter/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl starter",
+"ok": [
+"/led-starter/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led starter",
+"ok": [
+"/led-starter/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "starter tl lamp vervangen",
+"ok": [
+"/led-starter/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led starter tl",
+"ok": [
+"/led-starter/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led dummy starter",
+"ok": [
+"/led-starter/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl vervangen door led",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl buis vervangen door led",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl ombouwen naar led",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl armatuur ombouwen naar led",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl lamp vervangen door led",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl verlichting vervangen door led",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl balk vervangen door led",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl ombouwen naar led schema",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl lamp zonder starter vervangen door led",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl vervangen door led zonder starter",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led tl aansluiten zonder starter",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl lamp vervangen voor led",
+"ok": [
+"/tl-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "voorschakelapparaat",
+"ok": [
+"/voorschakelapparaat/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "voorschakelapparaat tl",
+"ok": [
+"/voorschakelapparaat/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "t8 tl buis",
+"ok": [
+"/t8-of-t5/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "t5 led",
+"ok": [
+"/t8-of-t5/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "t8 led",
+"ok": [
+"/t8-of-t5/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "t5 tl buis",
+"ok": [
+"/t8-of-t5/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "t5 tl",
+"ok": [
+"/t8-of-t5/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl buis afval",
+"ok": [
+"/tl-buis-weggooien/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "tl buis inleveren",
+"ok": [
+"/tl-buis-weggooien/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "halogeen lampjes",
+"ok": [
+"/halogeen-lampjes/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "halogeen lamp",
+"ok": [
+"/halogeen-lampjes/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "halogeen spotjes",
+"ok": [
+"/halogeen-lampjes/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "halogeen spot",
+"ok": [
+"/halogeen-lampjes/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "halogeen steeklampjes",
+"ok": [
+"/halogeen-lampjes/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "r7s led",
+"ok": [
+"/halogeen-lampjes/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "r7s lamp",
+"ok": [
+"/halogeen-lampjes/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "r7s",
+"ok": [
+"/halogeen-lampjes/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10 led",
+"ok": [
+"/gu10-led-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10",
+"ok": [
+"/gu10-led-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10 lamp",
+"ok": [
+"/gu10-led-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10 spot",
+"ok": [
+"/gu10-led-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led gu10",
+"ok": [
+"/gu10-led-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10 spots",
+"ok": [
+"/gu10-led-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10 led lamp",
+"ok": [
+"/gu10-led-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led lamp gu10",
+"ok": [
+"/gu10-led-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10 led spot",
+"ok": [
+"/gu10-led-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10 lampen",
+"ok": [
+"/gu10-led-kiezen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10 fitting",
+"ok": [
+"/gu10-fitting/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "halogeen",
+"ok": [
+"/halogeen/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "halogeen vervangen door led",
+"ok": [
+"/halogeen-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "halogeen of led spots",
+"ok": [
+"/halogeen-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led of halogeen",
+"ok": [
+"/halogeen-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu5.3",
+"ok": [
+"/gu5-3-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu5.3 led",
+"ok": [
+"/gu5-3-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led trafo",
+"ok": [
+"/led-trafo/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led trafo 12v",
+"ok": [
+"/led-trafo/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10 dimbaar",
+"ok": [
+"/gu10-dimbaar/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gu10 led dimbaar",
+"ok": [
+"/gu10-dimbaar/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "dimbare led spot",
+"ok": [
+"/gu10-dimbaar/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led inbouwspots 230v zonder trafo",
+"ok": [
+"/led-inbouwspots-zonder-trafo/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "g9 lamp",
+"ok": [
+"/g9-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "g9 led",
+"ok": [
+"/g9-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led g9",
+"ok": [
+"/g9-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "g9 fitting",
+"ok": [
+"/g9-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "g9 led lamp",
+"ok": [
+"/g9-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "fitting g9",
+"ok": [
+"/g9-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "g4 led",
+"ok": [
+"/g4-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led g4",
+"ok": [
+"/g4-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led g4 12v",
+"ok": [
+"/g4-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "pl lamp vervangen door led",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "pl-s lamp vervangen door led",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "pl s lamp vervangen door led",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "pl-c 2p vervangen door led",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "pl-c lamp vervangen door led",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "pl-l lamp vervangen door led",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "pl lamp",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "pl lamp led",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "g23 led",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "g23 led lamp",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "g24d-2",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "pl c",
+"ok": [
+"/pl-lamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gloeilamp",
+"ok": [
+"/gloeilamp/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gloeilampen kopen",
+"ok": [
+"/gloeilamp/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "filament lamp",
+"ok": [
+"/led-filament-lamp/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led filament lamp",
+"ok": [
+"/led-filament-lamp/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "vintage lamp",
+"ok": [
+"/vintage-lamp/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "edison lamp",
+"ok": [
+"/vintage-lamp/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led kaarslamp",
+"ok": [
+"/led-kaarslamp/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "gloeilamp vervangen door led",
+"ok": [
+"/gloeilamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led gloeilamp",
+"ok": [
+"/gloeilamp-vervangen-door-led/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "kooldraadlamp",
+"ok": [
+"/kooldraadlamp/"
+],
+"sit": null,
+"soort": "keywordmap"
+},
+{
+"q": "led kooldraadlamp",
+"ok": [
+"/kooldraadlamp/"
+],
+"sit": null,
+"soort": "keywordmap"
+}
+]
