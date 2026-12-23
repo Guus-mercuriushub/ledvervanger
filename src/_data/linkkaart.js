@@ -21,5 +21,7 @@ export default [
   { woorden: ["fitting", "fittingen", "lampvoet"], href: "/fittingen/" },
   { woorden: ["garage", "schuur", "zolder"], href: "/per-plek-in-huis/" },
   { woorden: ["gloeilamp vervangen"], href: "/gloeilamp-vervangen-door-led/" },
+  { woorden: ["vintage lamp", "vintage lampen"], href: "/vintage-lamp/" },
+  { woorden: ["zichtbare gloeidraad"], href: "/kooldraadlamp/" },
   { woorden: ["vervangwijzer"], href: "/#wijzer" }
 ];
