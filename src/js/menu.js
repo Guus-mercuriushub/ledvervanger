@@ -192,7 +192,9 @@ if (menu && scherm && kop) {
   // ---------------------------------------------------------------- sluiten
   // op een breed scherm: ernaast klikken of tikken, of gewoon verder scrollen
   document.addEventListener('click', (e) => {
-    if (open && !klein.matches && !kop.contains(e.target) && !paneel().contains(e.target) && !e.target.closest('[data-zoekveld], [data-k], [data-zoek-open]')) sluit(false);
+    // composedPath: de plek van de klik zelf; een voorstel in het zoekscherm is na de klik al vervangen
+    const pad = e.composedPath();
+    if (open && !klein.matches && !pad.includes(kop) && !pad.includes(paneel()) && !e.target.closest('[data-zoekveld], [data-k], [data-zoek-open]')) sluit(false);
   });
   addEventListener('scroll', () => { if (open && !klein.matches && Math.abs(scrollY - vanaf) > 40 && !(open === 'zoek' && veld.value)) sluit(false); }, { passive: true });
   for (const el of [menu, scherm]) el.addEventListener('click', (e) => { if (e.target.closest('a[href]') && !(e.metaKey || e.ctrlKey || e.shiftKey)) sluit(false); });
