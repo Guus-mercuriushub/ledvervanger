@@ -10,15 +10,21 @@ Besluit Guus, 23 december 2026: bouw een testversie die Guus kan rondklikken. **
 
 ## Wat er komt
 1. **Opening** op nacht: H1 "Oude lamp eruit, LED erin", zoekveld, de lamp half oud (`hero-oud`) en half LED (`hero-led`), 40 W en 5 W.
-2. **Welke lamp heb je?** Zeven oude lampen (`oud-*`). Een klik opent de bestaande vervangwijzer op de juiste soort en maat, met uitkomst, besparing en productkaart. De wijzer en zijn events blijven werken. Staat een lamp niet in de wijzer (G9), dan gaat de klik naar de gids.
+2. **Welke lamp heb je?** Dit is de keuzehulp en de belangrijkste weg naar GLG. Zeven oude lampen (`oud-*`). Bij binnenkomst is niets gekozen. Een klik opent het vlak eronder (mobiel: direct onder de gekozen lamp), op dezelfde pagina:
+   - links de vraag naar watt, lengte of voet, daarna het oordeel (past direct, starter wisselen, trafo controleren, ombouwen), de besparing en de gids;
+   - rechts tot drie producten naast elkaar met packshot, prijs, voorraad en "Bekijk bij Gloeilampgoedkoop", en een link naar de hele categorie.
+   Bouw dit op de bestaande vervangwijzer (`wijzer.js`, `lampen.js`, `kaarten.js`): zelfde logica, zelfde events, nieuwe vorm. Staat een lamp niet in de wijzer (G9), toon dan de gids en de categorie. Zijn er minder dan drie passende producten op voorraad (T8 120 cm had er 23-12 maar een), toon dan wat er is.
+   GU10: een glazen spot vooraan, geen witte. Nu kiest `kaarten.js` de witte 700263 als eerste.
 3. **Meet de voet**: E27, GU10, G13, met link naar `/fittingen/`.
-4. **Zo vervang je een TL-buis**: drie stappen (`tl-stap-1` tot `-3`), link naar `/tl-buis-vervangen/`. Zeg erbij dat dit geldt voor een T8-armatuur met starter.
-5. **Per plek in huis**: garage, badkamer, hal, en de woonkamer met `woonkamer-bewoond`.
+4. **Zo vervang je een TL-buis**: drie stappen (`tl-stap-1` tot `-3`), link naar `/tl-buis-vervangen/`. Zeg erbij dat dit geldt voor een T8-armatuur met starter. Onder de stappen de passende LED-buis met prijs en knop.
+5. **Per plek in huis**: woonkamer eerst en groot (`woonkamer-bewoond`), daarna garage, badkamer en hal, alle drie even klein. Foto naar de gids, tekstlink naar de categorie bij GLG.
 6. **Wat het per jaar scheelt**: waarden uit de bestaande data, niet uit de schets overtikken.
-7. **Vaak gevraagd**: de bestaande vragen en antwoorden van de homepage, met de verbetering uit taak 110. Schema blijft kloppen.
+7. **Vaak gevraagd**, vijf vragen die twijfel voor het kopen wegnemen: past het in mijn TL-armatuur, kan GU10 direct, is LED net zo fel, werkt mijn dimmer nog, waarom flikkert mijn spot op 12 V (met de verbetering uit taak 110). Antwoorden uit de bestaande gidsen en hun bronnen. Bestaande shoplinks onder de antwoorden blijven. De vraag over gewone TL-buizen gaat van de homepage af; controleer dat het antwoord in een TL-gids staat. Schema blijft kloppen.
 8. **Footer** en **menu** voor de hele site. Desktop: lamp, gidsen, foto. Mobiel: schermvullende lijst.
 
 Alle links werken en gaan naar bestaande pagina's. Bestaande inhoud van de homepage die hier niet in staat (kort antwoord, alle gidsen, regels en data) niet stil laten vallen: geef in de notitie aan waar die blijft of stel voor wat weg kan.
+
+Alle links naar GLG lopen via het `shop`-filter, met een eigen blok per plek, zodat de kliks per onderdeel te meten zijn.
 
 ## Zoeken
 Alleen een eenvoudige eerste versie: suggesties uit bestaande gidsen en begrippen, zonder nieuwe afhankelijkheid of dienst. Zoeken dat begrijpt wat iemand bedoelt is een latere opdracht.
@@ -31,6 +37,7 @@ Zonder JavaScript en bij `prefers-reduced-motion` staat alles stil en is alles l
 
 ## Beeldregels van Guus
 - LED-spots altijd de glazen variant, nooit wit.
+- `packshot-*` is alleen voorbeeld: de site haalt foto, prijs en voorraad uit `kaarten.js`.
 - De lampen zijn AI-sfeerbeeld naar Lighto-producten. In productkaarten alleen echte packshots.
 - Geen limoen achtergrond, geen harde zon met slagschaduw.
 
