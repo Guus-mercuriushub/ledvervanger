@@ -22,7 +22,11 @@ Besluit Guus, 23 december 2026: bouw een testversie die Guus kan rondklikken. **
 6. **Wat het per jaar scheelt**: waarden uit de bestaande data, niet uit de schets overtikken.
 7. **Vaak gevraagd**, vijf vragen die twijfel voor het kopen wegnemen: past het in mijn TL-armatuur, kan GU10 direct, is LED net zo fel, werkt mijn dimmer nog, waarom flikkert mijn spot op 12 V (met de verbetering uit taak 110). Antwoorden uit de bestaande gidsen en hun bronnen. Bestaande shoplinks onder de antwoorden blijven. De vraag over gewone TL-buizen gaat van de homepage af; controleer dat het antwoord in een TL-gids staat. Schema blijft kloppen.
 8. **Footer** voor de hele site.
-9. **Menu** voor de hele site: Guus vindt 1 inhoudelijk sterk en 3 mooi en rustig; daarom is er `menu-4.html`, de combinatie (`docs/schetsen/2026-12-23-menu/menu-4-combinatie.jpg`, beelden `nacht-oud-*` en `nacht-led-*`). Guus geeft daar nog akkoord op. Staat zijn keuze nog niet in taak 114, laat het menu dan zoals het is en bouw eerst de rest.
+9. **Menu** voor de hele site: Guus vindt 1 inhoudelijk sterk en 3 mooi en rustig; daarom is er `menu-4.html`, de combinatie (`docs/schetsen/2026-12-23-menu/menu-4-combinatie.jpg`, beelden `nacht-oud-*` en `nacht-led-*`). **Akkoord Guus op 23-12.** Vier kopjes: Lamp vervangen, Fittingen, Per plek in huis (elk een eigen scherm in hetzelfde menu) en Kennisbank (gewone link). Mobiel: dezelfde drie als tabbladen Lamp, Fitting en Plek in huis.
+   - **Fittingen** (`menu-4-fittingen.jpg`, beelden `nacht-voet-*`): zeven voeten van dichtbij in de juiste verhouding, met een maatstreep. Aanwijzen: maatstreep limoen, herkenningszin, gidsen en link naar GLG. Zeldzame fittingen als tekstlink onderaan. Maten komen van `/fittingen/` en `/g9-led/`.
+   - **Per plek in huis** (`menu-4-per-plek.jpg`): acht plekken, woonkamer eerst. Foto wisselt mee, eronder de lampen met gids, knop naar de plek op `/per-plek-in-huis/`. Nieuwe foto's `plek-keuken`, `plek-badkamer` en `plek-gang`: gebruik ze ook op die pagina, zodat menu en pagina gelijk zijn.
+   - **Eerst doen:** `/per-plek-in-huis/` heeft nog geen woonkamer. Voeg `#woonkamer` toe (hanglamp E27, spots GU10, wandlamp E14), anders komt die knop niet goed uit.
+   - Beelden pas laden als het menu opengaat.
 
 Alle links werken en gaan naar bestaande pagina's. Bestaande inhoud van de homepage die hier niet in staat (kort antwoord, alle gidsen, regels en data) niet stil laten vallen: geef in de notitie aan waar die blijft of stel voor wat weg kan.
 
