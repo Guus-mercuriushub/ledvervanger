@@ -8,7 +8,7 @@ export const LAMPEN = {
   g9: { naam: "Steeklampje G9", beeld: "g9", gids: "/g9-led/", cat: ["led/steeklampjes-g4-g9-gy6-35.html", "LED-lampjes G9"], herken: "Twee gebogen lusjes, 230 V" },
   g4: { naam: "Steeklampje G4", foto: 1, gids: "/g4-led/", cat: ["led/steeklampjes-g4-g9-gy6-35.html", "LED-lampjes G4"], herken: "Twee dunne rechte pinnetjes" },
   gy635: { naam: "Steeklampje GY6.35", gids: "/halogeen-lampjes/", cat: ["led/steeklampjes-g4-g9-gy6-35.html", "LED-lampjes GY6.35"] },
-  r7s: { naam: "Staaflamp R7s", foto: 1, gids: "/halogeen-lampjes/", cat: ["led/r7s-led-lampen.html", "LED-lampen R7s"], herken: "Staafje met een contact aan elk uiteinde" },
+  r7s: { naam: "Staaflamp R7s", foto: 1, gids: "/r7s-led/", cat: ["led/r7s-led-lampen.html", "LED-lampen R7s"], herken: "Staafje met een contact aan elk uiteinde" },
   pl: { naam: "PL-lamp", beeld: "pl", gids: "/pl-lamp-vervangen-door-led/", cat: ["led-pl/led-pl-c-lampen.html", "LED PL-lampen"], herken: "Plastic voet met 2 of 4 pinnen", vraag: "Hoeveel watt staat er op je lamp?", opties: [["G23, 7 W", "PL-S G23 7 W"], ["G23, 9 W", "PL-S G23 9 W"], ["G24d, 10 W", "PL-C 10 W"], ["G24d, 13 W", "PL-C 13 W"], ["G24d, 18 W", "PL-C 18 W"], ["G24d, 26 W", "PL-C 26 W"]] }
 };
 const PL = { pls: [["7 W", "PL-S G23 7 W"], ["9 W", "PL-S G23 9 W"]], plc: [["10 W", "PL-C 10 W"], ["13 W", "PL-C 13 W"], ["18 W", "PL-C 18 W"], ["26 W", "PL-C 26 W"]], pll: [["18 W", "PL-L 2G11 18 W"], ["36 W", "PL-L 2G11 36 W"]] };

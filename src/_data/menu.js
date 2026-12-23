@@ -37,7 +37,7 @@ const fittingen = [
   { k: "t8", beeld: "t8", naam: "T8", maat: "26 mm", m: [286, 333], streep: [49, 188], tekst: "TL-buis van 26 mm dik. Een T5 is 16 mm dik.", links: [["/t8-of-t5/", "T8 of T5?"], ["/tl-buis-vervangen/", "TL-buis vervangen"]], shop: [T8, "Bekijk LED TL-buizen"] },
   { k: "g24d", beeld: "g24d", naam: "G24d", maat: "2 pinnen", m: [289.5, 338], tekst: "Plastic voet van een PL-C-lamp, met 2 pinnen.", links: [["/pl-lamp-vervangen-door-led/", "PL-lamp vervangen"], ["/pl-lamp-vervangen-door-led/#voet", "Herken de PL-voet"]], shop: [PLC, "Bekijk LED PL-lampen"] }
 ];
-const ook = [["/g4-led/", "G4"], ["/halogeen-lampjes/", "R7s"], ["/pl-lamp-vervangen-door-led/#voet", "G23"], ["/pl-lamp-vervangen-door-led/#vier-pinnen", "2G11"], ["/t8-of-t5/", "T5"], ["/kennisbank/b22d/", "B22d"]];
+const ook = [["/g4-led/", "G4"], ["/r7s-led/", "R7s"], ["/pl-lamp-vervangen-door-led/#voet", "G23"], ["/pl-lamp-vervangen-door-led/#vier-pinnen", "2G11"], ["/t8-of-t5/", "T5"], ["/kennisbank/b22d/", "B22d"]];
 
 // lampen: [gids, beeld (nacht-oud-), naam, soort]. foto: src/img/, dezelfde als op /per-plek-in-huis/.
 const plekken = [
