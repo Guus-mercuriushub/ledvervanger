@@ -4,4 +4,6 @@ Eén versie, op basis van richting 4 (oude lamp wordt LED), volledig in de huiss
 
 Beweging: scrollen maakt van de gloeilamp een brandende LED; een aangewezen lamp in de rij laat zijn LED zien. Verder staat alles stil.
 
-De grote lampen en de rij lampen zijn AI-beeld met Lighto-producten als voorbeeld, geen productfoto's. LED-spots altijd de glazen variant. Vermogens volgens GLG, 23 december 2026. Rekenvoorbeeld: 3 uur per dag, € 0,30 per kWh. De slimme zoekfunctie wordt later uitgewerkt.
+Aangepast na reactie van Guus: nieuwe reeks voor "Zo vervang je een TL-buis" en een bewoonde woonkamer. Bouwpakket: `labs/homepage/`.
+
+De grote lampen, de rij lampen, de TL-stappen en de woonkamer zijn AI-beeld, de lampen met Lighto-producten als voorbeeld, geen productfoto's. LED-spots altijd de glazen variant. Vermogens volgens GLG, 23 december 2026. Rekenvoorbeeld: 3 uur per dag, € 0,30 per kWh. De slimme zoekfunctie wordt later uitgewerkt.
