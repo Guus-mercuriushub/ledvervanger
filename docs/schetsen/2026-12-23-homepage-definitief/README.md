@@ -1,0 +1,7 @@
+# Homepage, definitief concept (23 december 2026)
+
+Eén versie, op basis van richting 4 (oude lamp wordt LED), volledig in de huisstijl van `DESIGN.md`: nacht, wit, limoen als accent, Mona Sans en het bestaande logo. Nieuw menu: links de lamp, midden de gidsen, rechts een foto.
+
+Beweging: scrollen maakt van de gloeilamp een brandende LED; een aangewezen lamp in de rij laat zijn LED zien. Verder staat alles stil.
+
+De grote lampen en de rij lampen zijn AI-beeld met Lighto-producten als voorbeeld, geen productfoto's. LED-spots altijd de glazen variant. Vermogens volgens GLG, 23 december 2026. Rekenvoorbeeld: 3 uur per dag, € 0,30 per kWh. De slimme zoekfunctie wordt later uitgewerkt.
