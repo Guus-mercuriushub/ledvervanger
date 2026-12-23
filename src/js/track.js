@@ -84,6 +84,20 @@ function send(event, props = {}, keepalive = false) {
 }
 window.lvTrack = send;
 
+// Zoekvragen gaan naar een eigen tabel: alleen de tekst en het soort antwoord, de database zet de datum erbij.
+// Geen sessie, pad of apparaat. Met een e-mailadres, link of lang nummer erin wordt de vraag niet verstuurd (de database weigert die ook).
+const persoonlijk = /@|(https?:|www\.|[a-z0-9-]\.(nl|be|com|net|org|eu|de|info|io)([^a-z]|$))|([0-9][\s.,/()+-]*){7,}/i;
+window.lvZoekvraag = (tekst, soort) => {
+  const vraag = String(tekst).trim().replace(/\s+/g, ' ').toLowerCase();
+  if (vraag.length < 2 || persoonlijk.test(vraag)) return;
+  if (!aan || heeftVlag()) { if (lokaal) console.debug('[lvZoekvraag]', vraag, soort); return; }
+  fetch(`${cfg.sbUrl}/rest/v1/zoekvragen`, {
+    method: 'POST', keepalive: true, referrerPolicy: 'no-referrer',
+    headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ vraag: vraag.slice(0, 80).trim(), soort })
+  }).catch(() => {});
+};
+
 // 1. paginaweergave
 send('pageview', { titel: kap(document.title, 120) });
 

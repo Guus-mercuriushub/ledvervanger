@@ -133,7 +133,7 @@ if (menu && scherm && kop) {
     return `/img/lamp/nacht-${naam}.webp`;
   };
   const laad = () => (zoeker ||= Promise.all([import('/js/zoeken/scherm.js'), fetch('/zoek-index.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })])
-    .then(([m, index]) => m.startZoeken({ wortel: scherm, index, beeld }))
+    .then(([m, index]) => m.startZoeken({ wortel: scherm, index, beeld, meet: (naam, props) => window.lvTrack?.(naam, props, true), bewaar: (vraag, soort) => window.lvZoekvraag?.(vraag, soort) }))
     .catch((e) => { zoeker = null; console.warn('zoeken', e); return null; }));
   async function zoek(q, x = null) {
     vergeet();

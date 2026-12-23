@@ -8,7 +8,7 @@ const shop = (pad, c) => `https://gloeilampgoedkoop.nl/${pad}?utm_source=ledverv
 const titel = (g) => esc(g.kb ? (/^(lumen|watt|dimmer|kwik|kleur)/i.test(g.t) ? `Wat is ${g.t.toLowerCase()}?` : `${g.t} in de kennisbank`) : g.t.split(":")[0]);
 const zin = (s) => { const m = /^.*?[.?](?= |$)/.exec(s); return m ? m[0] : s; };
 
-export function startZoeken({ wortel, index, basis = "", beeld, meet = () => {} }) {
+export function startZoeken({ wortel, index, basis = "", beeld, meet = () => {}, bewaar = () => {} }) {
   const $ = (s) => wortel.querySelector(s), veld = $("[data-q]"), uit = $("[data-uit]"), stem = $("[data-stem]"), wis = $("[data-wis]"), leeg = uit.innerHTML;
   const zoek = maakZoeker(index), byU = new Map(index.paginas.map((p) => [p.u, p]));
   const link = (g) => `<li><a href="${basis + g.u}"><b>${titel(g)}</b>${g.l ? `<span>${esc(zin(g.l))}</span>` : ""}</a></li>`;
@@ -45,22 +45,27 @@ export function startZoeken({ wortel, index, basis = "", beeld, meet = () => {} 
       default: return `<div class="za zn">${lampRij(ALLE, "Dit herkennen we niet. Lijkt je lamp op een van deze?")}</div>`;
     }
   }
-  let tijd, meetTijd, vorige = "";
+  let tijd, meetTijd, vorige = "", getypt = true, klaar = null;
+  // een vraag is af als iemand even stopt met typen of een resultaat kiest; elke vraag telt een keer
+  const rondAf = () => { clearTimeout(meetTijd); const f = klaar; klaar = null; if (f) f(); };
   function toon() {
     const q = veld.value.trim(); wis.hidden = !q; if (q === vorige) return; vorige = q;
-    clearTimeout(meetTijd);
+    clearTimeout(meetTijd); klaar = null;
     if (q.length < 2) { uit.innerHTML = leeg; stem.textContent = ""; $("[data-begrepen]").textContent = ""; return; }
     const r = zoek(q), a = kiesAntwoord(r, index);
     uit.innerHTML = teken(a, r); uit.scrollTop = 0;
     $("[data-begrepen]").textContent = begrepen(a, r);
     const h = uit.querySelector("h2"), n = uit.querySelectorAll(".zg li").length; stem.textContent = `${h ? h.textContent : ""}. ${n ? `${n} gidsen.` : ""}`;
-    // meten zonder de zoektekst zelf: daar kan iets persoonlijks in staan
-    meetTijd = setTimeout(() => meet("zoek", { soort: a.soort, lamp: a.lamp || null, situatie: r.situatie, gidsen: r.gidsen.length, tekens: q.length, hersteld: r.hersteld.length > 0 }), 1200);
+    // het event bevat nooit de zoektekst; bewaar() zet alleen getypte vragen los in een eigen tabel, zonder bezoek
+    const zelf = getypt;
+    klaar = () => { meet("zoek", { soort: a.soort, lamp: a.lamp || null, situatie: r.situatie, gidsen: r.gidsen.length, tekens: q.length, hersteld: r.hersteld.length > 0 }); if (zelf) bewaar(q, a.soort); };
+    meetTijd = setTimeout(rondAf, 1200);
   }
-  veld.addEventListener("input", () => { clearTimeout(tijd); tijd = setTimeout(toon, 60); });
+  veld.addEventListener("input", () => { getypt = true; clearTimeout(tijd); tijd = setTimeout(toon, 60); });
   wis.addEventListener("click", () => { veld.value = ""; toon(); veld.focus(); });
-  wortel.addEventListener("click", (e) => { const b = e.target.closest("[data-zoek]"); if (!b) return; veld.value = b.dataset.zoek; toon(); (matchMedia("(pointer: coarse)").matches ? uit : veld).focus({ preventScroll: true }); wortel.scrollTop = 0; });
-  $("form").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(tijd); toon(); const f = uit.querySelector("a, button"); if (f) f.focus(); });
+  uit.addEventListener("click", (e) => { if (e.target.closest("a[href], [data-zoek]")) rondAf(); });
+  wortel.addEventListener("click", (e) => { const b = e.target.closest("[data-zoek]"); if (!b) return; getypt = false; veld.value = b.dataset.zoek; toon(); (matchMedia("(pointer: coarse)").matches ? uit : veld).focus({ preventScroll: true }); wortel.scrollTop = 0; });
+  $("form").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(tijd); toon(); rondAf(); const f = uit.querySelector("a, button"); if (f) f.focus(); });
   // pijltjes: van het veld naar de resultaten en terug
   wortel.addEventListener("keydown", (e) => { if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return; const l = [veld, ...uit.querySelectorAll("a, button")], i = l.indexOf(document.activeElement); if (i < 0) return; const n = l[i + (e.key === "ArrowDown" ? 1 : -1)]; if (n) { e.preventDefault(); n.focus(); } });
   return { open(q) { if (q !== undefined) veld.value = q; toon(); veld.focus(); veld.setSelectionRange(veld.value.length, veld.value.length); }, toon };
