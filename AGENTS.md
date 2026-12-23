@@ -53,8 +53,8 @@ Een team dat niet in `instellingen.teams_actief` staat, slaat zijn run over (é�
 ## Zo werken de teams samen
 
 1. **Taken.** Het avondteam zet `taken` neer; teams halen hun eigen taken op. Een team dat iets nodig heeft van een ander team maakt een taak voor dat team.
-2. **Branches.** Teams die de site veranderen werken op een branch `nacht/<datum>-<team>`, nooit op `main`. Alleen `docs/` en `labs/` mogen rechtstreeks naar `main` (niet publiek zichtbaar of puur documentatie). Uitzondering (besluit Guus, 16 december 2026): het content-team mag zijn eigen branch naar `main` mergen en pushen als alle controles groen zijn.
-3. **Review is de poort naar `main` voor alle teams behalve content.** Het review-team merget wat goedgekeurd is (zie "Controles"). Zo kijkt iemand die het niet schreef.
+2. **Branches.** Teams die de site veranderen werken op een branch `nacht/<datum>-<team>`, nooit op `main`. Alleen `docs/` en `labs/` mogen rechtstreeks naar `main` (niet publiek zichtbaar of puur documentatie). Uitzondering (besluit Guus, 16 december 2026, aangescherpt op 23 december 2026): het content-team mag zijn branch met alleen kleine wijzigingen zelf naar `main` mergen en pushen als alle controles groen zijn (zie "Feitencontrole vóór livegang").
+3. **Review is de poort naar `main` voor alle teams.** Alleen de kleine wijzigingen van content gaan erlangs. Het review-team merget wat goedgekeurd is (zie "Controles"). Zo kijkt iemand die het niet schreef.
 4. **Overdracht** gaat altijd via `taken` en `agent_runs`, nooit via aannames over wat een ander team deed.
 5. **Nachtdatum.** Een nacht hoort bij de kalenderdatum van 19:00. Een sessie na middernacht (development, review) gebruikt de dag ervoor als datum voor `taken.datum`, de innovatiedag en de weekdagroosters.
 6. **Elke sessie** schrijft één rij in `agent_runs` met de eigen dienstnaam, hoogstens 10 regels: wat gedaan, wat blijft liggen, welke beslissingen zijn gevraagd.
@@ -91,7 +91,7 @@ Guus antwoordt in een chat met Claude of door `status` en `antwoord` in `besliss
 9. **Tempo en budget uit `instellingen`.** Standaard: per nacht hoogstens 4 nieuwe pagina's (besluit Guus, 21 december 2026) en 5 wijzigingen aan bestaande pagina's (tijdelijk hoger: zie "Ruime modus") (begrippen in `begrippen.js` en woorden in `linkkaart.js` tellen niet mee), per URL hoogstens één wijzigingsronde per 28 dagen (**opgeschort in de beginfase**, besluit Guus 21 december 2026: een pagina mag vaker worden gewijzigd tot Guus dit intrekt; de evaluatie na 28 dagen begint dan bij de laatste wijziging), 3.000 Ahrefs-units per nacht voor alle teams samen.
 10. **Werktijd.** Alleen tussen 19:00 en 05:00. Rond om 04:45 af, ook als het werk niet klaar is.
     **Uitzondering handmatige run:** staat in de opdracht (extra bericht bij de start) dat het een handmatige run van Guus is, dan geldt het venster niet: voer je opdracht dan volledig uit en rond af binnen 60 minuten. Zonder zo'n bericht blijft het venster hard. Weekdagroosters volgen dan de weekdag die in dat bericht staat; staat er geen, kies dan de dag met de meeste openstaande taken.
-11. **Alleen review mergt naar `main`** (uitzondering: `docs/` en `labs/`, en het content-team bij groene controles).
+11. **Alleen review mergt naar `main`** (uitzondering: `docs/` en `labs/`, en kleine wijzigingen van het content-team bij groene controles). Deze regel geldt tussen de teams, niet voor Guus: hij mag vanuit elke chat direct wijzigingen laten doorvoeren en live zetten (besluit Guus, 23 december 2026).
 
 ## Ruime modus (tot en met 3 januari 2027)
 
@@ -117,11 +117,25 @@ Elke sessie betaalt voor elke regel die hij leest. Werk daarom zo:
 7. **Screenshots** komen uit de designgate (`.design-gate/`) en alleen bij wijzigingen aan design of een interactief onderdeel: kijk naar mobiel (390) en desktop (1440), niet naar alle pagina's.
 8. **Korte logs.** Geen verhalen in `agent_runs`, `wijzigingslog` of commit-berichten.
 
+## Feitencontrole vóór livegang (besluit Guus, 23 december 2026)
+
+Nieuwe pagina's en feiten gaan pas live nadat review ze heeft gecontroleerd. Content levert daarom per nacht hoogstens twee branches:
+
+| Branch | Wat erin zit | Wie merget |
+| --- | --- | --- |
+| `nacht/<datum>-content` | nieuwe pagina's en elke wijziging met een nieuw of gewijzigd feit | review, na de feitencontrole |
+| `nacht/<datum>-content-klein` | taal, titel, meta, volgorde, opmaak, interne links, en een onjuiste bewering schrappen | content zelf, als alle controles groen zijn |
+
+- **Een feit** is een getal, maat, wattage, prijs of datum, en elke uitspraak over wat past, hoe iets werkt, waardoor een storing komt, wat mag of wat veilig is (trafo, dimmer, starter, voorschakelapparaat, 230 V, ombouw TL).
+- Twijfel je, dan gaat het naar review.
+- Zet in het commit-bericht per nieuw of gewijzigd feit één regel: `feit: <url> | <bewering> | <bron-url of sku> | geopend: ja/nee`. Een feit zonder bron gaat er niet in.
+- Dwingt de cloud een andere branchnaam af, noteer dan bij elke taak de echte branch en of het om feiten of om kleine wijzigingen gaat.
+
 ## Controles
 
 Voordat een team een branch klaarzet en voordat review mergt:
 
-1. `npm ci` en `npm run build` zonder fouten.
+1. `npm ci` en `npm run build` zonder fouten. De build leegt eerst `_site`, zodat pagina's van een vorige build niet meetellen.
 2. `npm run check` groen (sitemap, interne links, orphans, één H1, canonical, clusterlinks, shoplink, In dit artikel, agentdata, Bronnen en methode, minimale lengte (geen dunne pagina's), bron bij elk kenmerk in de kennisbank, llms.txt-SOP).
    Lees ook de samenvatting van `[links]` in de build: geen gids onder 5 uitgaande of 3 inkomende links in de tekst.
 3. `node scripts/design-gate.mjs <gewijzigde url's>` zonder nieuwe FOUT. De gate draait in de cloud met Google Chrome via `playwright-core` en toetst `DESIGN.md` in een echte browser op 390, 768 en 1440 px: overflow, contrast, tikdoelen, verboden stijlen en woorden, afbeeldingen. Zonder URL's draait hij alle pagina's (ruim een minuut); gebruik dat alleen bij wijzigingen aan sjablonen of CSS. Bekende afwijkingen staan in `scripts/design-gate.baseline.json`.
@@ -163,12 +177,26 @@ Donderdag bouwt development één innovatie of design uit `backlog` (soort `inno
 
 ## Tabelkolommen (exact, niet raden)
 
+`id` vult de database zelf; laat hem weg bij een insert.
+
 - `taken`: id, aangemaakt_op, bijgewerkt_op, datum, team, soort, titel, url, branch, status, notitie, aangemaakt_door
 - `backlog`: id, soort, titel, waarom, aanpak, meten, prio, status, url, aangemaakt_door, aangemaakt_op, bijgewerkt_op, resultaat
 - `keywords`: id, cluster, cluster_naam, prio, url, hoofdkeyword, volume, kd, paginatype, status, hub, secundair, ai_overview, rol_glg, notitie, bron, updated_at
 - `beslissingen`: id, aangemaakt_op, aangemaakt_door, soort, titel, toelichting, opties, advies, urgentie, status, antwoord, beslist_op
 - `instellingen`: sleutel, waarde, toelichting
-- `agent_runs`: id, gestart_op, dienst, samenvatting, commits, status (`ok`, `deels`, `mislukt`)
+- `agent_runs`: id, gestart_op, dienst, samenvatting, commits (lijst: `ARRAY['abc1234']`, of `null`), status (`ok`, `deels`, `mislukt`)
+- `wijzigingslog`: id, gemaakt_op, url, agent, trigger, wat, verwacht_effect, commit_sha (tekst), evaluatie_op (berekent de database zelf: nooit invullen), resultaat
+- `onderzoek`: id, sleutel (uniek), soort, samenvatting, data (jsonb), bron, opgehaald_op, geldig_tot (datum)
+- `prestatielog`: id, datum, url, keyword, positie, bron, pageviews_7d, shop_kliks_7d, notitie
+
+## Wijzigingslog
+
+Na 28 dagen moet te zien zijn welke wijziging hielp. Daarom, voor elk team dat een pagina wijzigt:
+
+1. **Eén rij per URL per ronde.** Bundel wat je die nacht aan een pagina doet in één rij.
+2. **`wat` is concreet:** welk onderdeel, wat er stond of ontbrak en wat er nu staat. Goed: "Tabel starterkeuze S2/S10 toegevoegd, titel ingekort van 72 naar 54 tekens." Fout: "Tekst, bronnen en/of titel bijgewerkt."
+3. **`verwacht_effect`** noemt een meetpunt: positie op een keyword, CTR of shop-kliks. Is het alleen een feitcorrectie, schrijf dan "geen, feitcorrectie".
+4. **`commit_sha` is verplicht zodra het live staat.** Wie naar `main` merget vult hem in. Gaat de branch langs review, dan maakt het team de rij zonder sha en vult review hem aan.
 
 ## Repo bereiken in een sessie
 

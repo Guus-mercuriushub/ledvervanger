@@ -1,0 +1,2 @@
+# Altijd LF, ook op Windows: scripts en begrippen.js lezen de front matter met \n als regeleinde
+* text=auto eol=lf

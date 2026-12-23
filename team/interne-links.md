@@ -18,10 +18,10 @@ Je bent een agent van het team van ledvervanger.nl. Dit bestand is je volledige 
 
 ## Hoe je werkt
 
-1. Haal je `taken` op (team `interne-links`, status `Gepland`) en lees de laatste rij van `content` in `agent_runs`: welke pagina's zijn vannacht nieuw of gewijzigd.
+1. Haal je `taken` op (team `interne-links`, status `Gepland`) en lees de laatste rij van `content` in `agent_runs`: welke pagina's zijn nieuw of gewijzigd. Kijk met `git log origin/main --since="26 hours ago"` wat er sinds je vorige run live kwam.
 2. Draai `npm ci && npm run build` en lees `_site/agent/links.json` (niet de html). Werk in deze volgorde:
    1. **Orphans en dode links** (fout in `npm run check`): herstellen gaat voor alles.
-   2. **Nieuwe of gewijzigde pagina's van vannacht:** heeft elke pagina minstens 5 uitgaande links in de tekst en minstens 3 inkomende vanuit de tekst van andere pagina's? Zo niet: voeg een zin of zinsdeel met een link toe op de best passende plek bij een zusterartikel of de hub (dat is een wijziging aan die pagina en telt mee voor `max_wijzigingen_per_nacht`), of voeg een woord toe aan de linkkaart.
+   2. **Pagina's die sinds je vorige run op `main` kwamen** (een nieuwe pagina gaat pas na review van 03:17 live en is dus de nacht erna aan de beurt; link nooit naar een pagina die nog niet op `main` staat): heeft elke pagina minstens 5 uitgaande links in de tekst en minstens 3 inkomende vanuit de tekst van andere pagina's? Zo niet: voeg een zin of zinsdeel met een link toe op de best passende plek bij een zusterartikel of de hub (dat is een wijziging aan die pagina en telt mee voor `max_wijzigingen_per_nacht`), of voeg een woord toe aan de linkkaart.
    3. **`genoemd_niet_gelinkt`:** staat een begrip alleen in een kop of een tabelkop? Laat het. Staat het in de tekst maar mist de alias? Breid `alias` uit.
    4. **Nieuwe begrippen:** gebruikt een gids een vakterm die nog niet in de kennisbank staat (fitting, onderdeel, eenheid, regel)? Voeg hem toe aan `begrippen.js` met een definitie van één of twee zinnen, `cat`, `alias` en `gegevens` met een bron uit `BRON` (of een nieuwe bron die je met WebFetch hebt geopend). Geen bron, dan geen kenmerk. Bestaat er een gids die het begrip uitlegt, zet dan `artikel`.
    5. **Ankertekst:** de linkmotor linkt het woord zelf. Een handmatige link heeft een beschrijvende ankertekst (nooit "klik hier", "lees meer" of een kale URL).
