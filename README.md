@@ -32,6 +32,8 @@ npm run build  # output in _site/
 ## Metingen (Supabase)
 - Project `ledvervanger` (ref `nsmlavwfthnaclusuqpq`, Frankfurt) in de organisatie Mercuriushub.
 - `src/js/track.js` stuurt gebeurtenissen naar de tabel `public.events`: pageview, wijzer_type, wijzer_optie, wijzer_uitkomst, wijzer_opnieuw, shop_klik, uitgaand, cta_klik, reken, scroll, tijd_op_pagina, fitting_bekeken. Andere scripts melden iets met `window.lvTrack('naam', { ... })`; een nieuwe naam moet ook in de check `event_bekend` van de tabel.
-- Geen cookies, geen IP: een willekeurige sessie-id in sessionStorage. Do Not Track en GPC worden gerespecteerd. Op localhost wordt niets verstuurd, behalve met `?lv-test` in de adresregel.
+- Geen cookies, geen IP: een willekeurige sessie-id in sessionStorage. Do Not Track en GPC worden gerespecteerd. Er wordt alleen gemeten op `www.ledvervanger.nl` en `ledvervanger.nl`, niet op Vercel-voorvertoningen en niet bij een gestuurde browser (`navigator.webdriver`). Op localhost wordt niets verstuurd, behalve met `?lv-test` in de adresregel.
+- Eigen bezoek niet meten: open een keer `https://www.ledvervanger.nl/?lv-intern=1` in elke browser en op elk apparaat dat je gebruikt. Weer aan: `?lv-intern=0`. De vlag staat in localStorage (`lv-intern`); een privévenster of gewiste sitegegevens vraagt de link opnieuw.
 - De site (publishable key) mag alleen toevoegen. Lezen kan alleen in het Supabase-dashboard.
-- Overzichten in het schema `rapport`: `per_dag`, `paginas_30_dagen`, `herkomst_30_dagen`, `wijzer_trechter_30_dagen`, `wijzer_uitkomsten_30_dagen`, `shop_kliks_30_dagen`, `apparaten_30_dagen`, `live`.
+- Overzichten in het schema `rapport`: `per_dag`, `paginas_30_dagen`, `herkomst_30_dagen`, `wijzer_trechter_30_dagen`, `wijzer_uitkomsten_30_dagen`, `shop_kliks_30_dagen`, `apparaten_30_dagen`, `sessies_per_dag`, `live`.
+- De overzichten lezen uit `rapport.events_schoon`: `public.events` zonder testsessies die begonnen voor 24 december 2026 (langer dan 60 minuten, of `utm_source=controle`). Ruwe rijen blijven staan. `live` toont alles. `sessies_per_dag` telt apart hoeveel bezoeken alleen een pageview hadden en hoeveel er zijn uitgesloten.
