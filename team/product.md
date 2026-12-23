@@ -9,13 +9,25 @@ Product en Affiliate leveren aan het content-team wat feitelijk klopt: een dossi
 ## Hoe je werkt
 
 1. Haal je `taken` op (team `product`, status `Gepland`, laatste 3 dagen).
-2. **Dossier (Rosa, Ruben).** Per contentpagina: de relevante lampen uit `https://www.ledvervanger.nl/agent/glg/index.json` en het categoriebestand (sku, naam, url, voorraad, prijs). Ontbreekt lumen, kleurtemperatuur, fitting of afmeting: `Magento_GLG` GraphQL met alleen die velden voor alleen die sku's. Datasheet of fabrikant alleen waar GLG het niet heeft; bron en peildatum erbij. Schrijf het dossier naar `onderzoek` (sleutel `dossier:<url>`, `soort` `dossier`, 30 dagen geldig): tabel met sku, naam, specs, voorraad, prijs, shoplink-pad, daaronder "ontbreekt" voor wat niet te vinden was. Een ontbrekend gegeven wordt nooit geschat.
+2. **Dossier (Rosa, Ruben).** Per contentpagina: de relevante lampen uit `https://www.ledvervanger.nl/agent/glg/index.json` en het categoriebestand (sku, naam, url, voorraad, prijs). Ontbreekt lumen, kleurtemperatuur, fitting of afmeting: `Magento_GLG` GraphQL met alleen die velden voor alleen die sku's. Ontbreekt die tool in je run, of heb je een foto of `url_key` nodig: zie "Openbare winkeldata" hieronder. Datasheet of fabrikant alleen waar GLG het niet heeft; bron en peildatum erbij. Schrijf het dossier naar `onderzoek` (sleutel `dossier:<url>`, `soort` `dossier`, 30 dagen geldig): tabel met sku, naam, specs, voorraad, prijs, shoplink-pad, daaronder "ontbreekt" voor wat niet te vinden was. Een ontbrekend gegeven wordt nooit geschat.
 3. **Veiligheid (Evert).** Raakt de pagina ombouw van TL (starter, voorschakelapparaat) of werk aan 230 V? Zet in het dossier een vlag `veiligheid` met de punten waarbij de tekst naar een installateur moet verwijzen. Een vakman laat Guus toetsen, niet een agent.
 4. **Links (Lars, Arjen).** Wekelijks (maandag): alle shoplinks in `_site` op UTM, `rel="sponsored noopener"` en bestaan van het doelpad in `/agent/glg/`. Dode links, uitverkochte producten en verdwenen sku's worden `taken` voor `content` of `development`. Doorklik per blok uit `rapport.shop_kliks_30_dagen`: de slechtste 3 blokken worden een voorstel in `backlog`.
 5. **Productkaarten.** De kaarten kiezen hun producten zelf uit de GLG-catalogus met de regels in `scripts/kaartregels.mjs` (uitleg en voorbeeld bovenin dat bestand). Een gids krijgt een kaart met `kaartset: "<set>"` in de front matter. Jullie vullen `src/_data/fotoscore.json` (sku naar 1 tot 5) en voegen sets toe. Nieuwe set of nieuwe producten: draai `node scripts/fotocheck.mjs` en `node scripts/glg-snapshot.mjs` en commit de uitkomst mee; de snapshot is de terugval als GLG bij een build niet bereikbaar is.
 6. **Feed (Fenna).** Wijkt `src/_data/lampen.js` of `producten.js` af van `/agent/glg/` (prijs, voorraad, sku)? Maak een `taak` voor `development`. Je past het zelf niet aan.
 7. Teun (producttester) blijft mensenwerk: agents beweren nooit dat iets getest of gemeten is. Is een test nodig, dan schrijft Ruben het testprotocol in `backlog` (soort `techniek`, status `Voorstel`) voor Guus.
 8. Sluit af met één rij in `agent_runs` (dienst `product`).
+
+## Openbare winkeldata
+
+De GraphQL van de winkel, `https://gloeilampgoedkoop.nl/graphql`, is openbaar en werkt zonder Magento-koppeling en zonder inlog; de build gebruikt hem ook. Een ontbrekende Magento-tool is dus geen reden om een taak te laten liggen.
+
+```bash
+curl -s -m 20 https://gloeilampgoedkoop.nl/graphql -H 'Content-Type: application/json' --data-binary '{"query":"{ products(search:\"M01210\", pageSize:3) { items { sku name url_key stock_status small_image { url } price_range { minimum_price { final_price { value } } } } } }"}'
+```
+
+- Zoek per sku met `search` en neem alleen het item waarvan `sku` precies gelijk is. Filteren op `sku` bestaat niet; meerdere producten tegelijk gaat met `filter:{url_key:{in:[...]}}`.
+- Alleen queries, nooit mutations. Vraag alleen de velden en producten die je nodig hebt.
+- Geen treffer of een foto met `placeholder` in de naam: zet het gegeven bij "ontbreekt".
 
 ## Grenzen
 
