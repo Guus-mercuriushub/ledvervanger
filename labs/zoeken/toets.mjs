@@ -1,6 +1,6 @@
-// node labs/zoeken/toets.mjs a|b|kw [-v]  meet hoe vaak het eerste antwoord klopt
-import fs from "node:fs"; import { maakZoeker } from "./zoek.js";
-const D = import.meta.dirname + "/", zoek = maakZoeker(JSON.parse(fs.readFileSync(D + "zoek-index.json")));
+// Eerst npm run build. node labs/zoeken/toets.mjs a|b|kw [-v]  meet hoe vaak het eerste antwoord klopt
+import fs from "node:fs"; import { maakZoeker } from "../../src/js/zoeken/zoek.js";
+const D = import.meta.dirname + "/", zoek = maakZoeker(JSON.parse(fs.readFileSync(D + "../../_site/zoek-index.json")));
 for (const s of process.argv.slice(2).filter((a) => a !== "-v")) {
   const t = JSON.parse(fs.readFileSync(`${D}toets-${s}.json`)); let een = 0, drie = 0, sit = 0, nSit = 0; const fout = [];
   for (const v of t) {

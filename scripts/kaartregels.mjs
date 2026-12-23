@@ -13,6 +13,9 @@
 // Volgorde: pins, dan de fotoscore (src/_data/fotoscore.json, sku -> 1 tot 5), dan de automatische fotocontrole
 // (scripts/fotocheck.json, gemaakt door scripts/fotocheck.mjs), dan een kleine wisseling per dag.
 
+// gewoon wit licht: geen rode, groene of andere gekleurde lampen
+const WIT = /^(?!.*\b(rood|groen|blauw|geel|oranje|zwart)\b)/i;
+
 export const SETS = {
   "t8-60": { cats: ["led-tl/t8-led-tl-buizen"], eis: { lengte: 60, naam: /EM\/Mains/ }, pins: ["700005", "700007", "700011", "700006"], cat: "led-tl/t8-led-tl-buizen.html", meer: "Bekijk alle LED TL-buizen T8", foto: "led-t8" },
   "t8-120": { cats: ["led-tl/t8-led-tl-buizen"], eis: { lengte: 120, naam: /EM\/Mains/ }, pins: ["700008", "700014", "700015", "700009", "700010"], cat: "led-tl/t8-led-tl-buizen.html", meer: "Bekijk alle LED TL-buizen T8", foto: "led-t8" },
@@ -27,8 +30,15 @@ export const SETS = {
   "g24d3-26": { cats: ["led-pl/led-pl-c-lampen"], eis: { fitting: "G24d-3" }, pins: ["700117", "700118"], cat: "led-pl/led-pl-c-lampen.html", meer: "Bekijk alle LED PL-C-lampen", foto: "led-pl-c" },
   "2g11-18": { cats: ["led-pl/led-pl-l-lampen"], eis: { fitting: "2G11", vervangt: 18 }, pins: ["700094", "700095"], cat: "led-pl/led-pl-l-lampen.html", meer: "Bekijk alle LED PL-L-lampen", foto: "led-pl-l" },
   "2g11-36": { cats: ["led-pl/led-pl-l-lampen"], eis: { fitting: "2G11", vervangt: 36 }, pins: ["700098", "700099"], cat: "led-pl/led-pl-l-lampen.html", meer: "Bekijk alle LED PL-L-lampen", foto: "led-pl-l" },
-  "gu10": { cats: ["led/gu10-spots", "led/gu10-spots/gu10-50mm"], eis: { fitting: "GU10", volt: 230 }, pins: ["700249", "700250", "700263", "532770"], cat: "led/gu10-spots.html", meer: "Bekijk alle LED-spots GU10", foto: "led-gu10" },
+  "gu10": { cats: ["led/gu10-spots", "led/gu10-spots/gu10-50mm"], eis: { fitting: "GU10", volt: 230 }, pins: ["700121", "700122", "532770"], cat: "led/gu10-spots.html", meer: "Bekijk alle LED-spots GU10", foto: "led-gu10" },
   "gu53": { cats: ["led/inbouwspots-12v-gu4-gu5-3/gu5-3-50mm"], eis: { fitting: "GU5.3", volt: 12 }, pins: ["302133", "532860", "145060"], cat: "led/inbouwspots-12v-gu4-gu5-3/gu5-3-50mm.html", meer: "Bekijk alle LED-spots GU5.3", foto: "led-gu53" },
+  // startpagina en zoekscherm: per wattage van de oude lamp
+  "e27-25": { cats: ["led-filament/standaardlampen"], eis: { fitting: "E27", volt: 230, vervangt: 25, naam: WIT }, pins: ["80100035093", "700181"], cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", foto: "lampen" },
+  "e27-40": { cats: ["led-filament/standaardlampen"], eis: { fitting: "E27", volt: 230, vervangt: 40, naam: WIT }, pins: ["533150", "300128"], cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", foto: "lampen" },
+  "e27-75": { cats: ["led-filament/standaardlampen"], eis: { fitting: "E27", volt: 230, vervangt: 75, naam: WIT }, pins: ["80100035096"], cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", foto: "lampen" },
+  "e14-25": { cats: ["led-filament/kaarslampen"], eis: { fitting: "E14", volt: 230, vervangt: 25, naam: WIT }, pins: ["80100035359", "52382700", "302103"], cat: "led-filament/kaarslampen.html", meer: "Bekijk alle LED-kaarslampen E14", foto: "lampen" },
+  "e14-40": { cats: ["led-filament/kaarslampen"], eis: { fitting: "E14", volt: 230, vervangt: 40, naam: WIT }, pins: ["533105", "C354W2700Kcldim"], cat: "led-filament/kaarslampen.html", meer: "Bekijk alle LED-kaarslampen E14", foto: "lampen" },
+  "g9": { cats: ["led/steeklampjes-g4-g9-gy6-35"], eis: { fitting: "G9", volt: 230 }, pins: ["G912V2W", "300154", "300152"], cat: "led/steeklampjes-g4-g9-gy6-35.html", meer: "Bekijk alle LED-lampjes G9", foto: "lampen" },
   // cluster 9
   "e14-kaars": { cats: ["led-filament/kaarslampen"], eis: { fitting: "E14", volt: 230, vorm: /kaars/i }, pins: ["700188"], cat: "led-filament/kaarslampen.html", meer: "Bekijk alle LED-kaarslampen E14", label: "LED-kaarslampen E14", foto: "lampen" }
 };
@@ -68,6 +78,8 @@ export const NAMEN = {
   "700095": { naam: "Lighto LED PL-L, 2G11, 8 W", regel: "Koel wit (840), 1000 lumen, vervangt 18 W" },
   "700098": { naam: "Lighto LED PL-L, 2G11, 16,5 W", regel: "Warm wit (830), 2100 lumen, vervangt 36 W" },
   "700099": { naam: "Lighto LED PL-L, 2G11, 16,5 W", regel: "Koel wit (840), 2100 lumen, vervangt 36 W" },
+  "700121": { naam: "Lighto LED-spot GU10, 4 W", regel: "Glas, warm wit (2700 K), 345 lumen" },
+  "700122": { naam: "Lighto LED-spot GU10, 4 W", regel: "Glas, warm wit (3000 K), 345 lumen" },
   "700249": { naam: "Lighto LED-spot GU10, 4 W", regel: "Warm wit (2700 K), net als je oude halogeenspot" },
   "700250": { naam: "Lighto LED-spot GU10, 4 W", regel: "Koel wit (4000 K), frisser licht" },
   "700263": { naam: "Lighto slimme LED-spot GU10, 4,9 W", regel: "Lichtkleur instelbaar van 1800 tot 6500 K, via Matter" },
@@ -129,7 +141,9 @@ export function tekst(p) {
     : (/slimme/i.test(p.naam) ? "slimme " : "") + "LED-" + (/filament/i.test(p.naam) ? "filament " : "")
       + (/kaars/i.test(p.vorm) ? "kaarslamp" : /kogel/i.test(p.vorm) ? "kogellamp" : /globe|ball/i.test(p.vorm) ? "globelamp" : /spot|reflector/i.test(p.vorm) || /^GU/.test(p.fitting || "") ? "spot" : /insteek|buis/i.test(p.vorm) || /^G[49]$/.test(p.fitting || "") ? "steeklampje" : "lamp");
   const maat = /TL-buis/.test(soort) ? (p.lengte ? `, ${p.lengte} cm` : "") : (p.fitting ? (/PL-/.test(soort) ? ", " : " ") + p.fitting : "");
-  const naam = `${p.merk ? p.merk + " " : ""}${soort.trim()}${maat}${p.watt ? `, ${nl(p.watt)} W` : ""}`;
+  // "LED-filamentlamp" is één woord; bij een kaars- of kogellamp staat "helder" al in de regel
+  const woord = soort.trim().replace("filament lamp", "filamentlamp").replace(/filament (?=\w)/, "");
+  const naam = `${p.merk ? p.merk + " " : ""}${woord}${maat}${p.watt ? `, ${nl(p.watt)} W` : ""}`;
   const code = (/\b(8\d\d) /.exec(p.naam) || [])[1], k = Number(p.kelvin);
   const kleur = /-/.test(p.kelvin || "") ? `lichtkleur instelbaar van ${p.kelvin.replace(/\s*-\s*/, " tot ")} K`
     : k ? `${k <= 2200 ? "extra warm wit" : k <= 3000 ? "warm wit" : k < 4000 ? "neutraal wit" : k < 5000 ? "koel wit" : "daglicht"} (${code || k + " K"})` : null;

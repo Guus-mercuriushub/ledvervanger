@@ -1,0 +1,64 @@
+{#- Header en menu voor de hele site. Inhoud: src/_data/menu.js, gedrag: src/js/menu.js, stijl: src/css/kop.css.
+    Zonder JavaScript zijn de kopjes, het zoekicoon en de menuknop gewone links. -#}
+{%- set loep %}<svg class="kop__icoon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>{% endset %}
+{%- set pijl %}<svg class="mn__ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>{% endset %}
+<header class="kop ground-inverse" data-kop>
+  <div class="wrap kop__bar">
+    <a class="skip-link" href="#inhoud">Naar de inhoud</a>
+    {% include "logo.njk" %}
+    <nav class="kop__nav" aria-label="Hoofdmenu">
+      <a href="/vervangen/" data-k="lamp"{% if page.url == '/vervangen/' %} aria-current="page"{% endif %}>Lamp vervangen</a>
+      <a href="/fittingen/" data-k="fit"{% if page.url == '/fittingen/' %} aria-current="page"{% endif %}>Fittingen</a>
+      <a href="/per-plek-in-huis/" data-k="plek"{% if page.url == '/per-plek-in-huis/' %} aria-current="page"{% endif %}>Per plek in huis</a>
+      <a href="/kennisbank/"{% if page.url == '/kennisbank/' %} aria-current="page"{% endif %}>Kennisbank</a>
+    </nav>
+    <div class="kop__rechts">
+      <a class="kop__zoek" href="/vervangen/" data-zoek-open aria-label="Zoeken">{{ loep | safe }}<span>Zoeken</span></a>
+      <a class="kop__tg" href="/vervangen/" data-menu-tg aria-label="Menu"><span>Sluiten</span><svg class="kop__open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="kop__dicht" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
+    </div>
+  </div>
+</header>
+<div class="mn ground-inverse" id="menu" data-menu data-t="lamp">
+  <div class="wrap">
+    <div class="mn__tabs"><button type="button" data-k="lamp" aria-expanded="false">Lamp</button><button type="button" data-k="fit" aria-expanded="false">Fitting</button><button type="button" data-k="plek" aria-expanded="false">Plek in huis</button></div>
+    <div class="mn__pn mn__pn--lamp">
+      <ul>
+        {%- for l in menu.lampen %}
+        <li><button type="button" aria-expanded="false"><span class="mn__fo"><img src="/img/lamp/nacht-oud-{{ l.k }}.webp" alt="" style="--w:{{ l.m[0] }}px;--h:{{ l.m[1] }}px" loading="lazy" decoding="async" width="{{ l.m[0] }}" height="{{ l.m[1] }}"><img src="/img/lamp/nacht-led-{{ l.k }}.webp" alt="" style="--w:{{ l.m[0] }}px;--h:{{ l.m[1] }}px" loading="lazy" decoding="async" width="{{ l.m[0] }}" height="{{ l.m[1] }}"></span><span class="mn__nm">{{ l.naam }}</span><span class="mn__cd">{{ l.code }}</span>{{ pijl | safe }}</button>
+          <div class="mn__gg">{% for a in l.links %}<a href="{{ a[0] }}">{{ a[1] }}</a>{% endfor %}<a class="mn__bt" href="{{ l.shop[0] | shop('menu', 'lamp-' ~ l.k) }}" rel="sponsored noopener">{{ l.shop[1] }}</a></div></li>
+        {%- endfor %}
+      </ul>
+      <div class="mn__onder"><button type="button" data-k="fit"><b>Weet je het niet? Kijk naar de voet</b></button><a class="mn__mob" href="/kennisbank/">Kennisbank</a><a href="/vervangen/">Alle gidsen</a></div>
+    </div>
+    <div class="mn__pn mn__pn--fit">
+      <ul>
+        {%- for f in menu.fittingen %}
+        <li><button type="button" aria-expanded="false"><span class="mn__fo"><span class="mn__vi" style="width:{{ f.m[0] }}px;height:{{ f.m[1] }}px"><img src="/img/lamp/nacht-voet-{{ f.beeld }}.webp" alt="" width="{{ f.m[0] | round }}" height="{{ f.m[1] | round }}" loading="lazy" decoding="async">{% if f.streep %}<i style="left:{{ f.streep[0] }}px;width:{{ f.streep[1] }}px"></i>{% endif %}</span></span><span class="mn__nm">{{ f.naam }}</span><span class="mn__cd">{{ f.maat }}</span>{{ pijl | safe }}</button>
+          <div class="mn__gg"><p>{{ f.tekst }}</p>{% for a in f.links %}<a href="{{ a[0] }}">{{ a[1] }}</a>{% endfor %}<a class="mn__bt" href="{{ f.shop[0] | shop('menu', 'fitting-' ~ f.k) }}" rel="sponsored noopener">{{ f.shop[1] }}</a></div></li>
+        {%- endfor %}
+      </ul>
+      <div class="mn__onder"><span>Ook:</span>{% for a in menu.ook %}<a href="{{ a[0] }}">{{ a[1] }}</a>{% endfor %}<a href="/fittingen/"><b>Alle fittingen</b></a></div>
+    </div>
+    <div class="mn__pn mn__pn--plek">
+      <ul>
+        {%- for p in menu.plekken %}
+        <li><button type="button" aria-expanded="false"><img class="mn__th" src="/img/{{ p.foto }}-960.webp" alt="" width="76" height="54" loading="lazy" decoding="async"><span class="mn__nm">{{ p.naam }}</span>{{ pijl | safe }}</button>
+          <div class="mn__pp">{% foto p.foto, "", { cls: "mn__pf", widths: [960, 1600], sizes: "(min-width: 900px) 65vw, 100vw", w: 1600, h: 1067 } %}
+            <div class="mn__lp">{% for l in p.lampen %}<a class="mn__lr" href="{{ l[0] }}"><img src="/img/lamp/nacht-oud-{{ l[1] }}.webp" alt="" width="54" height="54" loading="lazy" decoding="async"><span><b>{{ l[2] }}</b><small>{{ l[3] }}</small></span></a>{% endfor %}<a class="mn__bt" href="/per-plek-in-huis/#{{ p.id }}">{{ p.knop }}</a></div></div></li>
+        {%- endfor %}
+      </ul>
+      <div class="mn__onder"><a href="/per-plek-in-huis/"><b>Alle plekken op een rij</b></a><a class="mn__mob" href="/kennisbank/">Kennisbank</a><a href="/vervangen/">Alle gidsen</a></div>
+    </div>
+  </div>
+</div>
+<div class="zs ground-inverse" id="zoeken" data-zoekscherm role="dialog" aria-label="Zoeken">
+  <div class="wrap">
+    <form class="zf" role="search" action="/vervangen/">{{ loep | safe }}<label class="visually-hidden" for="zq">Welke lamp heb je?</label><input id="zq" data-q type="search" placeholder="Welke lamp heb je?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" data-wis hidden>Wissen</button></form>
+    <p class="zb" data-begrepen></p><p class="visually-hidden" role="status" data-stem></p>
+    <div class="zr" data-uit tabindex="-1"><div class="ze">
+      <div><h3>Vaak gezocht</h3>{% for z in [["LED TL-buis 120 cm", "led tl buis 120 cm"], ["GU10 dimbaar", "gu10 dimbaar"], ["Starter TL-lamp", "starter tl lamp"], ["PL-lamp", "pl lamp"], ["Gloeilamp vervangen door LED", "gloeilamp vervangen door led"]] %}<button type="button" data-zoek="{{ z[1] }}">{{ z[0] }}</button>{% endfor %}</div>
+      <div><h3>Weet je de naam niet? Omschrijf wat je ziet</h3>{% for z in ["klein lampje met twee pinnetjes", "lange buis in de garage", "lampje uit een kroonluchter", "spotje knippert", "oude tl weggooien"] %}<button type="button" data-zoek="{{ z }}">{{ z }}</button>{% endfor %}</div>
+      <div class="zl"><h2>Of kies wat erop lijkt</h2><ul>{% for z in [["TL-buis", "TL-buis", "t8"], ["Gloeilamp E27", "E27", "e27"], ["Kaarslamp E14", "E14", "e14"], ["Spot GU10", "GU10", "gu10"], ["Spot GU5.3", "GU5.3", "gu53"], ["Steeklampje G9", "G9", "g9"], ["PL-lamp", "PL-lamp", "g24d"]] %}<li><button type="button" data-zoek="{{ z[0] }}"><span class="zv"><img src="/img/lamp/nacht-voet-{{ z[2] }}.webp" alt="" width="110" height="112" loading="lazy" decoding="async"></span><b>{{ z[1] }}</b></button></li>{% endfor %}</ul></div>
+    </div></div>
+  </div>
+</div>

@@ -1,45 +1,23 @@
-// Startpagina: de rekenaar per plek. Kies een plek, stel het aantal lampen en de uren in; het bedrag rekent live mee.
-// Besparing per jaar = (oud - nieuw) W x uren x 365 / 1000 x € 0,30 x aantal. Zonder JavaScript staat de garage er al uitgerekend.
-const PRIJS = 0.3;
-const euro = (n) => '€ ' + n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-const r = document.querySelector('[data-rekenaar]');
-if (r) {
-  const $ = (s) => r.querySelector(s);
-  const $$ = (s) => [...r.querySelectorAll(s)];
-  const uren = $('[data-r-uren]'), aantal = $('[data-r-aantal]');
-  let plek = $$('[data-plek]')[0], n = Number(plek.dataset.n) || 1, gemeld = false;
-
-  const meld = () => {
-    if (gemeld) return;
-    gemeld = true;
-    window.lvTrack?.('reken', { blok: 'plekken', plek: plek.dataset.plek });
+// Startpagina: de stappen van de TL-buis lopen mee met het scrollen. De opmaak (vastzetten, stilstaande versie bij een laag venster
+// of prefers-reduced-motion) staat in home.css; hier staat alleen welke stap aan de beurt is.
+const baan = document.querySelector('[data-tl]');
+if (baan) {
+  const pin = baan.querySelector('[data-tl-pin]'), stappen = [...baan.querySelectorAll('li')];
+  let vorige = '', bezig = false;
+  const zet = () => {
+    bezig = false;
+    if (getComputedStyle(pin).position !== 'sticky') return;
+    const ruimte = baan.offsetHeight - pin.offsetHeight;
+    const p = Math.max(0, Math.min(.9999, (parseFloat(getComputedStyle(pin).top) - baan.getBoundingClientRect().top) / ruimte));
+    const k = Math.floor(p * stappen.length), v = Math.min(1, (p * stappen.length - k) * 1.15).toFixed(3);
+    if (vorige === k + v) return;
+    vorige = k + v;
+    stappen.forEach((li, i) => { li.classList.toggle('is-on', i === k); li.classList.toggle('was', i < k); });
+    stappen[k].style.setProperty('--v', v);
   };
-
-  function reken() {
-    const oud = Number(plek.dataset.oud), nieuw = Number(plek.dataset.nieuw), u = Number(uren.value);
-    const kwh = (w) => w * u * 365 / 1000 * PRIJS * n;
-    aantal.textContent = n;
-    $('[data-r-uren-out]').textContent = u;
-    $('[data-r-euro]').textContent = euro(kwh(oud) - kwh(nieuw));
-    $('[data-r-oud]').textContent = euro(kwh(oud));
-    $('[data-r-nieuw]').textContent = euro(kwh(nieuw));
-    uren.style.setProperty('--vul', ((u - Number(uren.min)) / (Number(uren.max) - Number(uren.min)) * 100).toFixed(1) + '%');
-  }
-
-  function kies(id) {
-    plek = $(`[data-plek="${id}"]`);
-    n = Number(plek.dataset.n) || 1;
-    $$('[data-plek]').forEach((el) => { el.hidden = el !== plek; });
-    $$('[data-plek-shop]').forEach((el) => { el.hidden = el.dataset.plekShop !== id; });
-    $$('[data-plek-foto]').forEach((el) => el.classList.toggle('is-on', el.dataset.plekFoto === id));
-    reken();
-  }
-
-  $$('input[name="plek"]').forEach((i) => i.addEventListener('change', () => { kies(i.value); meld(); }));
-  $('[data-r-plus]').addEventListener('click', () => { n = Math.min(n + 1, 40); reken(); meld(); });
-  $('[data-r-min]').addEventListener('click', () => { n = Math.max(n - 1, 1); reken(); meld(); });
-  uren.addEventListener('input', () => { reken(); meld(); });
-  r.classList.add('is-live');
-  reken();
+  const plan = () => { if (!bezig) { bezig = true; requestAnimationFrame(zet); } };
+  // alleen luisteren als de stappen in beeld zijn
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { addEventListener('scroll', plan, { passive: true }); plan(); } else removeEventListener('scroll', plan); }, { rootMargin: '50% 0px' }).observe(baan);
+  addEventListener('resize', plan);
+  zet();
 }

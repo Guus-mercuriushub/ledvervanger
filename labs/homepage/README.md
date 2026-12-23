@@ -1,6 +1,8 @@
 # Bouwopdracht: nieuwe homepage, testversie
 
-Besluit Guus, 23 december 2026: bouw een testversie die Guus kan rondklikken. **Niet mergen naar `main`** tot Guus de testversie goedkeurt.
+**Gebouwd op 23 december 2026** in opdracht van Guus ("Bouw nu de hele homepagina en zet hem live"), dus zonder losse testversie. Code: `src/index.njk`, `src/css/home.css`, `src/js/wijzer.js`, `src/js/home.js`; menu en footer in `src/_includes/menu.njk`, `base.njk` en `src/css/kop.css`. Dit bestand blijft als achtergrond bij de keuzes.
+
+Afwijkingen van de tekst hieronder: GU10 staat open bij binnenkomst (de eerste drie producten zijn dan meteen te zien, ook zonder JavaScript), de opening zegt 4 W in plaats van 5 W (gelijk aan de producten), en de zoekfunctie is meteen meegebouwd. Kort antwoord, alle gidsen en de regels staan nog op de startpagina. De rekenaar staat op `/per-plek-in-huis/`.
 
 ## Bronnen
 - `index.html` (hele pagina, desktop en mobiel), `lamp-aanwijzen.html`, `tl-animatie.html` (werkende scrollanimatie), `menu-1` tot `menu-3` met `-mobiel` (drie menuconcepten), `menu-4.html` (combinatie van 1 en 3, werkend: aanwijzen, tikken, toetsenbord). Dit is een ontwerp met vaste maten: neem het beeld over, niet de code.

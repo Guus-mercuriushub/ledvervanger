@@ -189,6 +189,6 @@ export default function (cfg) {
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
-    templateFormats: ["njk", "md"], htmlTemplateEngine: "njk", markdownTemplateEngine: "njk"
+    templateFormats: ["njk", "md", "11ty.js"], htmlTemplateEngine: "njk", markdownTemplateEngine: "njk"
   };
 }

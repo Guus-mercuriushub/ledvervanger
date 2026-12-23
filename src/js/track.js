@@ -93,7 +93,7 @@ document.addEventListener('click', (e) => {
   if (!a) return;
   let u; try { u = new URL(a.href, location.href); } catch { return; }
   const bron = a.closest('[data-wijzer]') ? 'wijzer' : a.closest('.hero') ? 'hero' : a.closest('footer') ? 'footer'
-    : a.closest('.nav') ? 'menu' : a.closest('[data-kolomkaart]') ? 'kolomkaart' : a.closest('.prod, .product, [data-product-card]') ? 'productkaart' : a.closest('article, .prose') ? 'tekst' : 'pagina';
+    : a.closest('.nav, .kop, [data-menu]') ? 'menu' : a.closest('[data-zoekscherm]') ? 'zoeken' : a.closest('[data-kolomkaart]') ? 'kolomkaart' : a.closest('.prod, .product, [data-product-card]') ? 'productkaart' : a.closest('article, .prose') ? 'tekst' : 'pagina';
   const tekst = kap((a.textContent || '').trim().replace(/\s+/g, ' '), 80);
   if (u.hostname.endsWith('gloeilampgoedkoop.nl')) {
     send('shop_klik', { bron, doel: kap(u.pathname, 200), content: kap(u.searchParams.get('utm_content'), 100), campagne: kap(u.searchParams.get('utm_campaign'), 100), tekst }, true);

@@ -3,18 +3,19 @@ layout: base.njk
 mainClass: read
 permalink: /per-plek-in-huis/
 title: "Per plek in huis: welke lamp zit er en welke LED past | Ledvervanger"
-description: "Garage, schuur, zolder, keuken, badkamer, gang en hobbyruimte: welke oude lamp zit er vaak, welke LED past en wat je bespaart met het aantal dat jij hebt."
+description: "Woonkamer, garage, schuur, zolder, keuken, badkamer, gang en hobbyruimte: welke oude lamp zit er vaak, welke LED past en wat je bespaart met het aantal dat jij hebt."
 scripts: ["/js/reken.js"]
 crumbs: [{ name: "Per plek in huis", href: "/per-plek-in-huis/" }]
 ---
 {%- from "macros.njk" import kruimels %}
 {%- set plekken = [
+  { id: "woonkamer", naam: "Woonkamer", foto: "woonkamer-lampen", alt: "Woonkamer met een eettafel: spots in het plafond, een hanglamp met filamentlampen en een wandlamp met kaarslampen", tekst: "Vaak een hanglamp met E27, spots GU10 in het plafond en een wandlamp met E14.", wat: "Gloeilamp E27", oud: 40, nieuw: 4, n: 3, gids: "/gloeilamp-vervangen-door-led/" },
   { id: "garage", naam: "Garage", foto: "garage", alt: "Garage met TL-armaturen aan het plafond boven een werkbank", tekst: "Vaak TL-armaturen met een T8-buis van 120 cm.", wat: "T8, 120 cm", oud: 36, nieuw: 18, n: 2, gids: "/tl-vervangen-door-led/" },
   { id: "schuur", naam: "Schuur", foto: "schuur", alt: "Houten schuur met een TL-armatuur boven gereedschap aan de wand", tekst: "Vaak één of twee TL-armaturen met een T8 van 60 of 120 cm.", wat: "T8, 60 cm", oud: 18, nieuw: 9, n: 1, gids: "/tl-vervangen-door-led/" },
   { id: "zolder", naam: "Zolder", foto: "zolder", alt: "Zolder onder een schuin dak met een TL-armatuur tegen de nok", tekst: "Vaak een TL-armatuur, soms een gewone lamp met een E27-fitting.", wat: "T8, 120 cm", oud: 36, nieuw: 18, n: 1, gids: "/tl-vervangen-door-led/" },
-  { id: "keuken", naam: "Keuken, onder de kastjes", foto: "keuken", alt: "Keuken met inbouwspots onder de bovenkastjes boven een houten werkblad", tekst: "Vaak halogeenspotjes op 12 V, soms dunne T5-buisjes.", wat: "GU5.3 op 12 V", oud: 20, nieuw: 4, n: 6, gids: "/halogeen-vervangen-door-led/#trafo" },
-  { id: "badkamer", naam: "Badkamer", foto: "badkamer", alt: "Badkamer met inbouwspots in het plafond boven een inloopdouche", tekst: "Vaak inbouwspots: GU10 op 230 V of GU5.3 op 12 V.", wat: "GU10", oud: 50, nieuw: 5, n: 4, gids: "/halogeen-vervangen-door-led/" },
-  { id: "gang", naam: "Gang en hal", foto: "gang", alt: "Hal met trap, kapstok en een bolle plafondlamp", tekst: "Vaak een plafondlamp met een PL-lamp met 2 pinnen.", wat: "PL-C, G24d-2", oud: 18, nieuw: 6.5, n: 1, gids: "/pl-lamp-vervangen-door-led/" },
+  { id: "keuken", naam: "Keuken, onder de kastjes", foto: "keuken-spots", alt: "Keuken met brandende spots onder de bovenkastjes boven het werkblad", tekst: "Vaak halogeenspotjes op 12 V, soms dunne T5-buisjes.", wat: "GU5.3 op 12 V", oud: 20, nieuw: 4, n: 6, gids: "/halogeen-vervangen-door-led/#trafo" },
+  { id: "badkamer", naam: "Badkamer", foto: "badkamer-spots", alt: "Badkamer met brandende inbouwspots in het plafond", tekst: "Vaak inbouwspots: GU10 op 230 V of GU5.3 op 12 V.", wat: "GU10", oud: 50, nieuw: 5, n: 4, gids: "/halogeen-vervangen-door-led/" },
+  { id: "gang", naam: "Gang en hal", foto: "gang-plafondlamp", alt: "Gang met een brandende plafondlamp", tekst: "Vaak een plafondlamp met een PL-lamp met 2 pinnen.", wat: "PL-C, G24d-2", oud: 18, nieuw: 6.5, n: 1, gids: "/pl-lamp-vervangen-door-led/" },
   { id: "hobby", naam: "Hobbyruimte", foto: "hobby", alt: "Hobbyruimte met een werkbank onder heldere TL-verlichting", tekst: "Vaak TL-armaturen, voor veel licht op de werkbank.", wat: "T8, 120 cm", oud: 36, nieuw: 18, n: 2, gids: "/tl-vervangen-door-led/" }
 ] %}
 <article class="wrap">

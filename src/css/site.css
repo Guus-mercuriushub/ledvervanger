@@ -839,3 +839,6 @@ main > .hero.hero--wijzer { height: auto; min-height: 0; padding-bottom: var(--s
 }
 .meetmelding p { margin: 0; font-size: var(--t-body); }
 .meetmelding .btn { flex: none; }
+/* bedrag blijft op één regel naast de teller */
+.plek__euro [data-euro] { white-space: nowrap; }
+@media (min-width: 1024px) { .plek__row { gap: var(--s-2); } .plek__euro [data-euro] { font-size: 21px; } }

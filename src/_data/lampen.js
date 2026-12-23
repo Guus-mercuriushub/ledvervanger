@@ -31,7 +31,7 @@ export default {
     label: "Halogeen",
     vraag: "Welke halogeenlamp heb je?",
     opties: [
-      { id: "gu10-35", code: "GU10", maat: "230 V", oudW: 35, nieuwW: 5, schatting: true, path: "led/gu10-spots.html", nieuw: "LED-spot GU10 (3,5 tot 5,5 W)" },
+      { id: "gu10-35", code: "GU10", maat: "230 V", oudW: 35, nieuwW: 4, schatting: true, path: "led/gu10-spots.html", nieuw: "LED-spot GU10 (3,5 tot 5,5 W)" },
       { id: "gu10-50", code: "GU10", maat: "230 V", oudW: 50, nieuwW: 5, schatting: true, path: "led/gu10-spots.html", nieuw: "LED-spot GU10 (3,5 tot 5,5 W)" },
       { id: "gu53-20", code: "GU5.3", maat: "12 V", oudW: 20, nieuwW: 4, schatting: true, path: "led/inbouwspots-12v-gu4-gu5-3/gu5-3-50mm.html", nieuw: "LED-spot GU5.3, 12 V (3 tot 7 W)", trafo: true },
       { id: "gu53-35", code: "GU5.3", maat: "12 V", oudW: 35, nieuwW: 5, schatting: true, path: "led/inbouwspots-12v-gu4-gu5-3/gu5-3-50mm.html", nieuw: "LED-spot GU5.3, 12 V (3 tot 7 W)", trafo: true },
