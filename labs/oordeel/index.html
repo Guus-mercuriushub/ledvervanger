@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Geschikt voor of sla over, prototype | Ledvervanger</title>
+<style>
+@font-face { font-family: "Mona Sans"; src: url("mona-sans-latin.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+/* de site: tokens en het bestaande antwoordblok, overgenomen uit system.css en site.css */
+:root {
+  --bg: #ffffff; --surface: #f1f3f5; --ink: #0f1720; --muted: #4a5562; --lime: #c8f04d; --accent-text: #3d5a00; --line-strong: #a9b3be;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --r-md: 12px; --t-small: 14px; --t-lead: 18px; --gut: 24px;
+  --shadow-kaart: 0 1px 2px rgba(15, 23, 32, .06), 0 6px 16px -4px rgba(15, 23, 32, .08), 0 24px 48px -12px rgba(15, 23, 32, .14);
+}
+@media (min-width: 640px) { :root { --gut: 48px; } }
+@media (min-width: 1024px) { :root { --gut: 80px; --t-lead: 20px; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 16px/1.55 "Mona Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.wrap { width: min(100% - 2 * var(--gut), 1280px); margin-inline: auto; }
+.gids { padding-block: var(--s-8); }
+h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 400; font-stretch: 104%; letter-spacing: -.04em; line-height: 1.05; text-wrap: balance; max-width: 900px; }
+.lead { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.5; max-width: 58ch; }
+.art-top { margin-top: var(--s-7); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+.kort { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); padding: var(--s-6); border-radius: var(--r-md); background: var(--bg); box-shadow: var(--shadow-kaart); }
+.kort p { font-size: var(--t-lead); line-height: 1.5; }
+.art-hero { border-radius: var(--r-md); overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
+.art-hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .art-top--foto { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: var(--s-8); }
+  .art-hero { aspect-ratio: auto; align-self: stretch; min-height: 320px; }
+  .art-hero img { position: absolute; inset: 0; }
+}
+@media (max-width: 639px) { .kort { padding: var(--s-5); } }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* OORDEEL: dit deel gaat naar site.css. Twee rijen onder elkaar, in de kaart met het korte antwoord. */
+/*oordeel:begin*/
+.oordeel { --rand: var(--s-6); container-type: inline-size; margin: 0 calc(-1 * var(--rand)) calc(-1 * var(--rand)); }
+.oordeel__rij { display: grid; gap: var(--s-3); padding: var(--s-5) var(--rand); }
+.oordeel__rij--over { background: var(--surface); border-radius: 0 0 var(--r-md) var(--r-md); padding-bottom: var(--rand); }
+.oordeel__kop { display: flex; align-items: center; gap: var(--s-3); font-size: 18px; font-weight: 500; font-stretch: 104%; letter-spacing: -.01em; line-height: 1.5; }
+/* de buis: aan of uit. Herhaalt alleen wat de kop al zegt. */
+.oordeel__kop::before { content: ""; flex: none; width: 28px; height: 8px; border-radius: 2px; border: 1.5px solid var(--ink); }
+.oordeel__rij--voor .oordeel__kop::before { background: var(--p-lime, var(--lime)); }
+.oordeel__lijst { display: grid; gap: var(--s-3); }
+.oordeel__lijst li { font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.oordeel__lijst a { display: inline-block; padding-block: 2px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.oordeel__lijst a:hover { text-decoration-color: currentColor; }
+@container (min-width: 560px) { .oordeel__rij { grid-template-columns: 172px minmax(0, 1fr); column-gap: var(--s-5); align-items: start; } }
+@media (max-width: 639px) { .oordeel { --rand: var(--s-5); } }
+/* smalle twee kolommen: de foto rekt niet mee met de langere kaart */
+@media (min-width: 900px) and (max-width: 1159px) { .art-top--foto:has(.oordeel) .art-hero { align-self: start; aspect-ratio: 4 / 5; min-height: 0; } }
+/*oordeel:eind*/
+</style>
+</head>
+<body>
+<main>
+<article class="wrap gids">
+  <h1>TL-buis vervangen door LED</h1>
+  <p class="lead">Een LED-buis verbruikt ongeveer de helft van een TL-buis. Of je hem zomaar kunt wisselen, hangt af van één onderdeel: de starter.</p>
+  <div class="art-top art-top--foto">
+    <section class="kort" aria-label="Kort antwoord">
+      <p><strong>T8 met starter:</strong> starter eruit, LED-starter erin, LED-buis erin. Je armatuur blijft zoals het is.</p>
+      <p><strong>Zonder starter, of een T5:</strong> het armatuur heeft een elektronisch voorschakelapparaat en moet om naar netspanning.</p>
+<div class="oordeel" data-oordeel data-pagina="/tl-vervangen-door-led/">
+  <div class="oordeel__rij oordeel__rij--voor">
+    <h2 class="oordeel__kop" id="t-voor">Geschikt voor</h2>
+    <ul class="oordeel__lijst" aria-labelledby="t-voor">
+      <li>een T8-buis van 60 of 120 cm in een armatuur met starter</li>
+      <li>een armatuur dat je wilt houden</li>
+    </ul>
+  </div>
+  <div class="oordeel__rij oordeel__rij--over">
+    <h2 class="oordeel__kop" id="t-over">Sla over als</h2>
+    <ul class="oordeel__lijst" aria-labelledby="t-over">
+      <li><span class="vh">Sla over als </span>er geen starter in zit. <a href="/voorschakelapparaat/">Lees eerst wat ombouwen vraagt</a></li>
+      <li><span class="vh">Sla over als </span>je armatuur zelf aan vervanging toe is. <a href="/led-tl-armatuur-of-buis/">Vergelijk buis en armatuur</a></li>
+    </ul>
+  </div>
+</div>
+    </section>
+    <div class="art-hero"><img src="garage-960.webp" width="960" height="720" alt="Garage met TL-armaturen aan het plafond boven een werkbank"></div>
+  </div>
+</article>
+
+<article class="wrap gids">
+  <h1>GU10 dimbaar: welke LED-spot en welke dimmer past</h1>
+  <p class="lead">Niet elke GU10 LED-spot is te dimmen. Je hebt een dimbare spot nodig én een dimmer die voor LED is gemaakt. Zo lees je dat in de productnaam.</p>
+  <div class="art-top art-top--foto">
+    <section class="kort" aria-label="Kort antwoord">
+      <p><strong>Twee voorwaarden:</strong> de spot moet dimbaar zijn en de dimmer moet voor LED geschikt zijn.</p>
+      <p><strong>Dimbaar:</strong> bij Gloeilampgoedkoop staat het in de naam. De Lighto-spots van 3 W en 4 W zijn er dimbaar vanaf € 1,99.</p>
+      <p><strong>Dimmer:</strong> de ondergrens in watt moet onder het totaal van je spots liggen. Zes spots van 4 W zijn samen 24 W.</p>
+<div class="oordeel" data-oordeel data-pagina="/gu10-dimbaar/">
+  <div class="oordeel__rij oordeel__rij--voor">
+    <h2 class="oordeel__kop" id="g-voor">Geschikt voor</h2>
+    <ul class="oordeel__lijst" aria-labelledby="g-voor">
+      <li>GU10-spots op 230 V, zonder trafo</li>
+      <li>een dimmer in de muur, in het snoer of in het stopcontact</li>
+    </ul>
+  </div>
+  <div class="oordeel__rij oordeel__rij--over">
+    <h2 class="oordeel__kop" id="g-over">Sla over als</h2>
+    <ul class="oordeel__lijst" aria-labelledby="g-over">
+      <li><span class="vh">Sla over als </span>je spot dunne pinnen heeft en op 12 V werkt. <a href="/gu5-3-led/">Ga naar GU5.3 LED</a></li>
+      <li><span class="vh">Sla over als </span>je een slimme spot hebt. Die dim je in de app. <a href="/gu10-led-kiezen/">Lees over slimme GU10-spots</a></li>
+    </ul>
+  </div>
+</div>
+    </section>
+    <div class="art-hero"><img src="spot-erin-960.webp" width="960" height="720" alt="Een spot wordt in een inbouwfitting in het plafond gedraaid"></div>
+  </div>
+</article>
+</main>
+</body>
+</html>

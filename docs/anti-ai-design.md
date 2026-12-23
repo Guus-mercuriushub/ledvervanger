@@ -44,3 +44,10 @@ Het lab voegt hieronder per run toe: datum, thema, bron, wat we overnemen en wat
 - **Bron: US DOE, kleurafstembare LED** (https://www.energy.gov/eere/ssl/understanding-led-color-tunable-products). Kleurtemperatuur en helderheid zijn aparte eigenschappen. Overgenomen: alleen kleurtemperatuur in dit prototype, geen helderheid vermengd.
 - **Doen:** vlak naast wit papier als vergelijking (geen verloop, geen gloed); één groot getal als uitkomst.
 - **Laten:** een slider met vrije waarde bij 4 vaste lampstanden; schermkleur als bewijs presenteren (de kleuren zijn indicatief en dat staat erbij).
+
+### 2026-12-22, thema: kort oordeel bij het antwoord (prototype labs/oordeel)
+- **Bron: NHS design system, Do and Don't lists** (https://service-manual.nhs.uk/design-system/components/do-and-dont-lists). De lijsten staan onder elkaar, ook op desktop: gebruikers lezen omlaag, niet opzij. De kop en elk punt vormen samen één zin. Schermlezers hebben de ontkenning bij elk punt nodig. Overgenomen: alle drie; "Sla over als" staat verborgen voor elk punt. Niet overgenomen: groene vinkjes en rode kruisen.
+- **Bron: NN/g, Inverted Pyramid** (https://www.nngroup.com/articles/inverted-pyramid/). Het belangrijkste eerst; wie eerder stopt heeft de kern. Overgenomen: het oordeel staat in de kaart met het antwoord, niet onderaan de gids.
+- **Getest in de echte pagina's op 320 tot 1440 px:** een langere antwoordkaart rekt de foto ernaast mee, tot ruim 1.000 px hoog tussen 900 en 1160 px. Test een blok dus ook in de gebouwde pagina, niet alleen in het lab.
+- **Doen:** wie afvalt krijgt een link naar de gids die wel past.
+- **Laten:** twee gelijke kaarten naast elkaar met groen en rood, vinkjes en kruisjes; voordelen en nadelen die de lezer niet aan zijn eigen lamp kan zien.
