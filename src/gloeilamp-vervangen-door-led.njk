@@ -67,14 +67,14 @@ scripts: ["/js/reken.js"]
 <section class="prose" aria-labelledby="vorm-h">
   <h2 id="vorm-h">Elke vorm heeft een LED-filamentlamp</h2>
   <p>Kies de LED in dezelfde vorm als je gloeilamp, dan past hij in je kap of armatuur. Per vorm vind je bij Gloeilampgoedkoop zowel de gloeilamp als de LED.</p>
-  <table>
+  <div class="tabel-wrap"><table class="tabel">
     <thead><tr><th scope="col">Vorm</th><th scope="col">Gloeilamp</th><th scope="col">LED-filament</th></tr></thead>
     <tbody>
       {%- for v in [["Standaardlamp", "gloeilampen/standaardlampen.html", "led-filament/standaardlampen.html", "standaard"], ["Kogellamp", "gloeilampen/kogellampen.html", "led-filament/kogellampen.html", "kogel"], ["Kaarslamp", "gloeilampen/kaarslampen.html", "led-filament/kaarslampen.html", "kaars"], ["Globelamp", "gloeilampen/globelampen.html", "led-filament/globelampen.html", "globe"], ["Kooldraadlamp", "gloeilampen/kooldraadlampen.html", "led/kooldraadlampen.html", "kooldraad"]] %}
       <tr><th scope="row">{{ v[0] }}</th><td><a class="link" href="{{ v[1] | shop('gloeilamp', 'vorm-' ~ v[3] ~ '-oud') }}" rel="sponsored noopener">Gloeilampen</a></td><td><a class="link" href="{{ v[2] | shop('gloeilamp', 'vorm-' ~ v[3] ~ '-led') }}" rel="sponsored noopener">LED-filament</a></td></tr>
       {%- endfor %}
     </tbody>
-  </table>
+  </table></div>
   <p>Over de kooldraadlamp met zichtbare gloeidraad, en de LED in dezelfde vorm, lees je meer bij de <a href="/vintage-lamp/">vintage lamp</a>.</p>
 </section>
 
