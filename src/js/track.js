@@ -5,12 +5,51 @@ const cfg = document.currentScript ? document.currentScript.dataset : document.q
 const URL_EVENTS = `${cfg.sbUrl}/rest/v1/events`;
 const KEY = cfg.sbKey;
 
-// Niet meten op de eigen machine of in een voorvertoning, en niet als de bezoeker 'Do Not Track' of GPC aanzet
+// Alleen meten op de echte site, dus niet op een Vercel-voorvertoning. Op de eigen machine alleen met ?lv-test.
+// Niet meten bij een gestuurde browser (navigator.webdriver), een robot of als de bezoeker 'Do Not Track' of GPC aanzet.
 const host = location.hostname;
+const productie = host === 'www.ledvervanger.nl' || host === 'ledvervanger.nl';
 const lokaal = host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
 const testmodus = new URLSearchParams(location.search).has('lv-test');
+// De user-agent wordt alleen hier bekeken, nooit bewaard of meegestuurd. Cubot is een telefoonmerk en telt gewoon mee.
+const robot = navigator.webdriver || /bot|crawler|spider|headless/i.test(navigator.userAgent.replace(/\bcubot/gi, ''));
 const weigert = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
-const aan = KEY && !weigert && (!lokaal || testmodus);
+
+// Eigen bezoek niet meten: ?lv-intern=1 zet een vlag in localStorage van deze browser, ?lv-intern=0 haalt hem weg.
+const VLAG = 'lv-intern';
+const heeftVlag = () => { try { return localStorage.getItem(VLAG) === '1'; } catch { return false; } };
+const keuze = new URLSearchParams(location.search).get(VLAG);
+const gekozen = keuze === '1' || keuze === '0';
+if (gekozen) {
+  let gelukt = false;
+  try {
+    if (keuze === '1') localStorage.setItem(VLAG, '1'); else localStorage.removeItem(VLAG);
+    gelukt = (localStorage.getItem(VLAG) === '1') === (keuze === '1');
+  } catch {}
+  // parameter uit de adresregel, zodat een gedeelde link niemand anders uitzet
+  const schoon = new URL(location.href);
+  schoon.searchParams.delete(VLAG);
+  history.replaceState(history.state, '', schoon);
+  meldKeuze(!gelukt ? 'Deze keuze kan niet worden bewaard: je browser blokkeert de opslag.'
+    : keuze === '1' ? 'Meten staat uit in deze browser. Je bezoek telt niet mee.'
+    : weigert ? 'De uitschakelvlag is weg. Je browser vraagt zelf om niet te meten, dus je bezoek telt nog steeds niet mee.'
+    : 'Meten staat weer aan in deze browser.');
+}
+const aan = KEY && !weigert && !(gekozen && keuze === '1') && ((productie && !robot) || (lokaal && testmodus));
+
+// Zichtbare melding die blijft staan tot je hem sluit; de tekst komt later in het blok, zodat een schermlezer hem voorleest
+function meldKeuze(tekst) {
+  const vak = document.createElement('div');
+  vak.className = 'meetmelding ground-inverse';
+  const p = document.createElement('p');
+  p.setAttribute('role', 'status');
+  const knop = document.createElement('button');
+  knop.type = 'button'; knop.className = 'btn btn--secondary'; knop.textContent = 'Sluiten';
+  knop.addEventListener('click', () => vak.remove());
+  vak.append(p, knop);
+  document.body.append(vak);
+  setTimeout(() => { p.textContent = tekst; }, 100);
+}
 
 function sessie() {
   try {
@@ -30,7 +69,8 @@ const device = w < 768 ? 'mobiel' : w < 1024 ? 'tablet' : 'desktop';
 const kap = (s, n) => (s == null ? null : String(s).slice(0, n));
 
 function send(event, props = {}, keepalive = false) {
-  if (!aan) { if (lokaal) console.debug('[lvTrack]', event, props); return; }
+  // de vlag bij elke melding lezen: zo stopt ook een tabblad dat al openstond
+  if (!aan || heeftVlag()) { if (lokaal) console.debug('[lvTrack]', event, props); return; }
   const body = {
     session_id: sid, event, path: kap(location.pathname, 300), referrer_host: kap(refHost, 200),
     utm_source: kap(utm.utm_source, 100), utm_medium: kap(utm.utm_medium, 100), utm_campaign: kap(utm.utm_campaign, 100),
