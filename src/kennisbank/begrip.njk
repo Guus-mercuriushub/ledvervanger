@@ -2,7 +2,6 @@
 layout: base.njk
 mainClass: read
 ogType: article
-updated: "2026-12-17"
 pagination:
   data: begrippen.eigen
   size: 1
@@ -10,6 +9,7 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/kennisbank/{{ b.slug }}/"
 eleventyComputed:
+  updated: "{{ b.updated or '2026-12-17' }}"
   title: "{{ b.term }}: wat is het? | Kennisbank Ledvervanger"
   description: "{{ b.kort }}"
 ---

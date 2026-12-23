@@ -143,7 +143,7 @@ const lijst = [
     kort: "Het voorschakelapparaat regelt de stroom door een TL- of PL-lamp. Conventioneel (spoel) werkt met een starter, elektronisch (HF) zonder.",
     gegevens: [{ p: "Soorten", w: "conventioneel (spoel, met starter) en elektronisch (HF, zonder starter)", bron: "rvoT5" }],
     verwant: ["starter", "t5", "2g11"] },
-  { slug: "trafo", term: "Trafo", cat: "onderdelen", alias: ["trafo", "trafo's", "transformator"],
+  { slug: "trafo", updated: "2026-12-22", term: "Trafo", cat: "onderdelen", alias: ["trafo", "trafo's", "transformator"],
     kort: "Een trafo zet 230 V om naar 12 V voor spots met een GU5.3-voet. Het wattbereik op een halogeentrafo geldt voor halogeen; voor LED is het bereik lager.",
     uitleg: ["Past de trafo niet bij de LED-spot, dan kan de spot flikkeren. Tel het wattage van alle spots op de trafo op en zoek de trafo op in de lijst van de lampfabrikant.", "Kies bij een 12V-trafo een LED-spot voor 12 V, niet voor 24 V."],
     gegevens: [{ p: "Uitgangsspanning bij GU5.3", w: "12 V", bron: null }, { p: "LED-bereik van geteste trafo's van 20 tot 70 W", w: "4 tot 14 W (Philips LED-lampen)", bron: "signifyTrafo" }],
