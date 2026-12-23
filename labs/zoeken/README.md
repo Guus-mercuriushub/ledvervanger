@@ -23,7 +23,20 @@ Alles draait in de browser: geen externe dienst, geen AI-kosten, geen cookies. S
 - Vervang ook de zoeker van de kennisbank niet stil: die blijft zoals hij is.
 
 ## Meten
-Een nieuw event `zoek` (migratie die `event_bekend` uitbreidt, alleen toevoegen): soort antwoord, herkende lamp, situatie, aantal gidsen, aantal tekens, wel of geen tikfout hersteld. **Nooit de zoektekst zelf**, want daar kan iets persoonlijks in staan. De zoektekst bewaren is een beslissing van Guus. Op `/privacy/` hoort er een zin bij; leg die tekst eerst aan Guus voor.
+**Event `zoek`** (migratie die `event_bekend` uitbreidt, alleen toevoegen): soort antwoord, herkende lamp, situatie, aantal gidsen, aantal tekens, wel of geen tikfout hersteld. In `events` komt nooit de zoektekst.
+
+**Zoekvragen bewaren** (akkoord Guus, 23 december 2026), precies zo:
+- Eigen tabel, los van `events`: alleen de tekst, de datum en het soort antwoord. Geen sessie-id, geen pad, geen apparaat, geen tijdstip.
+- Alleen de afgeronde vraag: als iemand even stopt met typen of iets aanklikt. Hoogstens 80 tekens, ook als regel in de database.
+- Filter in de browser: staat er een e-mailadres, link of lang nummer in, dan wordt de vraag niet verstuurd. Dezelfde regel in de database.
+- Do Not Track of Global Privacy Control aan: niets opslaan (zelfde regel als `track.js`).
+- De site mag alleen toevoegen, nooit lezen.
+- Na 90 dagen weg, automatisch. Alleen aantallen van vragen die vaker voorkwamen blijven over.
+- Overzicht voor de teams: meest gezocht, en vragen zonder goed antwoord.
+
+Tekst op `/privacy/`, gaat live samen met het opslaan en niet later:
+
+> Gebruik je de zoekfunctie, dan bewaren we wat je intypt, maximaal 90 dagen. We koppelen dat niet aan je bezoek, dus we weten niet wie het zocht. Typ geen persoonlijke gegevens in het zoekveld.
 
 ## Toets
 `node labs/zoeken/maak-index.mjs` en dan `node labs/zoeken/toets.mjs a b kw -v`. De vragen in a en b zijn geschreven door een aparte agent die de zoekregels niet kende; kw zijn 118 zoekopdrachten uit de keywordmap. Stand 23 december 2026:
