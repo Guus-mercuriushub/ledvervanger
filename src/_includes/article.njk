@@ -5,7 +5,7 @@ ogType: article
 ---
 {#- Vaste blogopbouw (doc "Blogtemplate ledvervanger.nl"): kop en byline, kort antwoord, In dit artikel, beeld, inhoud,
     vragen, gegevens in tabelvorm, bronnen en methode, begrippen, meer in het cluster, lees ook. -#}
-{%- from "macros.njk" import kruimels, agentdata, begriplijst, kolomkaart %}
+{%- from "macros.njk" import kruimels, agentdata, begriplijst, kolomkaart, kaart %}
 {%- set body = content | h2ids %}
 {%- set termen = begrippen.perPagina[page.url] or [] %}
 {%- set inhoud = body | toc %}
@@ -37,7 +37,9 @@ ogType: article
   </nav>
   </div>
 
-  {%- set hs = body | hoofdstukken(kaarten) %}
+  {%- set hs = body | hoofdstukken(kaarten, kaartset, page.fileSlug) %}
+  {#- kaartset in de front matter: een kaart uit scripts/kaartregels.mjs onder het eerste hoofdstuk -#}
+  {%- set eersteKaart %}{% if kaartset %}<div class="producten">{{ kaart(kaarten.sets[kaartset], page.fileSlug, kaartset ~ "-kaart", kaarten.datum, kaarten.sets[kaartset].label) }}</div>{% endif %}{% endset %}
   {{ hs.pre | safe }}
   {%- set slot %}
   {%- if faq %}
@@ -66,7 +68,7 @@ ogType: article
   <section class="kap kap--foto" aria-labelledby="{{ k.id }}">
     <div class="kap__kop">{{ k.kop | safe }}</div>
     <div class="kap__rechts"><div class="kap__plak">{{ k.foto | safe }}</div></div>
-    <div class="kap__tekst">{{ k.rest | safe }}</div>
+    <div class="kap__tekst">{{ k.rest | safe }}{% if k.id == hs.kapitels[0].id %}{{ eersteKaart | safe }}{% endif %}</div>
   </section>
   {%- else %}
   <div class="kapgroep">
@@ -74,7 +76,7 @@ ogType: article
       {%- for k in s.kapitels %}
       <section class="kap" aria-labelledby="{{ k.id }}" data-kap="{{ k.id }}" data-kap-set="{{ k.set if k.product }}">
         <div class="kap__kop">{{ k.kop | safe }}</div>
-        <div class="kap__tekst">{{ k.rest | safe }}</div>
+        <div class="kap__tekst">{{ k.rest | safe }}{% if k.id == hs.kapitels[0].id %}{{ eersteKaart | safe }}{% endif %}</div>
       </section>
       {%- endfor %}
       {%- if s.slot %}<div class="kap__slot">{{ slot | safe }}</div>{% endif %}

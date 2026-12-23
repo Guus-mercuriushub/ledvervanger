@@ -103,9 +103,9 @@ const lopendeTekst = (html) => {
   const i = html.indexOf("</nav>", html.indexOf('class="toc"'));
   if (i < 0) return 0;
   const eind = ['aria-labelledby="vragen"', 'class="agentdata"', 'aria-labelledby="bronnen-h"'].map((m) => html.indexOf(m, i)).filter((x) => x > 0);
-  // de kolomkaart (inhoud en product in de rechterkolom) is geen lopende tekst
+  // de kolomkaart (rechterkolom) en de productkaarten zijn geen lopende tekst
   const deel = html.slice(i, eind.length ? Math.min(...eind) : undefined);
-  return telWoorden(deel.replace(/<aside[^>]*data-kolomkaart[\s\S]*?<\/aside>/g, " "));
+  return telWoorden(deel.replace(/<aside[^>]*data-kolomkaart[\s\S]*?<\/aside>|<article class="pkaart[\s\S]*?<\/article>/g, " "));
 };
 const begrippen = (await import("../src/_data/begrippen.js")).default;
 for (const f of htmlFiles.filter((f) => !f.startsWith(path.join(SITE, "assets")))) {

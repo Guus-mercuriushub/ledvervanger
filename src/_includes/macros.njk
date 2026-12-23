@@ -51,9 +51,12 @@
     <a class="pkaart__cta" data-i="{{ loop.index0 }}" href="{{ p.path | shop(campagne, blok ~ '-' ~ loop.index) }}" rel="sponsored noopener" aria-label="Bekijk {{ p.naam }} bij Gloeilampgoedkoop"{% if not loop.first %} hidden{% endif %}><span class="pkaart__lang">Bekijk bij Gloeilampgoedkoop</span><span class="pkaart__kort">Bekijk de LED</span></a>
     {%- endfor %}
   </div>
+  {%- if set.meer %}
+  <a class="pkaart__meer" href="{{ set.cat | shop(campagne, blok ~ '-meer') }}" rel="sponsored noopener">{{ set.meer }}</a>
+  {%- endif %}
 </article>
 {%- else %}
-<p class="pkaart-leeg"><a class="link" href="{{ (set.cat if set else '') | shop(campagne, blok) }}" rel="sponsored noopener">Bekijk het aanbod</a></p>
+<p class="pkaart-leeg"><a class="link" href="{{ (set.cat if set else '') | shop(campagne, blok) }}" rel="sponsored noopener">{{ (set.meer if set else '') or 'Bekijk het aanbod' }}</a></p>
 {%- endif %}
 {% endmacro %}
 
@@ -148,7 +151,7 @@
       <p class="t-small muted">{{ p.regel }}</p>
       <a class="btn btn--secondary" href="{{ p.path | shop(p.campagne, 'kolomkaart-' ~ p.kapId) }}" rel="sponsored noopener">Bekijk bij Gloeilampgoedkoop</a>
       {%- endif %}
-      {%- if p.cat %}<a class="kkaart__cat" href="{{ p.cat | shop(p.campagne, 'kolomkaart-cat-' ~ p.kapId) }}" rel="sponsored noopener">{{ ('Meer ' ~ p.label) if p.label else 'Meer in deze categorie' }}</a>{% endif %}
+      {%- if p.cat %}<a class="kkaart__cat" href="{{ p.cat | shop(p.campagne, 'kolomkaart-cat-' ~ p.kapId) }}" rel="sponsored noopener">{{ p.meer or 'Meer in deze categorie' }}</a>{% endif %}
     </div>
     {%- endfor %}
     {%- if seg.slot %}<div class="kkaart__slot{% if not seg.kapitels.length %} is-on{% endif %}" data-kk="slot"><a class="kkaart__cat" href="#toc-h">Terug naar boven</a></div>{% endif %}

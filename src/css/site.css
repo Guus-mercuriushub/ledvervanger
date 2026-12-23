@@ -348,6 +348,8 @@ legend { padding: 0; }
   background: var(--p-lime); color: var(--p-ink); font: 500 16px/1.2 var(--font-text); text-align: center; text-decoration: none; transition: filter var(--dur) var(--ease);
 }
 .pkaart__cta[hidden] { display: none; }
+.pkaart__meer { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin: calc(var(--s-2) * -1) 0; font-size: var(--t-small); color: var(--p-ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.pkaart__meer:hover { text-decoration-color: currentColor; }
 .pkaart__cta:hover { filter: brightness(.94); color: var(--p-ink); }
 .pkaart :is(button, a):focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
 /* de morph: het product dat komt schuift mee in de swiperichting, het oude vervaagt */

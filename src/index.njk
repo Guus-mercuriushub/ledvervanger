@@ -98,7 +98,9 @@ faq:
             <template data-paar-set="{{ id }}">{{ macros.vergelijk(paar, "vervangwijzer", "wijzer-" ~ id, vergelijk.datum, true) }}</template>
             {%- endfor %}
             {%- for id, set in kaarten.sets %}
+            {%- if set.wijzer %}
             <template data-kaart-set="{{ id }}">{{ macros.kaart(set, "vervangwijzer", "wijzer-" ~ id, kaarten.datum, "Passende LED's voor je lamp") }}</template>
+            {%- endif %}
             {%- endfor %}
           </div>
         </div>

@@ -10,3 +10,4 @@ _site
 .taste-skill/*.png
 shots
 .design-gate
+.cache

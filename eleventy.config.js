@@ -31,7 +31,7 @@ export default function (cfg) {
   // (bijvoorbeeld div.prose) netjes gesloten en heropend. Een <figure class="kap-foto"> in een hoofdstuk gaat naar de
   // rechterkolom; zonder foto komt daar de kolomkaart met het product van het hoofdstuk (data-set uit de kaart-macro,
   // anders dat van het vorige hoofdstuk, anders het eerste van de pagina).
-  cfg.addFilter("hoofdstukken", (html, kaarten) => {
+  cfg.addFilter("hoofdstukken", (html, kaarten, kaartset, slug) => {
     const VOID = new Set(["img", "br", "hr", "input", "meta", "link", "source", "wbr", "col", "area", "base", "embed", "track"]);
     const re = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
     const stack = [];
@@ -71,17 +71,18 @@ export default function (cfg) {
       if (x.kind === "kop") kapitels.push({ id: x.id, tekst: kaal(x.body), kop: stuk(x), rest: "" });
       else if (x.kind === "rest" && kapitels.length) kapitels[kapitels.length - 1].rest += stuk(x);
     }
-    const eerste = (/data-set="([^"]+)"/.exec(html) || [])[1];
-    let vorige = eerste, camp = (/data-campagne="([^"]+)"/.exec(html) || [])[1];
+    // kaartset uit de front matter gaat voor: die kaart plaatst het sjabloon zelf onder het eerste hoofdstuk
+    if (kaartset && !kaarten.sets[kaartset]) throw new Error(`kaartset "${kaartset}" bestaat niet in scripts/kaartregels.mjs`);
+    const eerste = kaartset || (/data-set="([^"]+)"/.exec(html) || [])[1];
+    let vorige = eerste, camp = (/data-campagne="([^"]+)"/.exec(html) || [])[1] || slug;
     for (const k of kapitels) {
       const alles = k.kop + k.rest;
       const f = /<figure class="kap-foto"[\s\S]*?<\/figure>/.exec(alles);
       if (f) { k.foto = f[0]; k.kop = k.kop.replace(f[0], ""); k.rest = k.rest.replace(f[0], ""); }
       const sm = /data-set="([^"]+)"/.exec(alles);
       k.set = sm ? sm[1] : vorige; vorige = k.set;
-      const label = (new RegExp(`data-set="${k.set}"[^>]*data-label="([^"]*)"`).exec(html) || [])[1];
       const s = k.set && kaarten && kaarten.sets && kaarten.sets[k.set];
-      if (s) k.product = { ...(s.items[0] || {}), cat: s.cat, campagne: camp || "gids", label };
+      if (s) k.product = { ...(s.items[0] || {}), cat: s.cat, meer: s.meer, campagne: camp || "gids" };
     }
     // Rechterkolom in segmenten: opeenvolgende hoofdstukken zonder foto delen één kolomkaart, een foto breekt het segment.
     // Vragen en bronnen (slot) horen bij het laatste segment; eindigt de gids met een foto, dan krijgen ze een eigen segment.
