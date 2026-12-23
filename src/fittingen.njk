@@ -1,43 +1,74 @@
 ---
-layout: base.njk
-mainClass: read
+layout: article.njk
 permalink: /fittingen/
+cluster: fittingen
+paginatype: hub
+keyword: "fitting lamp"
+published: "2026-12-14"
+updated: "2026-12-23"
 title: "Welke fitting heb ik? Herken je lamp aan de voet | Ledvervanger"
-description: "Herken je lampvoet: GU10, GU5.3, G4, G9, R7s, T8, T5, G23, G24d, 2G11, E27, E14 en B22. Wat je eraan herkent en welke uitleg erbij hoort."
+description: "Herken je lampvoet: GU10, GU5.3, G4, G9, R7s, T8, T5, G23, G24d, 2G11, E27, E14 en B22d. Wat je eraan herkent en welke uitleg erbij hoort."
+h1: "Welke fitting heb ik?"
+lead: "Draai of trek de lamp eruit en kijk naar de voet. Vaak staat de code er ook op."
+heroFoto: "lampen"
+heroAlt: "Een TL-buis, een starter, een PL-lamp en een halogeenspot naast elkaar op een eiken tafel"
 crumbs: [{ name: "Fittingen", href: "/fittingen/" }]
+kort:
+  - "<strong>Schroefdraad:</strong> E27 is 27 mm breed, E14 is 14 mm breed."
+  - "<strong>Twee pinnen:</strong> GU10 heeft dikke koppen en draai je vast, GU5.3 en G4 hebben dunne rechte pinnen."
+  - "<strong>Buis of insteeklamp:</strong> T8 is 26 mm dik, T5 is 16 mm dik. PL-lampen herken je aan de plastic voet."
+faq:
+  - v: "Wat betekent het getal in een fittingcode?"
+    a: "Het getal is een maat in millimeter. Bij E27 en E14 is dat de breedte van de schroefdraad, 27 en 14 mm. Bij GU10 en G4 is het de afstand tussen de pinnen, 10 en 4 mm. Meet je de voet van je oude lamp met een liniaal, dan weet je dus vaak al welke code erbij hoort."
+  - v: "Past een E14-lamp in een E27-fitting?"
+    a: "Nee. De schroefdraad van E14 is 14 mm breed en die van E27 is 27 mm. Een E14-lamp is dus te smal voor een E27-fitting, en een E27-lamp te breed voor een E14-fitting. Kies een LED met dezelfde code als je oude lamp."
+bronnen:
+  - { label: "Wikipedia: Edison screw", href: "https://en.wikipedia.org/wiki/Edison_screw", wat: "diameter van de schroefdraad bij E27 en E14" }
+  - { label: "Wikipedia: Bi-pin lamp base", href: "https://en.wikipedia.org/wiki/Bi-pin_lamp_base", wat: "afstand tussen de pinnen bij GU10, G4 en G13" }
+  - { label: "Philips Hue: lampmaten en fittingen", href: "https://www.philips-hue.com/nl-be/explore-hue/blog/bulb-size-guide", wat: "de bajonetfitting B22d" }
+gegevens:
+  - { p: "Diameter schroefdraad E27", w: "27 mm", bron: { label: "Wikipedia: Edison screw", href: "https://en.wikipedia.org/wiki/Edison_screw" } }
+  - { p: "Diameter schroefdraad E14", w: "14 mm", bron: { label: "Wikipedia: Edison screw", href: "https://en.wikipedia.org/wiki/Edison_screw" } }
+  - { p: "Afstand tussen de pinnen GU10", w: "10 mm", bron: { label: "Wikipedia: Bi-pin lamp base", href: "https://en.wikipedia.org/wiki/Bi-pin_lamp_base" } }
+  - { p: "Afstand tussen de pinnen G4", w: "4 mm", bron: { label: "Wikipedia: Bi-pin lamp base", href: "https://en.wikipedia.org/wiki/Bi-pin_lamp_base" } }
+verwant:
+  - { label: "GU10 fitting", href: "/gu10-fitting/", foto: "spot-erin", line: "Herken hem aan de pinnen, 230 V zonder trafo" }
+  - { label: "T8 of T5?", href: "/t8-of-t5/", foto: "hobby", line: "Herken je buis aan de dikte" }
+  - { label: "Gloeilamp vervangen door LED", href: "/gloeilamp-vervangen-door-led/", foto: "woonkamer", line: "E27 en E14, met het wattage erbij" }
 ---
-{%- from "macros.njk" import kruimels %}
 {%- set lijst = [
-  { code: "GU10", wat: "Spot met twee korte pinnen met een dikke kop. Drukken en draaien. 230 V.", href: "/halogeen-vervangen-door-led/#gu10" },
-  { code: "GU5.3", wat: "Spot met twee dunne rechte pinnen. Recht eruit trekken. 12 V met een trafo.", href: "/halogeen-vervangen-door-led/#gu53" },
+  { code: "GU10", wat: "Spot met twee korte pinnen met een dikke kop. Drukken en draaien. 230 V.", href: "/gu10-fitting/" },
+  { code: "GU5.3", wat: "Spot met twee dunne rechte pinnen. Recht eruit trekken. 12 V met een trafo.", href: "/gu5-3-led/" },
   { code: "T8", wat: "TL-buis van 26 mm dik, 60 tot 150 cm lang. Meestal met starter.", href: "/tl-vervangen-door-led/" },
-  { code: "T5", wat: "TL-buis van 16 mm dik, zonder starter.", href: "/tl-vervangen-door-led/#t5" },
+  { code: "T5", wat: "TL-buis van 16 mm dik, zonder starter.", href: "/t8-of-t5/" },
   { code: "G23", wat: "PL-S: één dubbele buis op een plastic voet met 2 pinnen.", href: "/pl-lamp-vervangen-door-led/#voet" },
   { code: "G24d", wat: "PL-C: twee dubbele buizen op een voet met 2 pinnen. Het getal erachter (1, 2, 3) zegt hoe de nokjes staan.", href: "/pl-lamp-vervangen-door-led/#voet" },
   { code: "2G11", wat: "PL-L: lange platte lamp met 4 pinnen op een rij.", href: "/pl-lamp-vervangen-door-led/#vier-pinnen" },
   { code: "G4", wat: "Steeklampje met twee dunne rechte pinnen.", href: "/g4-led/" },
   { code: "G9", wat: "Steeklampje met twee gebogen lusjes.", href: "/g9-led/" },
-  { code: "R7s", wat: "Staaflamp met aan beide kanten een contact.", href: site.glgBlogHalogeen, extern: true },
-  { code: "E27", wat: "Grote schroefdraad van 27 mm.", href: null },
-  { code: "E14", wat: "Kleine schroefdraad van 14 mm.", href: null },
-  { code: "B22", wat: "Insteek met twee nokjes, een kwartslag draaien.", href: null }
+  { code: "R7s", wat: "Staaflamp met aan beide kanten een contact.", href: "/halogeen-lampjes/" },
+  { code: "E27", wat: "Grote schroefdraad van 27 mm.", href: "/kennisbank/e27/", kb: true },
+  { code: "E14", wat: "Kleine schroefdraad van 14 mm.", href: "/kennisbank/e14/", kb: true },
+  { code: "B22d", id: "b22", wat: "Insteek met twee nokjes, een kwartslag draaien.", href: "/kennisbank/b22d/", kb: true }
 ] %}
-<article class="wrap">
-  {{ kruimels(crumbs) }}
-  <header class="art-head">
-    <h1>Welke fitting heb ik?</h1>
-    <p class="t-lead">Draai of trek de lamp eruit en kijk naar de voet. Vaak staat de code er ook op.</p>
-  </header>
-  <div class="art-hero" style="--pos: 50% 50%">{% foto "lampen", "Een TL-buis, een starter, een PL-lamp en een halogeenspot naast elkaar op een eiken tafel", { eager: true, sizes: "(min-width: 1440px) 1280px, 100vw" } %}</div>
-  <div class="tabel-wrap wide">
-    <table class="tabel">
-      <caption>Fittingen en waar je ze aan herkent</caption>
-      <thead><tr><th scope="col">Code</th><th scope="col">Waar je hem aan herkent</th><th scope="col">Uitleg</th></tr></thead>
-      <tbody>
-        {%- for f in lijst %}
-        <tr id="{{ f.code | lower | replace('.', '') }}"><td>{{ f.code }}</td><td>{{ f.wat }}</td><td>{% if f.href %}<a class="link" href="{{ f.href }}"{% if f.extern %} rel="noopener"{% endif %}>{% if f.extern %}Blog Gloeilampgoedkoop{% else %}Lees de gids{% endif %}</a>{% else %}<span class="muted">Uitleg volgt</span>{% endif %}</td></tr>
-        {%- endfor %}
-      </tbody>
-    </table>
-  </div>
-</article>
+<section class="prose" aria-labelledby="codes">
+  <h2 id="codes">Welke code hoort bij welke voet?</h2>
+  <p>Zoek de beschrijving die bij jouw lamp past. De code in de eerste kolom moet op de nieuwe LED hetzelfde zijn. Bij een buis staan hier T8 en T5: dat is de dikte van de buis.</p>
+</section>
+<div class="tabel-wrap wide">
+  <table class="tabel">
+    <caption>Fittingen en waar je ze aan herkent</caption>
+    <thead><tr><th scope="col">Code</th><th scope="col">Waar je hem aan herkent</th><th scope="col">Uitleg</th></tr></thead>
+    <tbody>
+      {%- for f in lijst %}
+      <tr id="{{ f.id or (f.code | lower | replace('.', '')) }}"><td>{{ f.code }}</td><td>{{ f.wat }}</td><td><a class="link" href="{{ f.href }}" aria-label="{{ 'Kennisbank' if f.kb else 'Gids' }} over {{ f.code }}">{{ 'Kennisbank' if f.kb else 'Gids' }}</a></td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+
+<section class="prose" aria-labelledby="daarna">
+  <h2 id="daarna">Je weet de fitting, en nu?</h2>
+  <p>Kies een LED met dezelfde code. Bij GU10, E27 en E14 draai je de LED er direct in. Een GU5.3-spot werkt op 12 V: kijk dan eerst naar de <a href="/led-trafo/">trafo</a>. Bij een steeklampje controleer je de spanning, zie <a href="/g4-led/">G4</a> en <a href="/g9-led/">G9</a>.</p>
+  <p>Heb je een gewone lamp met schroefdraad? Bekijk de <a href="{{ 'led-filament/standaardlampen.html' | shop('fittingen', 'e27') }}" rel="sponsored noopener">LED-filamentlampen</a> bij Gloeilampgoedkoop, of lees eerst <a href="/gloeilamp-vervangen-door-led/">gloeilamp vervangen door LED</a>.</p>
+</section>
