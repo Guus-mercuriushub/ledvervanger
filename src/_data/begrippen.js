@@ -175,7 +175,7 @@ const lijst = [
     uitleg: ["Warmwit ligt volgens de RVO rond 2900 tot 3000 K. Licht van 4000 K heet bij Gloeilampgoedkoop en op deze site koel wit (lichtkleur 840); daglicht, zoals bij lichtkleur 865, is 6500 K. De RVO noemt 3300 tot 4000 K neutraalwit.", "Kleurtemperatuur zegt niets over hoe natuurgetrouw kleuren eruitzien; daarvoor kijk je naar de kleurweergave (Ra)."],
     gegevens: [{ p: "Eenheid", w: "kelvin (K)", bron: "rvoLed" }, { p: "Extra warmwit", w: "2000 tot 2900 K", bron: "rvoLed" }, { p: "Warmwit", w: "2900 tot 3000 K", bron: "rvoLed" }, { p: "Neutraalwit (indeling RVO)", w: "3300 tot 4000 K", bron: "rvoLed" }],
     verwant: ["lichtkleurcode", "ra"] },
-  { slug: "lichtkleurcode", term: "Lichtkleurcode (830, 840, 865)", cat: "licht", alias: ["lichtkleur", "830", "840", "865"],
+  { slug: "lichtkleurcode", term: "Lichtkleurcode (830, 840, 865)", titel: "Lichtkleurcode 830, 840, 865: wat is het? | Ledvervanger", cat: "licht", alias: ["lichtkleur", "830", "840", "865"],
     kort: "Een lichtkleurcode als 840 heeft drie cijfers: het eerste is de klasse van de kleurweergave (8 = Ra 80 tot 89), de laatste twee de kleurtemperatuur gedeeld door 100 (40 = 4000 K).",
     uitleg: ["830 is dus Ra 80 tot 89 bij 3000 K (warmwit), 840 is 4000 K (koel wit) en 865 is 6500 K (daglicht).", "Begint de code met 9, zoals 930, dan is de kleurweergave Ra 90 of hoger."],
     gegevens: [{ p: "Eerste cijfer", w: "klasse kleurweergave: 7 = Ra 70 tot 79, 8 = Ra 80 tot 89, 9 = Ra 90 of meer", bron: "iec" }, { p: "Laatste twee cijfers", w: "kleurtemperatuur / 100 (30 = 3000 K)", bron: "iec" }, { p: "Voorbeeld", w: "830 = Ra 80, 3000 K", bron: "iec" }],

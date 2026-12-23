@@ -10,7 +10,7 @@ pagination:
 permalink: "/kennisbank/{{ b.slug }}/"
 eleventyComputed:
   updated: "{{ b.updated or '2026-12-17' }}"
-  title: "{{ b.term }}: wat is het? | Kennisbank Ledvervanger"
+  title: "{% if b.titel %}{{ b.titel }}{% else %}{{ b.term }}: wat is het? | Kennisbank Ledvervanger{% endif %}"
   description: "{{ b.kort }}"
 ---
 {%- from "macros.njk" import kruimels, agentdata, begriplijst %}
