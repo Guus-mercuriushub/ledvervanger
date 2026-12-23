@@ -98,7 +98,9 @@ faq:
             <template data-paar-set="{{ id }}">{{ macros.vergelijk(paar, "vervangwijzer", "wijzer-" ~ id, vergelijk.datum, true) }}</template>
             {%- endfor %}
             {%- for id, set in kaarten.sets %}
+            {%- if set.wijzer %}
             <template data-kaart-set="{{ id }}">{{ macros.kaart(set, "vervangwijzer", "wijzer-" ~ id, kaarten.datum, "Passende LED's voor je lamp") }}</template>
+            {%- endif %}
             {%- endfor %}
           </div>
         </div>
@@ -238,7 +240,7 @@ faq:
   <div class="wrap">
     <div class="section-head"><h2 id="gids-h">Alle gidsen</h2><p>Per soort lamp: eerst het overzicht, dan de gidsen die één vraag beantwoorden.</p></div>
     <div class="register">
-      {%- for key in ["tl", "gloeilamp", "halogeen"] %}
+      {%- for key in ["tl", "gloeilamp", "halogeen", "fittingen"] %}
       {%- set c = clusters[key] %}
       <div class="register__groep">
         <h3 class="register__kop"><a href="{{ c.hub.href }}">{{ c.hub.label }}</a></h3>

@@ -5,7 +5,7 @@ ogType: article
 ---
 {#- Vaste blogopbouw (doc "Blogtemplate ledvervanger.nl"): kop en byline, kort antwoord, In dit artikel, beeld, inhoud,
     vragen, gegevens in tabelvorm, bronnen en methode, begrippen, meer in het cluster, lees ook. -#}
-{%- from "macros.njk" import kruimels, agentdata, begriplijst, kolomkaart %}
+{%- from "macros.njk" import kruimels, agentdata, begriplijst, kolomkaart, kaart %}
 {%- set body = content | h2ids %}
 {%- set termen = begrippen.perPagina[page.url] or [] %}
 {%- set inhoud = body | toc %}
@@ -37,23 +37,13 @@ ogType: article
   </nav>
   </div>
 
-  {%- set hs = body | hoofdstukken(kaarten) %}
+  {%- set hs = body | hoofdstukken(kaarten, kaartset, page.fileSlug) %}
+  {#- kaartset in de front matter: een kaart uit scripts/kaartregels.mjs onder het eerste hoofdstuk -#}
+  {%- set eersteKaart %}{% if kaartset %}<div class="producten">{{ kaart(kaarten.sets[kaartset], page.fileSlug, kaartset ~ "-kaart", kaarten.datum, kaarten.sets[kaartset].label) }}</div>{% endif %}{% endset %}
   {{ hs.pre | safe }}
-  {%- for k in hs.kapitels %}
-  <section class="kap{% if k.foto %} kap--foto{% endif %}" aria-labelledby="{{ k.id }}">
-    <div class="kap__kop">{{ k.kop | safe }}</div>
-    <aside class="kap__rechts"{% if not k.foto %} aria-label="Hoofdstuk {{ loop.index }}: inhoud en product" data-kolomkaart{% endif %}>
-      {%- if k.foto %}<div class="kap__plak">{{ k.foto | safe }}</div>
-      {%- else %}{{ kolomkaart(k, hs.kapitels, loop.index, faq, termen) }}{% endif %}
-    </aside>
-    <div class="kap__tekst">{{ k.rest | safe }}</div>
-  </section>
-  {%- endfor %}
-
-  <div class="kap kap--slot">
-  <div class="kap__kop">
+  {%- set slot %}
   {%- if faq %}
-  <section class="prose" aria-labelledby="vragen">
+  <section class="prose" aria-labelledby="vragen" data-kap="vragen">
     <h2 id="vragen">Vragen</h2>
   </section>
   <div class="faq">
@@ -64,16 +54,37 @@ ogType: article
   {%- set st = page.url | stellingen({ paginatype: paginatype, cluster: cluster, keyword: keyword, kort: kort, steps: steps, faq: faq, bronnen: bronnen, gegevens: gegevens, updated: (updated or site.updated), reken: (content | bevat("kWh")) }, clusters, termen) %}
   {{ agentdata(page.url | itemId, st, eigenschappen) }}
 
-  <section class="prose bronnen" aria-labelledby="bronnen-h">
+  <section class="prose bronnen" aria-labelledby="bronnen-h" data-kap="bronnen-h">
     <h2 id="bronnen-h">Bronnen en methode</h2>
     {%- if bronnen %}
     <ul>{% for b in bronnen %}<li><a href="{{ b.href }}" rel="noopener">{{ b.label }}</a>{% if b.wat %}: {{ b.wat }}{% endif %}</li>{% endfor %}</ul>
     {%- endif %}
     <p class="t-small muted">Zo is deze gids gemaakt: de tekst wordt met hulp van AI geschreven. Feiten komen alleen uit {% if bronnen %}de bronnen hierboven en {% endif %}de productgegevens van Gloeilampgoedkoop{% if not bronnen %} en uit de gidsen waar deze pagina naar linkt, die hun eigen bronnen noemen{% endif %}; prijzen en voorraad zijn van {{ kaarten.datum }}. Staat iets niet in een bron, dan staat het niet op deze pagina. Besparingen zijn berekend met € 0,30 per kWh en 3 uur per dag, tenzij anders vermeld.</p>
   </section>
+  {%- endset %}
+  {%- for s in hs.segmenten %}
+  {%- if s.foto %}
+  {%- set k = s.kapitels[0] %}
+  <section class="kap kap--foto" aria-labelledby="{{ k.id }}">
+    <div class="kap__kop">{{ k.kop | safe }}</div>
+    <div class="kap__rechts"><div class="kap__plak">{{ k.foto | safe }}</div></div>
+    <div class="kap__tekst">{{ k.rest | safe }}{% if k.id == hs.kapitels[0].id %}{{ eersteKaart | safe }}{% endif %}</div>
+  </section>
+  {%- else %}
+  <div class="kapgroep">
+    <div class="kapgroep__tekst">
+      {%- for k in s.kapitels %}
+      <section class="kap" aria-labelledby="{{ k.id }}" data-kap="{{ k.id }}" data-kap-set="{{ k.set if k.product }}">
+        <div class="kap__kop">{{ k.kop | safe }}</div>
+        <div class="kap__tekst">{{ k.rest | safe }}{% if k.id == hs.kapitels[0].id %}{{ eersteKaart | safe }}{% endif %}</div>
+      </section>
+      {%- endfor %}
+      {%- if s.slot %}<div class="kap__slot">{{ slot | safe }}</div>{% endif %}
+    </div>
+    <aside class="kapgroep__rechts" aria-label="Kolomkaart{{ (' ' ~ loop.index) if hs.segmenten.length > 1 }}: inhoud en product" data-kolomkaart data-nolink>{{ kolomkaart(s, hs.kapitels, faq) }}</aside>
   </div>
-  <aside class="kap__rechts" aria-label="Inhoud van dit artikel" data-kolomkaart>{{ kolomkaart(null, hs.kapitels, 0, faq, termen) }}</aside>
-  </div>
+  {%- endif %}
+  {%- endfor %}
 
   {%- if termen.length %}
   <section class="prose begrippen" aria-labelledby="begrippen-h" data-nolink>

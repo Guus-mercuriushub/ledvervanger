@@ -63,7 +63,7 @@ Een team dat niet in `instellingen.teams_actief` staat, slaat zijn run over (é�
 
 Teams werken zo zelfstandig mogelijk. Deze punten zijn van Guus. Maak er een rij van in `beslissingen` met toelichting, opties en een advies, en ga verder met ander werk; voer het niet uit zonder antwoord.
 
-1. Een nieuw cluster, een nieuw paginatype of een onderwerp buiten de clusters 1 tot 9.
+1. Een nieuw cluster, een nieuw paginatype of een onderwerp buiten de clusters 1 tot 11 (10 = lampjes in apparaten, 11 = uitleg en aansluiten).
 2. Wijzigingen aan `DESIGN.md`, het logo of de regels van de designgate versoepelen.
 3. Wijzigingen aan de harde regels in dit bestand, aan `instellingen` of aan het mandaat in een rolomschrijving.
 4. Uitgaven boven `instellingen`: AI-beeld, betaalde tools, extra credits.
@@ -80,7 +80,7 @@ Guus antwoordt in een chat met Claude of door `status` en `antwoord` in `besliss
 ## Harde regels
 
 1. **De keywordmap is leidend.** Bouw alleen URL's die in `public.keywords` staan. Een nieuw onderwerp komt eerst als rij met status `Voorstel`; het avondteam zet het binnen de clusters op `Gepland`.
-2. **Clustervolgorde.** Werk de clusters af in de volgorde 1, 9, 2, 3, 4, 5, 6, 7, 8 (cluster 9, gloeilamp en filament, komt direct na cluster 1: besluit Guus, 15 december 2026). Rond een cluster af voordat je aan het volgende begint: eerst alle prio A, dan B. C mag later. Een cluster is af als alle A- en B-rijen `Live` zijn.
+2. **Clustervolgorde.** Werk de clusters af in de volgorde 1, 9, 2, 3, 4, 6, 10, 11, 5, 7, 8 (besluit Guus, 22 december 2026; cluster 9 is gloeilamp en filament, 10 lampjes in apparaten, 11 uitleg en aansluiten). Rond een cluster af voordat je aan het volgende begint: eerst alle prio A, dan B. C mag later. Een cluster is af als alle A- en B-rijen `Live` zijn.
 3. **Eén zoekintentie per URL.** Heeft een nieuw keyword hetzelfde Ahrefs parent topic als een bestaande URL, of delen ze 3 van de top 5 resultaten, dan wordt het een secundair keyword bij die URL.
 4. **Feiten alleen uit bronnen.** Wattages, maten, lumen, prijzen en voorraad uit GLG-productdata; regelgeving en milieu uit Rijksoverheid, RVO of EU-bronnen. Elke externe bron komt in `bronnen:` van de pagina. Geen bron, dan staat het er niet. Geen verzonnen tests, reviews of metingen.
 5. **Schrijfregels uit `DESIGN.md`.** Je-vorm, korte zinnen, eenheden, geen "de beste", geen uitroeptekens. Onder elke vraagkop eerst een direct antwoord van 40 tot 60 woorden.

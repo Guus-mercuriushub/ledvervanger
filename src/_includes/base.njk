@@ -18,6 +18,8 @@
 <meta property="og:description" content="{{ description }}">
 <meta property="og:image" content="/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0f1720">
@@ -41,7 +43,7 @@
 <link rel="modulepreload" href="/assets/moments/{{ m }}/moment.js">
 {%- endfor %}
 {%- endif %}
-<script type="application/ld+json">{% jsonld page.url, title, description, faq, steps, crumbs, ogType, howtoName, (updated or site.updated) %}</script>
+<script type="application/ld+json">{% jsonld page.url, title, description, faq, steps, crumbs, ogType, howtoName, (updated or site.updated), published, heroFoto %}</script>
 </head>
 <body>
 <!-- type: product (een gids voor LED die een webwinkel uitgeeft)
@@ -119,6 +121,12 @@
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
+{%- if ogType == "article" %}
+<script type="module" src="/js/kolomkaart.js"></script>
+{%- endif %}
+{%- if kaartset %}
+<script type="module" src="/js/kaart.js"></script>
+{%- endif %}
 {%- for s in scripts %}
 <script type="module" src="{{ s }}"></script>
 {%- endfor %}

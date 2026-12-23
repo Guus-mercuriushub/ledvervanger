@@ -3,7 +3,7 @@ import fs from "node:fs";
 export default function (cfg) {
   cfg.addPassthroughCopy({
     "src/css": "css", "src/js": "js", "src/assets": "assets", "src/img": "img", "src/fonts": "fonts",
-    "src/favicon.svg": "favicon.svg", "src/apple-touch-icon.png": "apple-touch-icon.png", "src/merk": "merk", "src/share.jpg": "share.jpg", "src/robots.txt": "robots.txt"
+    "src/favicon.svg": "favicon.svg", "src/favicon.ico": "favicon.ico", "src/favicon-96x96.png": "favicon-96x96.png", "src/apple-touch-icon.png": "apple-touch-icon.png", "src/merk": "merk", "src/share.jpg": "share.jpg", "src/robots.txt": "robots.txt"
   });
 
   // Shoplink naar Gloeilampgoedkoop met UTM per pagina en blok
@@ -31,7 +31,7 @@ export default function (cfg) {
   // (bijvoorbeeld div.prose) netjes gesloten en heropend. Een <figure class="kap-foto"> in een hoofdstuk gaat naar de
   // rechterkolom; zonder foto komt daar de kolomkaart met het product van het hoofdstuk (data-set uit de kaart-macro,
   // anders dat van het vorige hoofdstuk, anders het eerste van de pagina).
-  cfg.addFilter("hoofdstukken", (html, kaarten) => {
+  cfg.addFilter("hoofdstukken", (html, kaarten, kaartset, slug) => {
     const VOID = new Set(["img", "br", "hr", "input", "meta", "link", "source", "wbr", "col", "area", "base", "embed", "track"]);
     const re = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
     const stack = [];
@@ -71,19 +71,36 @@ export default function (cfg) {
       if (x.kind === "kop") kapitels.push({ id: x.id, tekst: kaal(x.body), kop: stuk(x), rest: "" });
       else if (x.kind === "rest" && kapitels.length) kapitels[kapitels.length - 1].rest += stuk(x);
     }
-    const eerste = (/data-set="([^"]+)"/.exec(html) || [])[1];
-    let vorige = eerste, camp = (/data-campagne="([^"]+)"/.exec(html) || [])[1];
+    // kaartset uit de front matter gaat voor: die kaart plaatst het sjabloon zelf onder het eerste hoofdstuk
+    if (kaartset && !kaarten.sets[kaartset]) throw new Error(`kaartset "${kaartset}" bestaat niet in scripts/kaartregels.mjs`);
+    const eerste = kaartset || (/data-set="([^"]+)"/.exec(html) || [])[1];
+    let vorige = eerste, camp = (/data-campagne="([^"]+)"/.exec(html) || [])[1] || slug;
     for (const k of kapitels) {
       const alles = k.kop + k.rest;
       const f = /<figure class="kap-foto"[\s\S]*?<\/figure>/.exec(alles);
       if (f) { k.foto = f[0]; k.kop = k.kop.replace(f[0], ""); k.rest = k.rest.replace(f[0], ""); }
       const sm = /data-set="([^"]+)"/.exec(alles);
       k.set = sm ? sm[1] : vorige; vorige = k.set;
-      const label = (new RegExp(`data-set="${k.set}"[^>]*data-label="([^"]*)"`).exec(html) || [])[1];
       const s = k.set && kaarten && kaarten.sets && kaarten.sets[k.set];
-      if (s) k.product = { ...(s.items[0] || {}), cat: s.cat, campagne: camp || "gids", label };
+      if (s) k.product = { ...(s.items[0] || {}), cat: s.cat, meer: s.meer, campagne: camp || "gids" };
     }
-    return { pre, kapitels };
+    // Rechterkolom in segmenten: opeenvolgende hoofdstukken zonder foto delen één kolomkaart, een foto breekt het segment.
+    // Vragen en bronnen (slot) horen bij het laatste segment; eindigt de gids met een foto, dan krijgen ze een eigen segment.
+    const segmenten = [];
+    for (const k of kapitels) {
+      const vorig = segmenten[segmenten.length - 1];
+      if (k.foto) segmenten.push({ foto: true, kapitels: [k] });
+      else if (vorig && !vorig.foto) vorig.kapitels.push(k);
+      else segmenten.push({ kapitels: [k] });
+    }
+    if (!segmenten.length || segmenten[segmenten.length - 1].foto) segmenten.push({ kapitels: [] });
+    segmenten[segmenten.length - 1].slot = true;
+    // Eén productblok per situatie in het segment; de kaart wisselt ertussen (src/js/kolomkaart.js)
+    for (const s of segmenten) {
+      s.producten = [];
+      for (const k of s.kapitels) if (k.product && !s.producten.some((p) => p.set === k.set)) s.producten.push({ ...k.product, set: k.set, kapId: k.id });
+    }
+    return { pre, kapitels, segmenten };
   });
   // "In dit artikel": de H2's uit de inhoud, in volgorde
   cfg.addFilter("toc", (html) => [...String(html).matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], tekst: kaal(m[2]) })));
@@ -140,7 +157,7 @@ export default function (cfg) {
   });
 
   // JSON-LD voor zoekmachines en AI-antwoorden: organisatie, website, en per pagina artikel, stappen, FAQ en kruimelpad
-  cfg.addShortcode("jsonld", (url, title, description, faq, steps, crumbs, ogType, howtoName, updated) => {
+  cfg.addShortcode("jsonld", (url, title, description, faq, steps, crumbs, ogType, howtoName, updated, published, heroFoto) => {
     const base = "https://www.ledvervanger.nl";
     const org = {
       "@type": "Organization", "@id": `${base}/#organisatie`, name: "Ledvervanger", url: `${base}/`, logo: `${base}/favicon.svg`,
@@ -151,8 +168,9 @@ export default function (cfg) {
     const graph = [org, { "@type": "WebSite", "@id": `${base}/#website`, name: "Ledvervanger", url: `${base}/`, inLanguage: "nl-NL", publisher: { "@id": `${base}/#organisatie` } }];
     if (ogType === "article") graph.push({
       "@type": "Article", headline: title.replace(/ \| Ledvervanger$/, ""), description, inLanguage: "nl-NL",
-      url: base + url, mainEntityOfPage: base + url, image: `${base}/share.jpg`,
-      datePublished: "2026-12-14", dateModified: updated || "2026-12-14",
+      url: base + url, mainEntityOfPage: base + url, image: heroFoto && fs.existsSync(`src/img/${heroFoto}-1600.webp`) ? `${base}/img/${heroFoto}-1600.webp` : `${base}/share.jpg`,
+      // publicatiedatum uit de front matter (published); zonder veld liever geen datum dan een onjuiste
+      ...(published ? { datePublished: published } : {}), dateModified: updated,
       author: { "@id": `${base}/#organisatie` }, publisher: { "@id": `${base}/#organisatie` }
     });
     if (steps && steps.length) graph.push({

@@ -103,7 +103,9 @@ const lopendeTekst = (html) => {
   const i = html.indexOf("</nav>", html.indexOf('class="toc"'));
   if (i < 0) return 0;
   const eind = ['aria-labelledby="vragen"', 'class="agentdata"', 'aria-labelledby="bronnen-h"'].map((m) => html.indexOf(m, i)).filter((x) => x > 0);
-  return telWoorden(html.slice(i, eind.length ? Math.min(...eind) : undefined));
+  // de kolomkaart (rechterkolom) en de productkaarten zijn geen lopende tekst
+  const deel = html.slice(i, eind.length ? Math.min(...eind) : undefined);
+  return telWoorden(deel.replace(/<aside[^>]*data-kolomkaart[\s\S]*?<\/aside>|<article class="pkaart[\s\S]*?<\/article>/g, " "));
 };
 const begrippen = (await import("../src/_data/begrippen.js")).default;
 for (const f of htmlFiles.filter((f) => !f.startsWith(path.join(SITE, "assets")))) {
@@ -111,6 +113,7 @@ for (const f of htmlFiles.filter((f) => !f.startsWith(path.join(SITE, "assets"))
   const gids = /<meta property="og:type" content="article">/.test(html) && !url.startsWith("/kennisbank/");
   if (gids) {
     if (!/<nav class="toc"/.test(html)) fouten.push(`${url} mist "In dit artikel"`);
+    if (!/"datePublished":"\d{4}-\d\d-\d\d"/.test(html)) fouten.push(`${url} mist de publicatiedatum: zet published: "JJJJ-MM-DD" in de front matter`);
     if (!/id="bronnen-h"/.test(html)) fouten.push(`${url} mist "Bronnen en methode"`);
     // een gids zonder bronnenlijst: fout, tenzij hij in de baseline staat (te herstellen door content)
     const bs = html.match(/<section class="prose bronnen"[\s\S]*?<\/section>/);
