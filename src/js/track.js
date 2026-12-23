@@ -6,11 +6,13 @@ const URL_EVENTS = `${cfg.sbUrl}/rest/v1/events`;
 const KEY = cfg.sbKey;
 
 // Alleen meten op de echte site, dus niet op een Vercel-voorvertoning. Op de eigen machine alleen met ?lv-test.
-// Niet meten bij een gestuurde browser (navigator.webdriver) of als de bezoeker 'Do Not Track' of GPC aanzet.
+// Niet meten bij een gestuurde browser (navigator.webdriver), een robot of als de bezoeker 'Do Not Track' of GPC aanzet.
 const host = location.hostname;
 const productie = host === 'www.ledvervanger.nl' || host === 'ledvervanger.nl';
 const lokaal = host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
 const testmodus = new URLSearchParams(location.search).has('lv-test');
+// De user-agent wordt alleen hier bekeken, nooit bewaard of meegestuurd. Cubot is een telefoonmerk en telt gewoon mee.
+const robot = navigator.webdriver || /bot|crawler|spider|headless/i.test(navigator.userAgent.replace(/\bcubot/gi, ''));
 const weigert = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
 
 // Eigen bezoek niet meten: ?lv-intern=1 zet een vlag in localStorage van deze browser, ?lv-intern=0 haalt hem weg.
@@ -33,7 +35,7 @@ if (gekozen) {
     : weigert ? 'De uitschakelvlag is weg. Je browser vraagt zelf om niet te meten, dus je bezoek telt nog steeds niet mee.'
     : 'Meten staat weer aan in deze browser.');
 }
-const aan = KEY && !weigert && !(gekozen && keuze === '1') && ((productie && !navigator.webdriver) || (lokaal && testmodus));
+const aan = KEY && !weigert && !(gekozen && keuze === '1') && ((productie && !robot) || (lokaal && testmodus));
 
 // Zichtbare melding die blijft staan tot je hem sluit; de tekst komt later in het blok, zodat een schermlezer hem voorleest
 function meldKeuze(tekst) {
