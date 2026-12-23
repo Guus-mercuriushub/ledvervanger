@@ -35,12 +35,18 @@ export const SETS = {
   // startpagina en zoekscherm: per wattage van de oude lamp
   "e27-25": { cats: ["led-filament/standaardlampen"], eis: { fitting: "E27", volt: 230, vervangt: 25, naam: WIT }, pins: ["80100035093", "700181"], cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", foto: "lampen" },
   "e27-40": { cats: ["led-filament/standaardlampen"], eis: { fitting: "E27", volt: 230, vervangt: 40, naam: WIT }, pins: ["533150", "300128"], cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", foto: "lampen" },
+  // 300129 staat vast: 806 lumen hoort bij 60 W (EU 2019/2015, tabel 7). Philips 533155 niet: naam 7 W, url 6 W.
+  "e27-60": { cats: ["led-filament/standaardlampen"], eis: { fitting: "E27", volt: 230, vervangt: 60, naam: WIT, sku: /^(?!533155$)/ }, pins: ["80100038349", "300129"], cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", label: "Voor een gloeilamp van 60 W", foto: "lampen" },
   "e27-75": { cats: ["led-filament/standaardlampen"], eis: { fitting: "E27", volt: 230, vervangt: 75, naam: WIT }, pins: ["80100035096"], cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", foto: "lampen" },
   "e14-25": { cats: ["led-filament/kaarslampen"], eis: { fitting: "E14", volt: 230, vervangt: 25, naam: WIT }, pins: ["80100035359", "52382700", "302103"], cat: "led-filament/kaarslampen.html", meer: "Bekijk alle LED-kaarslampen E14", foto: "lampen" },
   "e14-40": { cats: ["led-filament/kaarslampen"], eis: { fitting: "E14", volt: 230, vervangt: 40, naam: WIT }, pins: ["533105", "C354W2700Kcldim"], cat: "led-filament/kaarslampen.html", meer: "Bekijk alle LED-kaarslampen E14", foto: "lampen" },
   "g9": { cats: ["led/steeklampjes-g4-g9-gy6-35"], eis: { fitting: "G9", volt: 230 }, pins: ["G912V2W", "300154", "300152"], cat: "led/steeklampjes-g4-g9-gy6-35.html", meer: "Bekijk alle LED-lampjes G9", foto: "lampen" },
   // cluster 9
-  "e14-kaars": { cats: ["led-filament/kaarslampen"], eis: { fitting: "E14", volt: 230, vorm: /kaars/i }, pins: ["700188"], cat: "led-filament/kaarslampen.html", meer: "Bekijk alle LED-kaarslampen E14", label: "LED-kaarslampen E14", foto: "lampen" }
+  "e14-kaars": { cats: ["led-filament/kaarslampen"], eis: { fitting: "E14", volt: 230, vorm: /kaars/i }, pins: ["700188"], cat: "led-filament/kaarslampen.html", meer: "Bekijk alle LED-kaarslampen E14", label: "LED-kaarslampen E14", foto: "lampen" },
+  "e27-filament": { cats: ["led-filament/standaardlampen"], eis: { fitting: "E27", volt: 230, vorm: /standaard/i, naam: /^(?=.*filament)(?!.*\b(rood|groen|blauw|geel|oranje|zwart|sensor|lichtsensor|schemersensor)\b)/i }, pins: ["700198", "300128", "300129"], cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", label: "LED-filamentlampen E27", foto: "lampen" },
+  "e27-helder": { cats: ["led-filament/standaardlampen"], eis: { fitting: "E27", volt: 230, afwerking: "helder", kelvin: "2700", vorm: /standaard/i, naam: /^(?!.*sensor)/i }, cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", label: "Heldere LED-lampen E27", foto: "lampen" },
+  "e27-goud": { cats: ["led-filament/standaardlampen", "led-filament/globelampen"], eis: { fitting: "E27", volt: 230, afwerking: "goud", kelvin: /^(1[89]|2[0-2])\d\d$/ }, cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", label: "Goudkleurige LED-lampen E27", foto: "lampen" },
+  "e27-kooldraad": { cats: ["led/kooldraadlampen"], eis: { fitting: "E27", volt: 230, vorm: /edison|globe|ball/i }, cat: "led/kooldraadlampen.html", meer: "Bekijk alle LED-kooldraadlampen", label: "LED-kooldraadlampen E27", foto: "lampen" }
 };
 
 // Met de hand geschreven naam en regel (gaan voor de automatische tekst)
