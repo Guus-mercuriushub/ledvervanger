@@ -3,7 +3,7 @@
 Besluit Guus, 23 december 2026: bouw een testversie die Guus kan rondklikken. **Niet mergen naar `main`** tot Guus de testversie goedkeurt.
 
 ## Bronnen
-- `index.html` (hele pagina, desktop en mobiel), `menu.html` (1440 px), `menu-mobiel.html` (390 px), `lamp-aanwijzen.html`. Dit is een ontwerp met vaste maten: neem het beeld over, niet de code.
+- `index.html` (hele pagina, desktop en mobiel), `lamp-aanwijzen.html`, `tl-animatie.html` (werkende scrollanimatie), `menu-1` tot `menu-3` met `-mobiel` (drie menuconcepten). Dit is een ontwerp met vaste maten: neem het beeld over, niet de code.
 - Schermbeelden: `docs/schetsen/2026-12-23-homepage-definitief/`.
 - `img/`: alle nieuwe beelden. Zet ze in `src/img/` in de maten van de `foto`-shortcode.
 - Huisstijl blijft `DESIGN.md`: nacht, wit, limoen als accent, Mona Sans, het bestaande logo.
@@ -14,13 +14,15 @@ Besluit Guus, 23 december 2026: bouw een testversie die Guus kan rondklikken. **
    - links de vraag naar watt, lengte of voet, daarna het oordeel (past direct, starter wisselen, trafo controleren, ombouwen), de besparing en de gids;
    - rechts tot drie producten naast elkaar met packshot, prijs, voorraad en "Bekijk bij Gloeilampgoedkoop", en een link naar de hele categorie.
    Bouw dit op de bestaande vervangwijzer (`wijzer.js`, `lampen.js`, `kaarten.js`): zelfde logica, zelfde events, nieuwe vorm. Staat een lamp niet in de wijzer (G9), toon dan de gids en de categorie. Zijn er minder dan drie passende producten op voorraad (T8 120 cm had er 23-12 maar een), toon dan wat er is.
+   Mobiel: een productkaart in beeld, met een randje van de volgende. Vegen of de pijlen (44 px) voor het tweede en derde product, "1 van 3" ernaast. Met scroll-snap, dus ook bruikbaar zonder JavaScript.
    GU10: een glazen spot vooraan, geen witte. Nu kiest `kaarten.js` de witte 700263 als eerste.
-3. **Meet de voet**: E27, GU10, G13, met link naar `/fittingen/`.
-4. **Zo vervang je een TL-buis**: drie stappen (`tl-stap-1` tot `-3`), link naar `/tl-buis-vervangen/`. Zeg erbij dat dit geldt voor een T8-armatuur met starter. Onder de stappen de passende LED-buis met prijs en knop.
-5. **Per plek in huis**: woonkamer eerst en groot (`woonkamer-bewoond`), daarna garage, badkamer en hal, alle drie even klein. Foto naar de gids, tekstlink naar de categorie bij GLG.
+3. **Meet de voet**: E27, GU10, G13, met link naar `/fittingen/`. Mobiel: de drie naast elkaar in een rij, niet onder elkaar.
+4. **Zo vervang je een TL-buis**: scrollanimatie, werkend voorbeeld in `tl-animatie.html`. De foto blijft staan terwijl je scrollt en wisselt van stap 1 naar 2 naar 3 (`tl-stap-1` tot `-3`, zelfde camerastand); de stap ernaast wordt actief. Link naar `/tl-buis-vervangen/`. Zeg erbij dat dit geldt voor een T8-armatuur met starter. Eronder de passende LED-buis met prijs en knop. Zonder JavaScript en bij `prefers-reduced-motion`: drie foto's met tekst onder elkaar. Is het venster te laag voor het hele blok, dan ook de stilstaande versie. Geen canvas, geen nieuwe bibliotheek; bekijk eerst `pinned-chapters` in de kit.
+5. **Per plek in huis**: woonkamer eerst en groot (`woonkamer.webp`) met drie genummerde lampen: spots in het plafond (GU10), filamentlampen in de hanglamp boven de eettafel (E27), kaarslampen in de wandlamp (E14). Elk met een eigen link naar de categorie bij GLG. Daarna garage, badkamer en hal, alle drie even klein. Foto naar de gids, tekstlink naar GLG.
 6. **Wat het per jaar scheelt**: waarden uit de bestaande data, niet uit de schets overtikken.
 7. **Vaak gevraagd**, vijf vragen die twijfel voor het kopen wegnemen: past het in mijn TL-armatuur, kan GU10 direct, is LED net zo fel, werkt mijn dimmer nog, waarom flikkert mijn spot op 12 V (met de verbetering uit taak 110). Antwoorden uit de bestaande gidsen en hun bronnen. Bestaande shoplinks onder de antwoorden blijven. De vraag over gewone TL-buizen gaat van de homepage af; controleer dat het antwoord in een TL-gids staat. Schema blijft kloppen.
-8. **Footer** en **menu** voor de hele site. Desktop: lamp, gidsen, foto. Mobiel: schermvullende lijst.
+8. **Footer** voor de hele site.
+9. **Menu** voor de hele site: Guus kiest een van de drie concepten (`docs/schetsen/2026-12-23-menu/`). Staat zijn keuze nog niet in taak 114, laat het menu dan zoals het is en bouw eerst de rest.
 
 Alle links werken en gaan naar bestaande pagina's. Bestaande inhoud van de homepage die hier niet in staat (kort antwoord, alle gidsen, regels en data) niet stil laten vallen: geef in de notitie aan waar die blijft of stel voor wat weg kan.
 
@@ -29,16 +31,20 @@ Alle links naar GLG lopen via het `shop`-filter, met een eigen blok per plek, zo
 ## Zoeken
 Alleen een eenvoudige eerste versie: suggesties uit bestaande gidsen en begrippen, zonder nieuwe afhankelijkheid of dienst. Zoeken dat begrijpt wat iemand bedoelt is een latere opdracht.
 
-## Beweging, alleen deze twee
+## Beweging, alleen deze drie
 1. Bij scrollen in de opening schuift de scheiding van gloeilamp naar LED en gaat hij aan.
 2. Een lamp aanwijzen of focussen toont zijn LED (`led-*`).
+3. De TL-stappen, zie punt 4.
 
-Zonder JavaScript en bij `prefers-reduced-motion` staat alles stil en is alles leesbaar en bruikbaar. De scroll wordt niet vastgehouden.
+Twee scrollmomenten op deze pagina is een wens van Guus (23 december 2026). `scrolly_max_per_pagina` blijft 1 voor alle andere pagina's.
+
+Zonder JavaScript en bij `prefers-reduced-motion` staat alles stil en is alles leesbaar en bruikbaar. De pagina vangt de scroll nergens af: scrollen blijft gewoon scrollen, ook met toetsenbord.
 
 ## Beeldregels van Guus
 - LED-spots altijd de glazen variant, nooit wit.
 - `packshot-*` is alleen voorbeeld: de site haalt foto, prijs en voorraad uit `kaarten.js`.
 - De lampen zijn AI-sfeerbeeld naar Lighto-producten. In productkaarten alleen echte packshots.
+- Een filamentlamp hangt in een echt armatuur (rookglas, rotan), boven een eettafel, niet als kale bol aan een snoer. Voorbeeld voor woonkamers en lampen: meerdanlicht.nl.
 - Geen limoen achtergrond, geen harde zon met slagschaduw.
 
 ## Klaar als
