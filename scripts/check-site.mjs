@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import clusters from "../src/_data/clusters.js";
+import { SLEUTEL } from "./indexnow.mjs";
 
 const SITE = "_site";
 const BASE = "https://www.ledvervanger.nl";
@@ -139,6 +140,10 @@ for (const b of begrippen.lijst) {
 }
 if (!fs.existsSync(path.join(SITE, "kennisgraaf.json"))) fouten.push("kennisgraaf.json ontbreekt");
 if (!/SOP: gegevens in tabelvorm/.test(fs.readFileSync(path.join(SITE, "llms.txt"), "utf8"))) fouten.push("llms.txt mist de SOP voor gegevens in tabelvorm");
+
+// IndexNow weigert meldingen als het sleutelbestand niet precies de sleutel bevat
+const sleutelbestand = path.join(SITE, `${SLEUTEL}.txt`);
+if (!fs.existsSync(sleutelbestand) || fs.readFileSync(sleutelbestand, "utf8").trim() !== SLEUTEL) fouten.push(`IndexNow-sleutelbestand /${SLEUTEL}.txt ontbreekt of klopt niet`);
 
 console.log(`Pagina's: ${Object.keys(pages).length}, in sitemap: ${inSitemap.size}`);
 for (const w of waarschuwingen) console.log("LET OP  " + w);

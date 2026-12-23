@@ -1,0 +1,35 @@
+# Meldt nieuwe en gewijzigde pagina's bij IndexNow zodra een push naar main echt live staat op www.ledvervanger.nl.
+# Staat los van Vercel: een fout hier houdt geen build of deploy tegen. Zie scripts/indexnow.mjs.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Eén tegelijk, anders overschrijven twee runs elkaars staat. Vervalt een wachtende run, dan neemt de volgende zijn wijzigingen mee.
+concurrency:
+  group: indexnow
+
+jobs:
+  meld:
+    if: github.repository == 'Guus-mercuriushub/ledvervanger'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # De staat is het manifest van de laatste geslaagde melding
+      - uses: actions/cache/restore@v6
+        with:
+          path: .indexnow-staat.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-
+      - run: node scripts/indexnow.mjs --meld .indexnow-staat.json
+      # Alleen na een geslaagde stap; na een fout blijft de oude staat gelden
+      - uses: actions/cache/save@v6
+        if: hashFiles('.indexnow-staat.json') != ''
+        with:
+          path: .indexnow-staat.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}

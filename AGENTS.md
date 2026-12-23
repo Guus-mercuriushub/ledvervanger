@@ -25,6 +25,7 @@ Dit bestand geldt voor alle teams. Elk team is een eigen scheduled task en een l
 | Blogtemplate | Doc "Blogtemplate ledvervanger.nl" (https://claude.ai/artifact/2o7TXMRwM6kiNxPijgrGe5): vaste opbouw van elke gids, schrijfregels, publicatiechecklist. Het sjabloon `src/_includes/article.njk` bouwt de vaste blokken zelf. |
 | Kennisbank | `src/_data/begrippen.js` (begrippen, definities, kenmerken met bron), live op `/kennisbank/`. Begrippagina's ontstaan vanzelf (zie `team/interne-links.md`). |
 | Interne links | `src/_data/linkkaart.js` en `scripts/interne-links.mjs` (draait in de build); rapport op `/agent/links.json`. Team: `team/interne-links.md`. |
+| IndexNow | `scripts/indexnow.mjs` en `.github/workflows/indexnow.yml`: meldt na elke deploy vanzelf de nieuwe, gewijzigde en verwijderde pagina's (Bing en andere, niet Google). Proefdraai: `node scripts/indexnow.mjs --droog` na een build. Logboek: tabblad Actions op GitHub. |
 | Agentdata | Blok "Gegevens in tabelvorm" onder de vragen op elke gids en begrippagina, eigenschappen in `src/_data/eigenschappen.js`, alles ook in `/kennisgraaf.json`. De SOP staat in `src/llms.njk` (wordt `/llms.txt`). |
 | Strategie | Doc "Ledvervanger.nl, contentsysteem voor agents" (https://claude.ai/artifact/9uPy7nmXGudhFX5emNi4By). |
 
