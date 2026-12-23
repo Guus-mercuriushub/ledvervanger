@@ -19,7 +19,7 @@ Dit bestand geldt voor alle teams. Elk team is een eigen scheduled task en een l
 | Logboeken | `public.wijzigingslog`, `public.prestatielog`, `public.agent_runs` (één rij per sessie). |
 | Bezoekersdata | `public.events` en de views in schema `rapport`. |
 | Productdata | `https://www.ledvervanger.nl/agent/glg/index.json` en het categoriebestand dat je nodig hebt (via Vercel `web_fetch_vercel_url`). Alleen als iets daar ontbreekt: `Magento_GLG` GraphQL met zo min mogelijk velden. Nooit REST of de database van GLG, en nooit iets wijzigen. |
-| Zoekdata | Search Console via OpenSEO (projectId `f46a9b92-0d37-495e-8d7e-7f28c512c590`, property `sc-domain:ledvervanger.nl`; het project staat op markt US/en: geef `location` Nederland en `language` `nl` mee) en Ahrefs (land `nl`). |
+| Zoekdata | Search Console via OpenSEO (projectId `f46a9b92-0d37-495e-8d7e-7f28c512c590`, property `sc-domain:ledvervanger.nl`; markt Nederland/`nl` sinds 23 december 2026; het projectprofiel met doel, positionering, schrijfregels, concurrenten en sleutelpagina's staat in OpenSEO `get_project_context`) en Ahrefs (land `nl`). |
 | Playbooks | `docs/seo-playbook.md`, `docs/anti-ai-design.md`, `docs/scrollyselling.md`, `docs/evals.md`, `docs/capaciteit.md`. |
 | Huisstijl en schrijfregels | `DESIGN.md`. |
 | Blogtemplate | Doc "Blogtemplate ledvervanger.nl" (https://claude.ai/artifact/2o7TXMRwM6kiNxPijgrGe5): vaste opbouw van elke gids, schrijfregels, publicatiechecklist. Het sjabloon `src/_includes/article.njk` bouwt de vaste blokken zelf. |
