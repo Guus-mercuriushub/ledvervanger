@@ -842,3 +842,20 @@ main > .hero.hero--wijzer { height: auto; min-height: 0; padding-bottom: var(--s
 /* bedrag blijft op één regel naast de teller */
 .plek__euro [data-euro] { white-space: nowrap; }
 @media (min-width: 1024px) { .plek__row { gap: var(--s-2); } .plek__euro [data-euro] { font-size: 21px; } }
+
+/* Oordeel: "Geschikt voor" en "Sla over als" onderin de kaart met het korte antwoord (labs/oordeel/) */
+.oordeel { --rand: var(--s-6); container-type: inline-size; margin: 0 calc(-1 * var(--rand)) calc(-1 * var(--rand)); }
+.oordeel__rij { display: grid; gap: var(--s-3); padding: var(--s-5) var(--rand); }
+.oordeel__rij--over { background: var(--surface); border-radius: 0 0 var(--r-md) var(--r-md); padding-bottom: var(--rand); }
+.oordeel__kop { display: flex; align-items: center; gap: var(--s-3); font-size: 18px; font-weight: 500; font-stretch: 104%; letter-spacing: -.01em; line-height: 1.5; }
+/* de buis: aan of uit. Herhaalt alleen wat de kop al zegt. */
+.oordeel__kop::before { content: ""; flex: none; width: 28px; height: 8px; border-radius: 2px; border: 1.5px solid var(--ink); }
+.oordeel__rij--voor .oordeel__kop::before { background: var(--p-lime); }
+.oordeel__lijst { display: grid; gap: var(--s-3); }
+.oordeel__lijst li { font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.oordeel__lijst a { display: inline-block; padding-block: 2px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.oordeel__lijst a:hover { text-decoration-color: currentColor; }
+@container (min-width: 560px) { .oordeel__rij { grid-template-columns: 172px minmax(0, 1fr); column-gap: var(--s-5); align-items: start; } }
+@media (max-width: 639px) { .oordeel { --rand: var(--s-5); } }
+/* smalle twee kolommen: de foto rekt niet mee met de langere kaart */
+@media (min-width: 900px) and (max-width: 1159px) { .art-top--foto:has(.oordeel) .art-hero { align-self: start; aspect-ratio: 4 / 5; min-height: 0; } }

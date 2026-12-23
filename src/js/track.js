@@ -92,14 +92,14 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href]');
   if (!a) return;
   let u; try { u = new URL(a.href, location.href); } catch { return; }
-  const bron = a.closest('[data-wijzer]') ? 'wijzer' : a.closest('.hero') ? 'hero' : a.closest('footer') ? 'footer'
+  const bron = a.closest('[data-wijzer]') ? 'wijzer' : a.closest('[data-oordeel]') ? 'oordeel' : a.closest('.hero') ? 'hero' : a.closest('footer') ? 'footer'
     : a.closest('.nav, .kop, [data-menu]') ? 'menu' : a.closest('[data-zoekscherm]') ? 'zoeken' : a.closest('[data-kolomkaart]') ? 'kolomkaart' : a.closest('.prod, .product, [data-product-card]') ? 'productkaart' : a.closest('article, .prose') ? 'tekst' : 'pagina';
   const tekst = kap((a.textContent || '').trim().replace(/\s+/g, ' '), 80);
   if (u.hostname.endsWith('gloeilampgoedkoop.nl')) {
     send('shop_klik', { bron, doel: kap(u.pathname, 200), content: kap(u.searchParams.get('utm_content'), 100), campagne: kap(u.searchParams.get('utm_campaign'), 100), tekst }, true);
   } else if (u.hostname !== host) {
     send('uitgaand', { bron, host: kap(u.hostname, 120), tekst }, true);
-  } else if (a.classList.contains('btn')) {
+  } else if (a.classList.contains('btn') || bron === 'oordeel') {
     send('cta_klik', { bron, naar: kap(u.pathname + u.hash, 200), tekst });
   }
 }, { capture: true });

@@ -20,6 +20,23 @@ ogType: article
   {%- if kort %}
   <section class="kort" aria-label="Kort antwoord">
     {%- for k in kort %}<p>{{ k | safe }}</p>{% endfor %}
+    {%- if oordeel %}
+    {#- optioneel veld in de front matter; invulregels in labs/oordeel/README.md -#}
+    <div class="oordeel" data-oordeel data-nolink>
+      <div class="oordeel__rij oordeel__rij--voor">
+        <h2 class="oordeel__kop" id="oordeel-voor">Geschikt voor</h2>
+        <ul class="oordeel__lijst" aria-labelledby="oordeel-voor">
+          {%- for v in oordeel.voor %}<li>{{ v }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="oordeel__rij oordeel__rij--over">
+        <h2 class="oordeel__kop" id="oordeel-over">Sla over als</h2>
+        <ul class="oordeel__lijst" aria-labelledby="oordeel-over">
+          {%- for o in oordeel.over %}<li><span class="visually-hidden">Sla over als </span>{{ o.als }} <a href="{{ o.href }}">{{ o.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    {%- endif %}
   </section>
   {%- endif %}
   {%- if heroFoto %}
