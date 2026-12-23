@@ -14,7 +14,7 @@ if (menu && scherm && kop) {
   const zoekers = [...document.querySelectorAll('[data-zoek-open]')];
   const veld = scherm.querySelector('[data-q]');
   const achter = [document.querySelector('main'), document.querySelector('body > footer')].filter(Boolean);
-  let open = null, terug = null;
+  let open = null, terug = null, vanaf = 0;
 
   // de links in de header worden knoppen: spatie en Enter openen het scherm
   for (const b of [...kopKnoppen, ...zoekers, tg]) {
@@ -25,11 +25,12 @@ if (menu && scherm && kop) {
   }
 
   function stand() {
+    vanaf = scrollY;
     html.classList.toggle('menu-op', open === 'menu');
     html.classList.toggle('zoek-op', open === 'zoek');
-    if (open && !html.classList.contains('menu-dicht-slot')) html.style.setProperty('--sb', `${innerWidth - html.clientWidth}px`);
+    if (open && !html.classList.contains('menu-dicht-slot')) html.style.setProperty('--sb', `${klein.matches ? innerWidth - html.clientWidth : 0}px`);
     if (!open) html.style.removeProperty('--sb');
-    html.classList.toggle('menu-dicht-slot', !!open);
+    html.classList.toggle('menu-dicht-slot', !!open && klein.matches);
     achter.forEach((el) => { el.inert = !!open; });
     knoppen.forEach((b) => b.setAttribute('aria-expanded', String(open === 'menu' && b.dataset.k === menu.dataset.t)));
     zoekers.forEach((b) => b.setAttribute('aria-expanded', String(open === 'zoek')));
@@ -52,9 +53,10 @@ if (menu && scherm && kop) {
     loopt.set(el, a);
     a.onfinish = () => { loopt.delete(el); klaar?.(); };
   }
+  const wiel = (el) => { el.style.overscrollBehavior = !klein.matches && el.scrollHeight <= el.clientHeight + 1 ? 'auto' : ''; };
   const netjes = (el) => { el.getAnimations().forEach((a) => { if (a !== loopt.get(el)) a.cancel(); }); el.style.display = ''; el.style.zIndex = ''; el.inert = false; };
   function rolUit(el, x, vorig) {
-    netjes(el);
+    netjes(el); wiel(el);
     plek = klein.matches ? null : x;
     if (stil.matches) return;
     if (plek == null) { beweeg(el, { opacity: 0 }, { opacity: 1 }, 200); return; }
@@ -72,7 +74,7 @@ if (menu && scherm && kop) {
 
   // ---------------------------------------------------------------- openen met de muis
   // Even stilstaan op een kopje of op Zoeken is genoeg. Klikken zet het scherm vast; anders sluit het
-  // als de muis naar een leeg stuk van de balk gaat.
+  // zodra de muis eruit gaat: naar de pagina eronder of naar een leeg stuk van de balk.
   let viaMuis = false, onder = null, rust = null, wacht = 0;
   const vergeet = () => { clearTimeout(wacht); wacht = 0; };
   const midden = (b) => { const k = b.getBoundingClientRect(); return k.width ? k.left + k.width / 2 : null; };
@@ -91,7 +93,7 @@ if (menu && scherm && kop) {
   }
   const lijsten = [...menu.querySelectorAll('.mn__pn > ul')].map((ul) => [...ul.children]);
   const zetEerste = () => lijsten.forEach((l) => { if (klein.matches) kies(null, l); else if (!l.some((x) => x.classList.contains('aan'))) kies(l[0], l); });
-  klein.addEventListener('change', zetEerste);
+  klein.addEventListener('change', () => { zetEerste(); if (open) stand(); });
   for (const l of lijsten) for (const li of l) {
     const b = li.firstElementChild;
     b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !klein.matches) kies(li, l); });
@@ -175,14 +177,24 @@ if (menu && scherm && kop) {
     });
     b.addEventListener('pointerleave', () => { if (onder === b) { onder = null; vergeet(); } if (rust === b) rust = null; });
   }
-  kop.addEventListener('pointermove', (e) => {
-    if (!muis(e) || onder || wacht || !open || !magDicht() || tg.contains(e.target)) return;
-    wacht = setTimeout(() => { wacht = 0; if (open && magDicht()) sluit(false); }, 350);
+  const paneel = () => (open === 'menu' ? menu : scherm);
+  document.addEventListener('pointermove', (e) => {
+    if (!muis(e) || !open || onder || wacht || !magDicht() || tg.contains(e.target) || paneel().contains(e.target)) return;
+    wacht = setTimeout(() => { wacht = 0; if (open && magDicht()) sluit(false); }, 300);
   });
-  for (const el of [menu, scherm]) el.addEventListener('pointerenter', vergeet);
+  for (const el of [menu, scherm]) {
+    el.addEventListener('pointerenter', vergeet);
+    // past alles in het paneel, dan scrolt het wiel de pagina (en sluit het paneel)
+    el.addEventListener('wheel', () => wiel(el), { passive: true });
+  }
   tg.addEventListener('pointerenter', vergeet);
 
   // ---------------------------------------------------------------- sluiten
+  // op een breed scherm: ernaast klikken of tikken, of gewoon verder scrollen
+  document.addEventListener('click', (e) => {
+    if (open && !klein.matches && !kop.contains(e.target) && !paneel().contains(e.target) && !e.target.closest('[data-zoekveld], [data-k], [data-zoek-open]')) sluit(false);
+  });
+  addEventListener('scroll', () => { if (open && !klein.matches && Math.abs(scrollY - vanaf) > 40 && !(open === 'zoek' && veld.value)) sluit(false); }, { passive: true });
   for (const el of [menu, scherm]) el.addEventListener('click', (e) => { if (e.target.closest('a[href]') && !(e.metaKey || e.ctrlKey || e.shiftKey)) sluit(false); });
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !open) return;
