@@ -5,6 +5,8 @@ Prototype: `index.html`, met de echte koppen en antwoorden van `/tl-vervangen-do
 ## Wat het is
 Twee rijen onderin de kaart met het korte antwoord: wit voor "Geschikt voor", het grijze vlak voor "Sla over als". Elk punt onder "Sla over als" eindigt met een link naar de gids die wel past.
 
+**Gebouwd in taak 72:** `article.njk`, `site.css`, `track.js`; `npm run check` toetst aantal punten, lengte en de link. Nog geen gids heeft het veld; content vult het in taak 73.
+
 ## Bouwen
 1. Optioneel veld in de front matter. Zonder veld verandert de pagina niet.
    ```yaml

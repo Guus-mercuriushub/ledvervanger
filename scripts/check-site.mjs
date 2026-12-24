@@ -61,6 +61,21 @@ for (const url of Object.keys(pages)) {
   if (!inkomend) fouten.push(`${url} heeft geen inkomende interne link`);
 }
 
+// blok "Geschikt voor / Sla over als" (veld oordeel): 1 tot 3 punten van hoogstens 12 woorden per rij, en elk "Sla over als" met een interne link
+for (const url of Object.keys(pages)) {
+  const f = path.join(SITE, url, "index.html");
+  const h = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
+  for (const [, soort, lijst] of h.matchAll(/oordeel__rij--(voor|over)"[\s\S]*?<ul[^>]*>([\s\S]*?)<\/ul>/g)) {
+    const punten = [...lijst.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+    if (punten.length < 1 || punten.length > 3) fouten.push(`${url} oordeel "${soort}" heeft ${punten.length} punten, 1 tot 3 mag`);
+    for (const p of punten) {
+      const kaal = p.replace(/<span[^>]*>[\s\S]*?<\/span>|<a[\s\S]*?<\/a>/g, "").trim();
+      if (!kaal || kaal.split(/\s+/).length > 12) fouten.push(`${url} oordeel "${soort}": punt is leeg of langer dan 12 woorden: ${kaal}`);
+      if (soort === "over" && !/<a href="\/[^"]*">[^<]+<\/a>/.test(p)) fouten.push(`${url} oordeel "over": punt zonder interne link: ${kaal}`);
+    }
+  }
+}
+
 // elke link naar gloeilampgoedkoop.nl buiten "Bronnen en methode", gegevens en privacy draagt utm_source=ledvervanger
 for (const [url, pg] of Object.entries(pages)) {
   if (url === "/privacy/") continue;
