@@ -47,6 +47,7 @@ export default {
     opties: [
       { id: "e27-25", code: "E27", maat: "standaardlamp", oudW: 25, nieuwW: 3, paar: "e27-25", path: "led-filament/standaardlampen.html", nieuw: "LED-filament E27, 3 W" },
       { id: "e27-40", code: "E27", maat: "standaardlamp", oudW: 40, nieuwW: 4, paar: "e27-40", path: "led-filament/standaardlampen.html", nieuw: "LED-filament E27, 4 W" },
+      { id: "e27-60", code: "E27", maat: "standaardlamp", oudW: 60, nieuwW: 6, paar: "e27-60", path: "led-filament/standaardlampen.html", nieuw: "LED-filament E27, 6 W" },
       { id: "e27-75", code: "E27", maat: "standaardlamp", oudW: 75, nieuwW: 7, paar: "e27-75", path: "led-filament/standaardlampen.html", nieuw: "LED-filament E27, 7 W" },
       { id: "e14k-25", code: "E14", maat: "kaarslamp", oudW: 25, nieuwW: 3, paar: "e14k-25", path: "led-filament/kaarslampen.html", nieuw: "LED-filament kaars E14, 3 W" },
       { id: "e14k-40", code: "E14", maat: "kaarslamp", oudW: 40, nieuwW: 4, paar: "e14k-40", path: "led-filament/kaarslampen.html", nieuw: "LED-filament kaars E14, 4 W" }
