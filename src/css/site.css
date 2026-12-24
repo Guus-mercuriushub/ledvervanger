@@ -301,7 +301,6 @@ legend { padding: 0; }
   main #stappen[data-moment].is-live > .mo-pc__grid { align-content: start; padding-top: 120px; }
 }
 
-
 /* ---------------------------------------------------------------- productkaart: tot drie LED's, swipen tussen de producten
    wit op wit, los van de grond door een schaduw in drie lagen; de knop limoen, de korting nacht met limoen */
 .pkaart {
@@ -392,7 +391,6 @@ legend { padding: 0; }
   .hero--product .hero__head > .hero__trust { grid-column: 7 / -1; }
 }
 @media (max-width: 1023px) { .hero__head > .hero__trust { grid-column: 1 / -1; } }
-
 
 /* ================================================================ sitebreed: één ritme, witte kaarten, geen AI-patronen (dec 2026)
    - secties zo hoog als hun inhoud, met overal dezelfde ruimte ertussen (64 + 64 op desktop, 48 + 48 op de telefoon)
@@ -560,20 +558,13 @@ main a.ilink:hover { text-decoration-color: currentColor; }
 
 /* ---------------------------------------------------------------- kennisbank: zoeken, filteren en de lijst per onderwerp */
 .kb__zoek { display: grid; gap: var(--s-5); margin-top: var(--s-7); max-width: 900px; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
-.kb__veld { display: grid; gap: var(--s-2); }
-.kb__veld input { height: var(--btn-h); width: 100%; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1 var(--font-text); }
-.kb__veld input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.kb__filter { display: grid; gap: var(--s-2); }
-.kb__filter[hidden] { display: none; }
-.kb__teller { margin: 0; }
 .kb__cat { margin-top: var(--s-9); max-width: 900px; }
-.kb__cat[hidden], .kb__item[hidden], .kb__leeg[hidden] { display: none; }
+
 .kb__lijst { display: grid; gap: 0; margin: var(--s-5) 0 0; }
 .kb__item { padding: var(--s-5) 0; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--nav) + var(--s-5)); }
 .kb__item:target { background: color-mix(in oklab, var(--p-lime) 22%, var(--bg)); }
 .kb__item dt { font: 500 var(--t-card)/1.3 var(--font-text); }
 .kb__item dd { margin: var(--s-2) 0 0; }
-.kb__leeg { margin-top: var(--s-7); }
 @media (max-width: 639px) { .kb__zoek { padding: var(--s-5); } }
 .kb__item dt a, .begrippen__lijst dt a { display: inline-block; min-width: 24px; padding: 3px 0; }
 .footer__legal a, .agentdata summary a, .agentdata caption a { display: inline-block; padding: 3px 0; }

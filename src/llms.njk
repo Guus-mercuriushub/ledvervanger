@@ -60,7 +60,7 @@ Rekenregel voor besparing op deze site: (oud wattage - LED-wattage) x uren per d
 
 ## Kennisbank
 
-- [Kennisbank: alle begrippen](https://www.ledvervanger.nl/kennisbank/): {{ begrippen.lijst.length }} begrippen rond lampen en LED, per onderwerp. Zoeken kan met ?q=, filteren met ?onderwerp= ({% for c in begrippen.categorieen %}{{ c.id }}{% if not loop.last %}, {% endif %}{% endfor %}).
+- [Kennisbank: alle begrippen](https://www.ledvervanger.nl/kennisbank/): {{ begrippen.lijst.length }} begrippen rond lampen en LED, per onderwerp. Zoeken kan met ?q=, naar een onderwerp gaan met ?onderwerp= ({% for c in begrippen.categorieen %}{{ c.id }}{% if not loop.last %}, {% endif %}{% endfor %}).
 {%- for b in begrippen.lijst %}
 - [{{ b.term }}]({{ site.url }}{{ b.href }}): {{ b.kort }}
 {%- endfor %}
