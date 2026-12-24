@@ -1,20 +1,62 @@
 ---
 layout: base.njk
-updated: "2026-12-15"
+updated: "2026-12-23"
 mainClass: read
 permalink: /vervangen/
-title: "Oude lamp vervangen door LED: gloeilamp, TL, PL en halogeen | Ledvervanger"
-description: "Alle uitleg over een oude lamp vervangen door LED: gloeilampen, TL-buizen, PL-lampen en halogeenspots. Kies je lamp en zie wat past."
+title: "Welke lamp heb je? Kies de juiste gids | Ledvervanger"
+description: "Heb je een gloeilamp, spot, steeklampje, TL-buis of PL-lamp? Herken je lamp in de tabel, zie of LED direct past en ga naar de gids die erbij hoort."
 crumbs: [{ name: "Vervangen", href: "/vervangen/" }]
 ---
 {%- from "macros.njk" import kruimels %}
+{%- set keuze = [
+  { zie: "Een bol, peer of kaars met schroefdraad", lamp: "Gloeilamp, E27 of E14", past: "Ja, met dezelfde fitting en vorm", href: "/gloeilamp-vervangen-door-led/", gids: "Gloeilamp vervangen" },
+  { zie: "Een spot met twee pinnen met een dikke kop", lamp: "Halogeenspot GU10", past: "Ja, op 230 V", href: "/gu10-led-kiezen/", gids: "GU10 LED kiezen" },
+  { zie: "Een spot met twee dunne, rechte pinnen", lamp: "Halogeenspot GU5.3", past: "Alleen als de trafo meewerkt", href: "/gu5-3-led/", gids: "GU5.3 vervangen" },
+  { zie: "Een klein lampje met twee dunne pinnen", lamp: "Steeklampje G4", past: "Alleen als de trafo meewerkt", href: "/g4-halogeen-vervangen-door-led/", gids: "G4 halogeen vervangen" },
+  { zie: "Een klein lampje met twee lusjes", lamp: "Steeklampje G9", past: "Ja, als de maat klopt", href: "/g9-halogeen-vervangen-door-led/", gids: "G9 halogeen vervangen" },
+  { zie: "Een staafje met een contact aan elk uiteinde", lamp: "Staaflamp R7s", past: "Ja, als lengte en dikte kloppen", href: "/r7s-led/", gids: "R7s LED kiezen" },
+  { zie: "Een lange buis van 26 mm dik", lamp: "TL-buis T8", past: "Met starter wel, zonder starter ombouwen", href: "/tl-vervangen-door-led/", gids: "TL-buis vervangen" },
+  { zie: "Een lange buis van 16 mm dik", lamp: "TL-buis T5", past: "Meestal ombouwen", href: "/t8-of-t5/", gids: "T8 of T5" },
+  { zie: "Een gebogen buis op een plastic voet", lamp: "PL-lamp", past: "Met 2 pinnen wel, met 4 pinnen eerst controleren", href: "/pl-lamp-vervangen-door-led/", gids: "PL-lamp vervangen" }
+] %}
 <article class="wrap">
   {{ kruimels(crumbs) }}
   <header class="art-head">
-    <h1>Je oude lamp vervangen door LED</h1>
-    <p class="t-lead">Begin bij wat je in je hand hebt. Elke gids zegt of de LED direct past of dat je moet ombouwen.</p>
+    <h1>Welke lamp heb je? Kies de gids die erbij past</h1>
+    <p class="t-lead">Begin bij de lamp in je hand. Kijk naar de vorm en de voet, zoek hem op in de tabel en ga door naar de gids voor precies die lamp.</p>
   </header>
-  <div class="hub-grid">
+  <section class="prose" aria-labelledby="herken">
+    <h2 id="herken">Hoe ziet je lamp eruit?</h2>
+    <p>Haal de lamp eruit met de groep uit, en laat hem eerst afkoelen. Kijk dan naar de voet. Die bepaalt welke LED past. De vorm van het glas zegt je welke soort lamp het is.</p>
+  </section>
+  <div class="tabel-wrap wide">
+    <table class="tabel">
+      <caption>Van oude lamp naar de juiste gids</caption>
+      <thead><tr><th scope="col">Dit zie je</th><th scope="col">Dan heb je</th><th scope="col">Past LED direct?</th><th scope="col">Gids</th></tr></thead>
+      <tbody>
+        {%- for k in keuze %}
+        <tr><td>{{ k.zie }}</td><td>{{ k.lamp }}</td><td>{{ k.past }}</td><td><a class="link" href="{{ k.href }}">{{ k.gids }}</a></td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <section class="prose" aria-labelledby="direct">
+    <h2 id="direct">Wissel je alleen de lamp, of is er meer nodig?</h2>
+    <p>Dat verschilt per soort. Er zijn drie situaties, en het scheelt teleurstelling als je vooraf weet in welke je zit.</p>
+    <ul>
+      <li><strong>Alleen de lamp.</strong> Lampen op 230 V met schroefdraad, een GU10-voet, lusjes (G9) of een R7s-contact wissel je direct. Je let op de maat en op het licht.</li>
+      <li><strong>Eerst de trafo.</strong> Spots en steeklampjes op 12 V hangen aan een trafo. Die is gemaakt voor halogeen en werkt niet altijd met het lage vermogen van LED. Hoe je dat uitzoekt, staat bij <a href="/led-trafo/">LED trafo</a>.</li>
+      <li><strong>Eerst het armatuur.</strong> Bij TL en PL zit er een voorschakelapparaat in het armatuur. Dat bepaalt of een LED-buis direct werkt. Lees dan <a href="/voorschakelapparaat/">Voorschakelapparaat</a>. Ombouwen laat je door een installateur doen.</li>
+    </ul>
+
+    <h2 id="volgorde">Met welke lamp begin je?</h2>
+    <p>Met de lamp die het meeste stroom gebruikt en het langst brandt. Kijk naar het wattage en naar het aantal uren per dag. Een halogeenspot van 50 W die 3 uur per dag brandt, kost bij € 0,30 per kWh € 16,43 per jaar. Een LED van 5 W kost € 1,64. Zes van die spots in de keuken tellen dus harder dan één lamp op zolder.</p>
+    <p>Een lamp die bijna nooit brandt, kun je laten zitten tot hij stukgaat. Weet je de lamp wel maar het licht niet, kijk dan naar lumen in plaats van watt. Dat getal staat op de verpakking van elke LED.</p>
+
+    <h2 id="kamer">Liever per kamer kijken?</h2>
+    <p>Loop dan door je huis met <a href="/per-plek-in-huis/">Per plek in huis</a>. Daar zie je welke lampen er meestal in een keuken, badkamer, gang of garage zitten. Weet je de code van je voet al, dan ben je sneller klaar bij <a href="/fittingen/">Welke fitting heb ik?</a>.</p>
+  </section>
+  <div class="hub-grid" style="margin-top: var(--s-9)">
     {%- for g in site.gidsen %}
     <a class="verwant__card" href="{{ g.href }}">
       <div class="verwant__img{% if g.img %} verwant__img--pack{% endif %}">{% if g.img %}<img src="{{ g.img }}" alt="" width="410" height="410" loading="lazy" decoding="async">{% else %}{% foto g.foto, "", { sizes: "(min-width: 1024px) 410px, 100vw", widths: [960, 1600] } %}{% endif %}</div>
@@ -27,11 +69,5 @@ crumbs: [{ name: "Vervangen", href: "/vervangen/" }]
       <span class="kop-kaart">Weet je niet welke je hebt?</span>
       <span class="t-small muted">Herken de voet aan de pinnen</span>
     </a>
-  </div>
-  <div class="prose" style="margin-top: var(--s-9)">
-    <h2>Volgt binnenkort</h2>
-    <ul>
-      <li>Spaarlamp vervangen door LED: E27 en E14, en het verschil in licht.</li>
-    </ul>
   </div>
 </article>

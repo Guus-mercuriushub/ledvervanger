@@ -41,6 +41,11 @@ export const SETS = {
   "e14-25": { cats: ["led-filament/kaarslampen"], eis: { fitting: "E14", volt: 230, vervangt: 25, naam: WIT }, pins: ["80100035359", "52382700", "302103"], cat: "led-filament/kaarslampen.html", meer: "Bekijk alle LED-kaarslampen E14", foto: "lampen" },
   "e14-40": { cats: ["led-filament/kaarslampen"], eis: { fitting: "E14", volt: 230, vervangt: 40, naam: WIT }, pins: ["533105", "C354W2700Kcldim"], cat: "led-filament/kaarslampen.html", meer: "Bekijk alle LED-kaarslampen E14", foto: "lampen" },
   "g9": { cats: ["led/steeklampjes-g4-g9-gy6-35"], eis: { fitting: "G9", volt: 230 }, pins: ["G912V2W", "300154", "300152"], cat: "led/steeklampjes-g4-g9-gy6-35.html", meer: "Bekijk alle LED-lampjes G9", foto: "lampen" },
+  // cluster 2 en 3
+  "gu10-slim": { cats: ["led/gu10-spots"], eis: { fitting: "GU10", naam: /slimme/i }, pins: ["700263", "700261", "700262"], cat: "led/gu10-spots.html", meer: "Bekijk alle LED-spots GU10", label: "Slimme LED-spots GU10", foto: "led-gu10" },
+  "g4": { cats: ["led/steeklampjes-g4-g9-gy6-35"], eis: { fitting: "G4", volt: 12 }, pins: ["302129", "302128", "300150"], cat: "led/steeklampjes-g4-g9-gy6-35.html", meer: "Bekijk alle LED-lampjes G4", label: "LED-lampjes G4 op 12 V", foto: "lampen" },
+  "g9-dimbaar": { cats: ["led/steeklampjes-g4-g9-gy6-35"], eis: { fitting: "G9", volt: 230, dimbaar: /^ja$/i }, pins: ["300154", "145774", "142593"], cat: "led/steeklampjes-g4-g9-gy6-35.html", meer: "Bekijk alle LED-lampjes G9", label: "Dimbare LED-lampjes G9", foto: "lampen" },
+  "r7s": { cats: ["led/r7s-led-lampen"], eis: { fitting: "R7s", volt: 230 }, pins: ["302131", "142757", "145772"], cat: "led/r7s-led-lampen.html", meer: "Bekijk alle LED-lampen R7s", label: "LED-lampen R7s", foto: "lampen" },
   // cluster 9
   "e14-kaars": { cats: ["led-filament/kaarslampen"], eis: { fitting: "E14", volt: 230, vorm: /kaars/i }, pins: ["700188"], cat: "led-filament/kaarslampen.html", meer: "Bekijk alle LED-kaarslampen E14", label: "LED-kaarslampen E14", foto: "lampen" },
   "e27-filament": { cats: ["led-filament/standaardlampen"], eis: { fitting: "E27", volt: 230, vorm: /standaard/i, naam: /^(?=.*filament)(?!.*\b(rood|groen|blauw|geel|oranje|zwart|sensor|lichtsensor|schemersensor)\b)/i }, pins: ["700198", "300128", "300129"], cat: "led-filament/standaardlampen.html", meer: "Bekijk alle LED-filamentlampen E27", label: "LED-filamentlampen E27", foto: "lampen" },
@@ -89,6 +94,9 @@ export const NAMEN = {
   "700249": { naam: "Lighto LED-spot GU10, 4 W", regel: "Warm wit (2700 K), net als je oude halogeenspot" },
   "700250": { naam: "Lighto LED-spot GU10, 4 W", regel: "Koel wit (4000 K), frisser licht" },
   "700263": { naam: "Lighto slimme LED-spot GU10, 4,9 W", regel: "Lichtkleur instelbaar van 1800 tot 6500 K, via Matter" },
+  "302131": { naam: "Lighto LED-lamp R7s, 118 mm, 9 W", regel: "Warm wit (2700 K), 700 lumen, 14 mm dik" },
+  "142757": { naam: "Bailey LED-lamp R7s, 78 mm, 4 W", regel: "Warm wit (2700 K), 450 lumen, 14 mm dik" },
+  "145772": { naam: "Bailey LED-lamp R7s, 118 mm, 7,6 W", regel: "Warm wit (2700 K), 850 lumen, dimbaar, 17 mm dik" },
   "532770": { naam: "Philips LED-spot GU10, 4,6 W", regel: "Mat glas, warm wit" },
   "302133": { naam: "Lighto LED-spot GU5.3, 7 W", regel: "Helder, 50 mm, op 12 V" },
   "532860": { naam: "Philips LED-spot GU5.3, 3 W", regel: "Helder, warm wit, op 12 V" },

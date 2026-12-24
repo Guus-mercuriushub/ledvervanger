@@ -69,6 +69,7 @@ export const PAGINAS = {
   "/gu5-3-led/": { gu53: 7, spot: 1.5, trafo: 2, knipper: 1, fitting: 1, vervang: 1 },
   "/led-trafo/": { trafo: 8, volt12: 3, knipper: 2, zoem: 3, spot: 1, moet: "trafo volt12 zoem", led: 1 },
   "/led-inbouwspots-zonder-trafo/": { inbouw: 5, geentrafo: 8, spot: 2, led: 1, moet: "inbouw geentrafo" },
+  "/r7s-led/": { r7s: 9, halogeen: 1, led: 1, vervang: 1 },
   "/g4-led/": { g4: 7, volt12: 2, steek: 2, led: 1, dim: 1, knipper: .5 },
   "/g9-led/": { g9: 7.5, steek: 2, led: 1, dim: 3 },
   "/pl-lamp-vervangen-door-led/": { pl: 6, pls: 5, plc: 5, pll: 5, g24q: 6, vierpins: 3, vervang: 1, led: 1, gang: 1.5, verbod: 2 },

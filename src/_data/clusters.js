@@ -34,7 +34,9 @@ export default {
       { label: "LED trafo", href: "/led-trafo/", line: "Het bereik van je 12V-trafo", foto: "mr16" },
       { label: "GU10 dimbaar", href: "/gu10-dimbaar/", line: "Dimbare spots en de dimmer die erbij past", foto: "spot-erin" },
       { label: "Halogeen", href: "/halogeen/", line: "Wat het is en waarom je het vervangt", foto: "mr16" },
-      { label: "LED inbouwspots zonder trafo", href: "/led-inbouwspots-zonder-trafo/", line: "GU10 op 230 V, geen trafo nodig", foto: "spot-erin" }
+      { label: "LED inbouwspots zonder trafo", href: "/led-inbouwspots-zonder-trafo/", line: "GU10 op 230 V, geen trafo nodig", foto: "spot-erin" },
+      { label: "Slimme inbouwspots", href: "/slimme-inbouwspots/", line: "Philips Hue spots en het alternatief", foto: "keuken-spots" },
+      { label: "Philips Hue GU10 en een alternatief", href: "/hue-gu10-alternatief/", line: "Hue en Lighto naast elkaar", foto: "spot-erin" }
     ],
     footer: [
       { label: "GU10", href: "/gu10-fitting/" },
@@ -47,8 +49,14 @@ export default {
     naam: "fitting",
     hub: { label: "Welke fitting heb ik?", href: "/fittingen/" },
     artikelen: [
-      { label: "G9 LED-lamp kiezen", href: "/g9-led/", line: "230 V, zonder trafo, vermogen en dimbaar", foto: "lampen" },
-      { label: "G4 LED-lampje kiezen", href: "/g4-led/", line: "Eerst de spanning: 12 V, 24 V of 6 V", foto: "mr16" }
+      { label: "G9 LED-lamp kiezen", href: "/g9-led/", line: "230 V, zonder trafo, vermogen en maat", foto: "lampen" },
+      { label: "G4 LED-lampje kiezen", href: "/g4-led/", line: "Eerst de spanning: 12 V, 24 V of 6 V", foto: "mr16" },
+      { label: "E27 fitting", href: "/e27-fitting/", line: "Grote schroeffitting, welke LED past", foto: "lampen" },
+      { label: "E14 fitting", href: "/e14-fitting/", line: "Kleine schroeffitting, kaars of kogel", foto: "led-kaarslamp" },
+      { label: "R7s LED kiezen", href: "/r7s-led/", line: "78 of 118 mm, en hoe dik", foto: "lampen" },
+      { label: "G9 LED dimbaar", href: "/g9-led-dimbaar/", line: "Welk lampje en welke dimmer", foto: "lampen" },
+      { label: "G9 halogeen vervangen door LED", href: "/g9-halogeen-vervangen-door-led/", line: "Welk wattage, en past hij in het glas", foto: "mr16" },
+      { label: "G4 halogeen vervangen door LED", href: "/g4-halogeen-vervangen-door-led/", line: "Eerst de trafo controleren", foto: "mr16" }
     ],
     footer: [
       { label: "G9", href: "/g9-led/" },
