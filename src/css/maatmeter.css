@@ -1,0 +1,34 @@
+/* TL-maatmeter (src/js/maatmeter.js). De plek is vooraf gereserveerd zodat de tekst niet verspringt;
+   zonder JavaScript is het blok er niet en blijven de tabellen over. */
+.maatmeter { display: none; }
+.maatmeter[data-klaar] { display: grid; }
+@media (scripting: enabled) { .maatmeter { display: grid; } }
+.maatmeter { gap: 28px; padding: 28px; border-radius: 14px; background: var(--vlak); min-height: 548px; align-content: start; }
+.maatmeter:not([data-klaar]) { visibility: hidden; }
+.maatmeter p, .maatmeter dl, .maatmeter dd { margin: 0; }
+.maatmeter .kop-kaart { font-size: 24px; }
+.maatmeter__keuze { display: grid; gap: 20px; }
+.maatmeter legend { margin-bottom: 10px; font-size: 15px; color: var(--muted); }
+.maatmeter__opties { display: flex; flex-wrap: wrap; gap: 8px; }
+.maatmeter .opt span { font-variant-numeric: tabular-nums; }
+
+/* op schaal: het vak is 150 cm breed, de dikte volgt dezelfde schaal */
+.maatmeter__schaal { container-type: inline-size; }
+.maatmeter__buis { box-sizing: border-box; width: calc(var(--cm, 120) / 150 * 100%); height: calc(var(--mm, 26) / 1500 * 100cqi); border-radius: 3px; background: var(--p-bg); outline: 1px solid var(--ink); transition: width .25s var(--ease); }
+.maatmeter__buis.is-led { background: var(--p-lime); }
+.maatmeter__liniaal { display: grid; grid-template-columns: repeat(5, 1fr) 0; margin-top: 12px; font-size: 14px; line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+.maatmeter__liniaal span { padding: 6px 0 0 5px; border-left: 1px solid var(--line-strong); white-space: nowrap; }
+.maatmeter__liniaal span:last-child { padding: 6px 5px 0 0; border-left: 0; border-right: 1px solid var(--line-strong); justify-self: end; }
+
+.maatmeter__uit { display: grid; gap: 24px; }
+.maatmeter__watt b { display: block; font: 400 clamp(72px, 9vw, 112px)/.9 var(--font-display); font-stretch: 104%; letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.maatmeter__watt span { display: block; margin-top: 12px; color: var(--muted); }
+.maatmeter dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line-strong); }
+.maatmeter dl > div[hidden], .maatmeter [data-past][hidden] { display: none; }
+.maatmeter dt { color: var(--muted); }
+.maatmeter dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.maatmeter__acties { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 12px; }
+@media (min-width: 640px) { .maatmeter__uit { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
+@media (max-width: 767px) { .maatmeter { padding: 24px 20px; margin-inline: -8px; min-height: 760px; } }
+@media (max-width: 639px) { .maatmeter__acties .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .maatmeter__buis { transition: none; } }
