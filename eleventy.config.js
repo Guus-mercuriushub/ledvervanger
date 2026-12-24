@@ -156,6 +156,13 @@ export default function (cfg) {
     return `<img ${attrs}>`;
   });
 
+  // Deelbeeld (og:image): de eigen foto van de gids. Uitsnede 1200 x 630 in img/deel, anders de foto zelf, anders share.jpg
+  cfg.addFilter("deelbeeld", (foto) => {
+    if (foto && fs.existsSync(`src/img/deel/${foto}.jpg`)) return { src: `/img/deel/${foto}.jpg`, w: 1200, h: 630 };
+    if (foto && fs.existsSync(`src/img/${foto}-1600.webp`)) return { src: `/img/${foto}-1600.webp` };
+    return { src: "/share.jpg?v=2", w: 1200, h: 630, standaard: true };
+  });
+
   // JSON-LD voor zoekmachines en AI-antwoorden: organisatie, website, en per pagina artikel, stappen, FAQ en kruimelpad
   cfg.addShortcode("jsonld", (url, title, description, faq, steps, crumbs, ogType, howtoName, updated, published, heroFoto) => {
     const base = "https://www.ledvervanger.nl";
@@ -166,6 +173,11 @@ export default function (cfg) {
         parentOrganization: { "@type": "Organization", name: "Mercuriushub", address: { "@type": "PostalAddress", addressLocality: "Nijmegen", addressCountry: "NL" } } }
     };
     const graph = [org, { "@type": "WebSite", "@id": `${base}/#website`, name: "Ledvervanger", url: `${base}/`, inLanguage: "nl-NL", publisher: { "@id": `${base}/#organisatie` } }];
+    // Voorkeursbeeld voor het vierkante plaatje in Google (zonder tekst); share.jpg blijft voor gedeelde links
+    if (url === "/") graph.push({
+      "@type": "WebPage", "@id": `${base}/#webpagina`, url: `${base}/`, name: title, description, inLanguage: "nl-NL", isPartOf: { "@id": `${base}/#website` },
+      primaryImageOfPage: { "@type": "ImageObject", url: `${base}/img/zoek/led-lamp-e27.jpg`, contentUrl: `${base}/img/zoek/led-lamp-e27.jpg`, width: 1200, height: 1200, caption: "Brandende LED-lamp met E27-fitting" }
+    });
     if (ogType === "article") graph.push({
       "@type": "Article", headline: title.replace(/ \| Ledvervanger$/, ""), description, inLanguage: "nl-NL",
       url: base + url, mainEntityOfPage: base + url, image: heroFoto && fs.existsSync(`src/img/${heroFoto}-1600.webp`) ? `${base}/img/${heroFoto}-1600.webp` : `${base}/share.jpg`,
