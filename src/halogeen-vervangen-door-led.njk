@@ -5,7 +5,7 @@ cluster: halogeen
 paginatype: hub
 keyword: "halogeen vervangen door led"
 published: "2026-12-14"
-updated: "2026-12-22"
+updated: "2026-12-24"
 title: "Halogeen vervangen door LED: GU10 en GU5.3 | Ledvervanger"
 description: "Vervang je halogeenspots door LED: herken GU10 en GU5.3, zie of je 12V-trafo met LED werkt en of je kunt dimmen. Met de besparing per jaar in euro's."
 h1: "Halogeenspot vervangen door LED"
@@ -52,12 +52,17 @@ scripts: ["/js/kaart.js"]
     <p>Twee korte pinnen met een dikke kop. Je drukt de spot in en draait hem een kwartslag. Hij werkt direct op 230 V. Zo <a href="/gu10-led-kiezen/">kies je de juiste GU10 LED-spot</a>.</p>
     <h3 id="gu53">GU5.3</h3>
     <p>Twee dunne, rechte pinnen. Je trekt hem recht uit de fitting. Hij werkt op 12 V, met een trafo.</p>
-    <p>Een steeklampje (G4, G9) of een staaflamp (R7s)? Daarvoor heeft Gloeilampgoedkoop een <a href="{{ site.glgBlogHalogeen }}" rel="noopener">eigen uitleg op zijn blog</a>.</p>
+    <p>Een steeklampje (G4, G9) of een staaflamp (R7s)? Lees <a href="/halogeen-lampjes/">halogeen lampjes</a>. Ook heeft Gloeilampgoedkoop een <a href="{{ site.glgBlogHalogeen }}" rel="noopener">eigen uitleg op zijn blog</a>.</p>
   {{ kolomfoto("mr16", "Een halogeenspot met spiegelreflector en een LED-spot met twee dunne pinnen op een eiken plank", "Een halogeenspot en een LED-spot met twee dunne pinnen, naast elkaar.") }}
 </div>
 
 <div class="prose">
-  <h2 id="trafo">De 12V-trafo</h2>
+  <h2 id="armatuur">Kan een LED-lamp in een halogeenarmatuur?</h2>
+  <p>Ja, als de voet, de spanning en de maat gelijk zijn. Een LED-spot met GU10-voet werkt op 230 V en past in de fitting van je halogeenspot. Bij GU5.3 op 12 V moet ook de trafo met LED werken. RVO schrijft dat het armatuur geschikt moet zijn voor LED. Kijk dus op het etiket of vraag het de fabrikant.</p>
+  <p>Meet ook de spot zelf. De meeste inbouwspots zijn 50 mm breed, maar er zijn GU10- en GU4-spots van 35 mm.</p>
+
+  <h2 id="trafo">Kun je 12V-halogeen vervangen door LED?</h2>
+  <p>Ja, met een LED op 12 V en dezelfde voet: GU5.3, GU4, G4 of GY6.35. Controleer wel eerst de trafo. De watts op het etiket gelden voor halogeen, niet voor LED. Zoek merk en type op in de lijst van de lampfabrikant. Staat de combinatie er niet in, vraag het dan na of laat een LED-driver plaatsen.</p>
   <p>Op een halogeentrafo staat een bereik in watt, bijvoorbeeld 20 tot 70 W. Dat geldt voor halogeen. Voor LED is het bereik lager: Signify noteert bij trafo's van 20 tot 70 W een bereik van 4 tot 14 W aan Philips LED-lampen. Past de combinatie niet, dan kan de spot flikkeren. Alle bereiken staan bij <a href="/led-trafo/">LED trafo</a>.</p>
   <ol class="stappen">
     {%- for s in steps %}<li><h3>{{ s.t }}</h3><p>{{ s.p }}</p></li>{% endfor %}
