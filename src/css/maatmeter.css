@@ -32,3 +32,5 @@
 @media (max-width: 767px) { .maatmeter { padding: 24px 20px; margin-inline: -8px; min-height: 760px; } }
 @media (max-width: 639px) { .maatmeter__acties .btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .maatmeter__buis { transition: none; } }
+/* telefoon: het laatste vak is te smal voor twee getallen; de streep op 150 cm blijft */
+@media (max-width: 479px) { .maatmeter__liniaal span:last-child { font-size: 0; min-height: 20px; box-sizing: border-box; } }
