@@ -11,6 +11,7 @@ export default [
   { woorden: ["TL-buis vervangen", "buis vervangen"], href: "/tl-buis-vervangen/" },
   { woorden: ["inleveren", "inzamelpunt", "inzamelpunten", "milieustraat"], href: "/tl-buis-weggooien/" },
   { woorden: ["LED-spot", "LED-spots"], href: "/halogeen-vervangen-door-led/" },
+  { woorden: ["halogeen vervangen", "halogeen vervangen door LED", "halogeenspots vervangen", "halogeenspot vervangen"], href: "/halogeen-vervangen-door-led/" },
   { woorden: ["halogeen", "halogeenlamp", "halogeenlampen"], href: "/halogeen/" },
   { woorden: ["GU10 dimbaar", "dimbare GU10", "dimbare GU10-spot", "dimbare GU10-spots", "dimbare GU10 LED-spot", "dimbare GU10 LED-spots"], href: "/gu10-dimbaar/" },
   { woorden: ["GU10 LED", "GU10 LED-spot", "GU10 LED-spots", "GU10-spot", "GU10-spots", "GU10 spot", "GU10 spots"], href: "/gu10-led-kiezen/" },
@@ -23,5 +24,7 @@ export default [
   { woorden: ["gloeilamp vervangen"], href: "/gloeilamp-vervangen-door-led/" },
   { woorden: ["vintage lamp", "vintage lampen"], href: "/vintage-lamp/" },
   { woorden: ["zichtbare gloeidraad"], href: "/kooldraadlamp/" },
+  { woorden: ["welke lamp je hebt"], href: "/vervangen/" },
+  { woorden: ["kWh", "kilowattuur"], href: "/kennisbank/watt/" },
   { woorden: ["vervangwijzer"], href: "/#wijzer" }
 ];
