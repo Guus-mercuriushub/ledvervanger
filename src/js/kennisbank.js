@@ -65,3 +65,18 @@ if (nav) {
   }, { rootMargin: "-30% 0px -70% 0px" });
   document.querySelectorAll("[data-kb-cat]").forEach((s) => kijk.observe(s));
 }
+
+// Meten of "Zo lees je de opdruk" gebruikt wordt: welke lamp er gekozen is (een keer per lamp) en op welke uitleg er geklikt is
+const opdrukBlok = document.querySelector("[data-kb-opdruk]");
+if (opdrukBlok) {
+  const gemeld = new Set();
+  opdrukBlok.addEventListener("change", (e) => {
+    if (e.target.name !== "opdruk" || gemeld.has(e.target.value)) return;
+    gemeld.add(e.target.value);
+    window.lvTrack?.("kennisbank_opdruk", { actie: "kies", lamp: e.target.value });
+  });
+  opdrukBlok.addEventListener("click", (e) => {
+    const a = e.target.closest("dl a");
+    if (a) window.lvTrack?.("kennisbank_opdruk", { actie: "klik", lamp: a.closest("dl").dataset.k, naar: a.getAttribute("href") }, true);
+  });
+}
