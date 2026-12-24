@@ -8,13 +8,16 @@ description: "Hoe Ledvervanger met je gegevens omgaat: geen cookies, geen formul
 crumbs: [{ name: "Privacy", href: "/privacy/" }]
 ---
 {%- from "macros.njk" import kruimels %}
-<article class="wrap">
+<article class="gids">
+  <div class="gids__kop ground-inverse"><div class="wrap">
   {{ kruimels(crumbs) }}
   <header class="art-head">
     <h1>Privacy</h1>
     <p class="t-lead">Ledvervanger vraagt geen gegevens van je en plaatst geen cookies. We meten anoniem hoe de site gebruikt wordt, zodat we hem beter kunnen maken.</p>
   </header>
-  <div class="prose" style="margin-top: var(--s-7)">
+  </div></div>
+  <div class="wrap gids__rest">
+  <div class="prose">
     <h2>Wat we niet doen</h2>
     <ul>
       <li>Geen formulieren, geen account, geen nieuwsbrief.</li>
@@ -29,5 +32,6 @@ crumbs: [{ name: "Privacy", href: "/privacy/" }]
     <p>Een link naar de webshop heeft een code in de adresregel (utm_source=ledvervanger). Zo ziet Gloeilampgoedkoop dat je via deze site kwam. Wat daarna gebeurt, staat in de privacyverklaring van <a href="https://gloeilampgoedkoop.nl/" rel="noopener">gloeilampgoedkoop.nl</a>.</p>
     <h2>Vragen</h2>
     <p>Ledvervanger is van Gloeilampgoedkoop. Vragen over privacy stel je via de klantenservice van Gloeilampgoedkoop.</p>
+  </div>
   </div>
 </article>

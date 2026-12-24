@@ -17,7 +17,7 @@ const MAX_AUTO = 40; // per pagina, tegen overlinken
 const OVERSLAAN = new Set(["/", "/kennisbank/", "/privacy/", "/404/"]);
 const GEEN_TAGS = new Set(["a", "h1", "h2", "h3", "h4", "h5", "h6", "button", "script", "style", "nav", "header", "footer", "label",
   "select", "option", "textarea", "code", "pre", "svg", "caption", "th", "summary", "figcaption", "time", "title", "noscript", "template", "form", "s"]);
-const GEEN_KLASSEN = /\b(pkaart\w*|prod|prod__\w*|producten|wijzer\w*|crumbs|toc|agentdata\w*|begrippen\w*|cluster\w*|verwant\w*|kb__\w*|btn\w*|menu-card|art-meta|result\w*|calc\w*|moment\w*|mo-\w*)\b/;
+const GEEN_KLASSEN = /\b(pkaart\w*|prod|prod__\w*|producten|wijzer\w*|crumbs|toc|agentdata\w*|begrippen\w*|cluster\w*|verwant\w*|kb__\w*|btn\w*|menu-card|art-meta|result\w*|calc\w*|winst\w*|moment\w*|mo-\w*)\b/;
 const VOID = new Set(["img", "br", "hr", "input", "meta", "link", "source", "wbr", "col", "area", "base", "embed", "track", "param"]);
 
 // ---------------------------------------------------------------- kandidaten: woord -> doel

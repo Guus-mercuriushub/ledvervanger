@@ -41,6 +41,9 @@
 <link rel="stylesheet" href="/assets/icons/icon.css">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/kop.css">
+{%- if mainClass == "read" %}
+<link rel="stylesheet" href="/css/gids.css">
+{%- endif %}
 {%- for c in css %}
 <link rel="stylesheet" href="{{ c }}">
 {%- endfor %}
@@ -84,6 +87,9 @@
 <script type="module" src="/assets/layout/layout.js"></script>
 {%- if ogType == "article" %}
 <script type="module" src="/js/kolomkaart.js"></script>
+{%- endif %}
+{%- if winst %}
+<script type="module" src="/js/reken.js"></script>
 {%- endif %}
 {%- if kaartset %}
 <script type="module" src="/js/kaart.js"></script>

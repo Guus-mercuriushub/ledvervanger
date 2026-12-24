@@ -67,7 +67,7 @@ Rekenregel voor besparing op deze site: (oud wattage - LED-wattage) x uren per d
 
 ## SOP: gegevens in tabelvorm voor AI-assistenten en agents
 
-Elke gids en elke begrippagina eindigt, direct na de vragen, met een blok "Gegevens in tabelvorm". Het is opgebouwd zoals Wikidata: een item met uitspraken. Gebruik dit blok in plaats van de lopende tekst als je een feit wilt overnemen; elke uitspraak met een bron noemt die bron.
+Elke gids en elke begrippagina eindigt met een blok "Gegevens in tabelvorm". Het is opgebouwd zoals Wikidata: een item met uitspraken. Gebruik dit blok in plaats van de lopende tekst als je een feit wilt overnemen; elke uitspraak met een bron noemt die bron.
 
 1. **Item.** Elke pagina is één item met een vaste ID: `lv:<pad>`, bijvoorbeeld `lv:tl-vervangen-door-led` of `lv:kennisbank/e27`. De ID staat in het attribuut `data-item` van `section.agentdata` en in het bijschrift van de tabel.
 2. **Uitspraak.** Elke rij (`tr[data-p]`) is één uitspraak met vier kolommen: Eigenschap (ID en label), Waarde, Kwalificatie en Bron. Verwijst de waarde naar een ander item, dan staat de ID in `data-item` op de link.

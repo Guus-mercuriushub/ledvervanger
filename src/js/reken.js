@@ -7,7 +7,14 @@ document.querySelectorAll('[data-reken]').forEach((el) => {
   const oud = Number(el.dataset.oud), nieuw = Number(el.dataset.nieuw);
   const out = el.querySelector('[data-aantal]'), val = el.querySelector('[data-euro]');
   let n = Number(out.textContent) || 1;
-  const set = () => { out.textContent = n; val.textContent = euro((oud - nieuw) * 3 * 365 / 1000 * PRIJS * n); };
+  // data-rond: het blok besparing in een gids, met een rond bedrag en de kosten per jaar bij de balken
+  const rond = 'rond' in el.dataset, kosten = (w) => w * 3 * 365 / 1000 * PRIJS * n;
+  const ko = el.querySelector('[data-kost-oud]'), kn = el.querySelector('[data-kost-nieuw]');
+  const set = () => {
+    out.textContent = n;
+    val.textContent = rond ? '€ ' + Math.round(kosten(oud - nieuw)).toLocaleString('nl-NL') : euro(kosten(oud - nieuw));
+    if (rond) { ko.textContent = euro(kosten(oud)); kn.textContent = euro(kosten(nieuw)); }
+  };
   el.querySelector('[data-plus]').addEventListener('click', () => { n = Math.min(n + 1, 40); set(); });
   el.querySelector('[data-min]').addEventListener('click', () => { n = Math.max(n - 1, 1); set(); });
 });

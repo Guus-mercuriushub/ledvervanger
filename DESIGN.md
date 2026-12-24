@@ -39,8 +39,15 @@ Een abstracte bliksem uit twee schuine, afgeronde parallellogrammen: de bovenste
 - Afsluiting: één regel met het zoekveld, daaronder de kolommen met links.
 - LED-spots staan altijd in de glazen uitvoering in beeld, nooit in wit (besluit Guus, 23 december 2026).
 
-- Kop van een gids: kruimelpad, H1, lead en "Bijgewerkt op" over de volle breedte; daaronder op desktop twee kolommen (links het korte antwoord met "In dit artikel" in twee kolommen, rechts de foto even hoog, uitsnede via `heroPos`). Mobiel: kort antwoord, foto, In dit artikel. Zonder foto staat alles over de volle breedte (besluit Guus, 21 december 2026).
-- Rechterkolom van een gids (besluit Guus, 22 december 2026): vanaf 1160 px blijft de tekst 720 px breed. Rechts plakt één kolomkaart onder de nav ("In dit artikel" met het huidige hoofdstuk gemarkeerd en het product van dat hoofdstuk uit de `kaart`-macro, shopklik als `shop_klik` met bron `kolomkaart`). De kaart scrollt mee en wisselt alleen van inhoud, met een rustige fade (`src/js/kolomkaart.js`; geen fade bij `prefers-reduced-motion`). Een hoofdstuk met een foto (`kolomfoto` in `macros.njk`, 4:3, bijschrift eronder) breekt de kolom: de foto duwt de kaart weg en staat naast zijn eigen tekst, daarna komt de kaart terug. Zonder foto is het één kaart van begin tot einde. Bij de vragen en bronnen verdwijnt het product en staat er "Terug naar boven". Zonder JavaScript toont elke kaart de stand van zijn eerste hoofdstuk. Tabellen, vergelijker, stappen en productkaarten in de tekst blijven binnen 720 px. Mobiel en tablet: geen kolom, foto onder de H2. Vuistregel: hoogstens één foto per hoofdstuk, het eerste hoofdstuk bij voorkeur zonder foto.
+- **Gids** (besluit Guus, 24 december 2026; `src/_includes/article.njk` en `src/css/gids.css`). Een blok zonder inhoud verdwijnt vanzelf.
+  - Kop op nacht: kruimelpad, H1, lead, limoen knop naar de eerste productkaart (alleen als die er is) en onderaan "Bijgewerkt op". Rechts de foto (`heroFoto`, uitsnede via `heroPos`), op telefoon en tablet eronder over de volle breedte.
+  - Tekst links (regels tot 40em), rechts vanaf 1024 px één meescrollende kaart: "In dit artikel" zonder nummers of lijnen, daaronder het product van het hoofdstuk (`src/js/kolomkaart.js`, bron `kolomkaart`). Op een kleiner scherm staat "In dit artikel" na het korte antwoord en vervalt het product.
+  - Hoofdstukken gescheiden door een dunne lijn. Een foto via de macro `kolomfoto` staat naast de tekst, met de bovenkant gelijk aan de kop. Elke foto één keer per pagina.
+  - Tabellen zonder kader: dunne lijnen, eerste kolom vet. Stappen in drie kolommen met een groot cijfer. Productkaarten op een grijs paneel (het paneel is grijs, de kaart blijft wit).
+  - Besparing op nacht: `winst` in de front matter, alleen bij een hoofdstuk dat dezelfde wattages in de tekst noemt. Hoogstens één per pagina.
+  - Vragen: vraag links, antwoord rechts.
+  - Onderaan "Meer over" en "Lees ook" als witte kaarten zonder foto en zonder pijl. "Lees ook" toont niet wat al in "Meer over" staat. Daarna ingeklapt: Begrippen, Bronnen en methode, Gegevens in tabelvorm (altijd als laatste). De tekst staat wel in de HTML.
+- Kennisbank, overzicht, per plek en privacy gebruiken dezelfde kop op nacht en dezelfde lijnen, zonder kaart rechts.
 
 ## Beeld
 - Foto's: ultrarealistisch, warm licht, echte handen en echte armaturen. Geen illustraties of iconen als decor.

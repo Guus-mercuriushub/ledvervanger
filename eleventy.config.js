@@ -27,10 +27,10 @@ export default function (cfg) {
   cfg.addFilter("bevat", (s, x) => String(s || "").includes(x));
   // Elke H2 in de inhoud krijgt een id (voor "In dit artikel" en om naar te linken)
   cfg.addFilter("h2ids", (html) => String(html).replace(/<h2(?![^>]*\sid=)([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs, txt) => `<h2 id="${slugify(txt)}"${attrs}>${txt}</h2>`));
-  // Rechterkolom per hoofdstuk: knipt de inhoud bij elke H2 in hoofdstukken (kop, rest), met open wrappers
-  // (bijvoorbeeld div.prose) netjes gesloten en heropend. Een <figure class="kap-foto"> in een hoofdstuk gaat naar de
-  // rechterkolom; zonder foto komt daar de kolomkaart met het product van het hoofdstuk (data-set uit de kaart-macro,
-  // anders dat van het vorige hoofdstuk, anders het eerste van de pagina).
+  // Hoofdstukken: knipt de inhoud bij elke H2 in hoofdstukken (kop, rest), met open wrappers
+  // (bijvoorbeeld div.prose) netjes gesloten en heropend. Een <figure class="kap-foto"> in een hoofdstuk komt naast de tekst;
+  // de kolomkaart toont het product van het hoofdstuk (data-set uit de kaart-macro, anders dat van het vorige hoofdstuk,
+  // anders het eerste van de pagina).
   cfg.addFilter("hoofdstukken", (html, kaarten, kaartset, slug) => {
     const VOID = new Set(["img", "br", "hr", "input", "meta", "link", "source", "wbr", "col", "area", "base", "embed", "track"]);
     const re = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
@@ -84,24 +84,31 @@ export default function (cfg) {
       const s = k.set && kaarten && kaarten.sets && kaarten.sets[k.set];
       if (s) k.product = { ...(s.items[0] || {}), cat: s.cat, meer: s.meer, campagne: camp || "gids" };
     }
-    // Rechterkolom in segmenten: opeenvolgende hoofdstukken zonder foto delen één kolomkaart, een foto breekt het segment.
-    // Vragen en bronnen (slot) horen bij het laatste segment; eindigt de gids met een foto, dan krijgen ze een eigen segment.
-    const segmenten = [];
-    for (const k of kapitels) {
-      const vorig = segmenten[segmenten.length - 1];
-      if (k.foto) segmenten.push({ foto: true, kapitels: [k] });
-      else if (vorig && !vorig.foto) vorig.kapitels.push(k);
-      else segmenten.push({ kapitels: [k] });
+    // Eén productblok per situatie voor de kolomkaart; de kaart wisselt ertussen (src/js/kolomkaart.js)
+    const producten = [];
+    for (const k of kapitels) if (k.product && !producten.some((p) => p.set === k.set)) producten.push({ ...k.product, set: k.set, kapId: k.id });
+    // De knop in de kop springt naar de eerste productkaart in de tekst
+    let heeftKaart = Boolean(kaartset && kaarten.sets[kaartset].items.length);
+    if (!heeftKaart) for (const k of kapitels) {
+      if (!/<article class="pkaart/.test(k.rest) || !/<div class="producten/.test(k.rest)) continue;
+      k.rest = k.rest.replace('<div class="producten', '<div id="passende-led" class="producten');
+      heeftKaart = true; break;
     }
-    if (!segmenten.length || segmenten[segmenten.length - 1].foto) segmenten.push({ kapitels: [] });
-    segmenten[segmenten.length - 1].slot = true;
-    // Eén productblok per situatie in het segment; de kaart wisselt ertussen (src/js/kolomkaart.js)
-    for (const s of segmenten) {
-      s.producten = [];
-      for (const k of s.kapitels) if (k.product && !s.producten.some((p) => p.set === k.set)) s.producten.push({ ...k.product, set: k.set, kapId: k.id });
-    }
-    return { pre, kapitels, segmenten };
+    return { pre, kapitels, producten, heeftKaart, laatsteSet: kapitels.length ? kapitels[kapitels.length - 1].set : "" };
   });
+  // "60 cm" en "€ 4,25" blijven bij elkaar; alleen in tekst, niet in attributen
+  cfg.addFilter("eenheden", (html) => String(html).replace(/(?:^|>)[^<]+/g, (t) => t.replace(/(\d) (?=(?:cm|mm|W|V|K|kWh|lumen|uur)\b)/g, "$1\u00a0").replace(/€ (?=\d)/g, "€\u00a0")));
+  // Een lang woord in de H1 (voorschakelapparaat) past op een telefoon alleen in een kleinere letter
+  cfg.addFilter("langWoord", (t) => String(t).split(/[\s-]+/).some((w) => w.length > 16));
+  // "TL-buis" en "LED-spot" breken in de H1 niet af op het streepje
+  cfg.addFilter("koppel", (t) => String(t).replace(/[^\s<>]+-[^\s<>]+/g, (w) => (w.length > 14 ? w : `<span class="nb">${w}</span>`)));
+  // Besparing op nacht: productkaarten in hetzelfde hoofdstuk blijven buiten het donkere vlak
+  cfg.addFilter("knipProducten", (html) => { const i = String(html).search(/<div [^>]*class="producten/); return i < 0 ? { voor: html, na: "" } : { voor: html.slice(0, i), na: html.slice(i) }; });
+  // "Lees ook": wat al in het clusterblok staat valt weg
+  cfg.addFilter("clusterUrls", (c) => (c ? [c.hub.href, ...c.artikelen.map((a) => a.href)] : []));
+  cfg.addFilter("zonderUrls", (lijst, urls, zelf) => (lijst || []).filter((r) => r.href !== zelf && !urls.includes(r.href)));
+  // "G13, T8, T5 en 4 andere"
+  cfg.addFilter("opsomming", (lijst, sleutel, n = 3) => { const t = lijst.map((x) => x[sleutel]), r = t.length - n; return r > 0 ? `${t.slice(0, n).join(", ")} en ${r} ${r === 1 ? "ander" : "andere"}` : t.join(", "); });
   // "In dit artikel": de H2's uit de inhoud, in volgorde
   cfg.addFilter("toc", (html) => [...String(html).matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], tekst: kaal(m[2]) })));
 

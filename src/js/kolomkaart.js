@@ -1,6 +1,6 @@
-// Kolomkaart in de rechterkolom van een gids: één plakkende kaart per segment. De kaart blijft op zijn plek (CSS sticky);
+// Kolomkaart in de rechterkolom van een gids: één plakkende kaart voor de hele gids. De kaart blijft op zijn plek (CSS sticky);
 // hier wisselen alleen de markering in "In dit artikel" en het product, als een ander hoofdstuk de leeslijn passeert.
-const breed = matchMedia('(min-width: 1160px)');
+const breed = matchMedia('(min-width: 1024px)');
 
 function init(groep) {
   const kaart = groep.querySelector('[data-kolomkaart]');
@@ -19,13 +19,13 @@ function init(groep) {
       li.classList.toggle('is-nu', aan);
       if (aan) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     }
-    // vragen en bronnen hebben geen eigen product: dan alleen "Terug naar boven"
-    const kies = deel.dataset.kapSet === undefined ? 'slot' : deel.dataset.kapSet;
+    const kies = deel.dataset.kapSet;
+    if (!kies) return;
     for (const b of blokken) {
       const aan = b.dataset.kk === kies;
       b.classList.toggle('is-on', aan);
       // de shopklik hoort bij het hoofdstuk dat in beeld is
-      if (aan && kies !== 'slot') for (const a of b.querySelectorAll('a')) {
+      if (aan) for (const a of b.querySelectorAll('a')) {
         const u = new URL(a.href);
         u.searchParams.set('utm_content', (a.classList.contains('kkaart__cat') ? 'kolomkaart-cat-' : 'kolomkaart-') + id);
         a.href = u.href;
@@ -37,7 +37,7 @@ function init(groep) {
   const kijk = new IntersectionObserver((rijen) => {
     for (const r of rijen) {
       if (r.target !== groep) { if (r.isIntersecting) zet(r.target); }
-      // weer boven het segment (bijvoorbeeld na "Terug naar boven"): terug naar het eerste hoofdstuk
+      // weer boven de tekst (terug naar de kop): terug naar het eerste hoofdstuk
       else if (!r.isIntersecting && r.boundingClientRect.top > 0) zet(delen[0]);
     }
   }, { rootMargin: '-35% 0px -65% 0px' });

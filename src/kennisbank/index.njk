@@ -9,12 +9,15 @@ crumbs: [{ name: "Kennisbank", href: "/kennisbank/" }]
 scripts: ["/js/kennisbank.js"]
 ---
 {%- from "macros.njk" import kruimels %}
-<article class="wrap kb">
+<article class="gids kb">
+  <div class="gids__kop ground-inverse"><div class="wrap">
   {{ kruimels(crumbs) }}
   <header class="art-head">
     <h1>Kennisbank: begrippen rond lampen en LED</h1>
     <p class="t-lead">{{ begrippen.lijst.length }} begrippen, van fitting tot lumen. Elk begrip in één of twee zinnen, met de bron en de gids waar het verder wordt uitgelegd.</p>
   </header>
+  </div></div>
+  <div class="wrap gids__rest">
 
   <form class="kb__zoek" role="search" action="/kennisbank/" data-kb-zoek>
     <label class="kb__veld" for="kb-q"><span class="t-small muted">Zoek een begrip</span>
@@ -53,4 +56,5 @@ scripts: ["/js/kennisbank.js"]
   </section>
   {%- endfor %}
   <p class="kb__leeg" data-kb-leeg hidden>Geen begrip gevonden. Zoek op een fitting (E27, GU10), een onderdeel (starter) of een woord als lumen.</p>
+  </div>
 </article>

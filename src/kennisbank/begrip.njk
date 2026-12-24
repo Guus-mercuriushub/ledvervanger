@@ -15,13 +15,16 @@ eleventyComputed:
 ---
 {%- from "macros.njk" import kruimels, agentdata, begriplijst %}
 {%- set cat = begrippen.categorieen | optie(b.cat) %}
-<article class="wrap">
+<article class="gids">
+  <div class="gids__kop ground-inverse"><div class="wrap">
   {{ kruimels(crumbs) }}
   <header class="art-head">
     <h1>{{ b.term }}</h1>
     <p class="t-lead">Uit de kennisbank, onderwerp <a href="/kennisbank/#{{ cat.id }}">{{ cat.naam | lower }}</a>.</p>
     <p class="art-meta">Bijgewerkt op <time datetime="{{ updated }}">{{ updated | datumNL }}</time> door de redactie van Ledvervanger.</p>
   </header>
+  </div></div>
+  <div class="wrap gids__rest">
   <section class="kort" aria-label="Definitie"><p>{{ b.kort }}</p></section>
 
   <div class="prose">
@@ -55,11 +58,15 @@ eleventyComputed:
   </section>
   {%- endif %}
 
-  {{ agentdata("lv:kennisbank/" + b.slug, b | stellingenBegrip(begrippen.categorieen), eigenschappen) }}
-
+  <div class="nasl">
   <section class="prose bronnen" aria-labelledby="bronnen-h">
-    <h2 id="bronnen-h">Bronnen en methode</h2>
+    <details>
+      <summary><h2 id="bronnen-h">Bronnen en methode</h2><span class="nasl__hint">{% if b.bronnen.length %}{{ b.bronnen.length }} {{ "bron" if b.bronnen.length == 1 else "bronnen" }}{% endif %}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary>
     {%- if b.bronnen.length %}<ul>{% for x in b.bronnen %}<li><a href="{{ x.href }}" rel="noopener">{{ x.label }}</a></li>{% endfor %}</ul>{% endif %}
     <p class="t-small muted">Definities in de kennisbank zijn kort gehouden en komen uit de bronnen hierboven of uit de gidsen op deze site, die hun eigen bronnen noemen. De teksten worden met hulp van AI geschreven.</p>
+    </details>
   </section>
+  {{ agentdata("lv:kennisbank/" + b.slug, b | stellingenBegrip(begrippen.categorieen), eigenschappen) }}
+  </div>
+  </div>
 </article>

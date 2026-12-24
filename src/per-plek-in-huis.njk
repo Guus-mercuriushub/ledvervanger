@@ -19,13 +19,16 @@ crumbs: [{ name: "Per plek in huis", href: "/per-plek-in-huis/" }]
   { id: "gang", naam: "Gang en hal", foto: "gang-plafondlamp", alt: "Gang met een brandende plafondlamp", tekst: "Vaak een plafondlamp met een PL-lamp met 2 pinnen.", wat: "PL-C, G24d-2", oud: 18, nieuw: 6.5, n: 1, gids: "/pl-lamp-vervangen-door-led/" },
   { id: "hobby", naam: "Hobbyruimte", foto: "hobby", alt: "Hobbyruimte met een werkbank onder heldere TL-verlichting", tekst: "Vaak TL-armaturen, voor veel licht op de werkbank.", wat: "T8, 120 cm", oud: 36, nieuw: 18, n: 2, gids: "/tl-vervangen-door-led/" }
 ] %}
-<article class="wrap">
+<article class="gids">
+  <div class="gids__kop ground-inverse"><div class="wrap">
   {{ kruimels(crumbs) }}
   <header class="art-head">
     <h1>Per plek in huis</h1>
     <p class="t-lead">Welke lamp zit er meestal, wat vervang je hem door en hoeveel heb je er? Pas het aantal aan en zie wat het per jaar scheelt.</p>
     <p class="art-meta">Gerekend met 3 uur per dag en € 0,30 per kWh.</p>
   </header>
+  </div></div>
+  <div class="wrap gids__rest">
   <div class="hub-grid">
     {%- for p in plekken %}
     <section class="plek plek--los" id="{{ p.id }}" data-reken data-oud="{{ p.oud }}" data-nieuw="{{ p.nieuw }}" aria-labelledby="h-{{ p.id }}">
@@ -47,5 +50,6 @@ crumbs: [{ name: "Per plek in huis", href: "/per-plek-in-huis/" }]
       </div>
     </section>
     {%- endfor %}
+  </div>
   </div>
 </article>

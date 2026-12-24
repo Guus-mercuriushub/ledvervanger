@@ -34,8 +34,6 @@ faq:
     a: "Alleen met een LED-buis die daarvoor gemaakt is. De buizen op deze pagina werken op een armatuur met starter, of op netspanning na ombouwen."
   - v: "Wat betekenen 830, 840 en 865?"
     a: "De lichtkleur. 830 is warm wit, 840 koel wit, 865 daglicht. Voor een garage of werkplaats kiezen veel mensen 840 of 865."
-  - v: "Hoeveel scheelt het?"
-    a: "Een T8 van 120 cm gaat van 36 naar 18 W. Bij 3 uur per dag en € 0,30 per kWh is dat € 5,91 per buis per jaar. Reken je eigen situatie uit in de <a href=\"/#wijzer\">vervangwijzer</a>."
 bronnen:
   - { label: "RVO: vervang TL8-buizen door ledbuizen", href: "https://www.rvo.nl/energiemaatregelen/gf2", wat: "T5-, T8- en T12-buizen sinds 24 augustus 2023 niet meer op de markt" }
   - { label: "Signify: het einde van de fluorescentielamp in 2023 (Duits, pdf)", href: "https://www.assets.signify.com/is/content/Signify/Assets/signify/germany/20221205-sf-3-pager-legislation-de.pdf", wat: "voorraad mag verder verkocht en gebruikt worden" }
@@ -44,6 +42,7 @@ verwant:
   - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "schuur", line: "Garage, schuur en zolder: wat zit er meestal?" }
   - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
 scripts: ["/js/kaart.js"]
+winst: { sectie: "kosten", oud: { naam: "TL", w: 36 }, nieuw: { naam: "LED", w: 18 }, n: 4, eenheid: "buizen" }
 ---
 {%- from "macros.njk" import kaart, veilig, kolomfoto %}
 <div class="prose">
@@ -85,6 +84,9 @@ scripts: ["/js/kaart.js"]
   <h2 id="ombouwen">Ombouwen naar netspanning</h2>
   <p>Zonder starter, of met een T5-buis, haal je het voorschakelapparaat uit de schakeling en zet je netspanning direct op de buis. Dat is werk aan de bedrading. Doe het alleen als je weet wat je doet.</p>
   {{ veilig("Twijfel je?", "Laat het een installateur doen. Een verkeerd aangesloten buis kan kortsluiting geven.") }}
+
+  <h2 id="kosten">Hoeveel scheelt het?</h2>
+  <p>Een T8 van 120 cm gaat van 36 naar 18 W. Bij 3 uur per dag en € 0,30 per kWh is dat € 5,91 per buis per jaar. Reken je eigen situatie uit in de <a href="/#wijzer">vervangwijzer</a>.</p>
 
   <h2 id="kopen">Passende LED-buizen</h2>
   <p>Lichtkleur 830, 840 of 865. De T8-buizen komen met een LED-starter.</p>

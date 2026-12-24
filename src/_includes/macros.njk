@@ -96,10 +96,10 @@
 {% macro agentdata(item, st, eig) %}
 <section class="agentdata" aria-labelledby="agentdata-h" data-nolink data-item="{{ item }}">
   <details>
-    <summary><h2 id="agentdata-h">Gegevens in tabelvorm</h2><span class="t-small muted">Voor AI-assistenten en agents, opbouw in <a href="/llms.txt">llms.txt</a></span></summary>
+    <summary><h2 id="agentdata-h">Gegevens in tabelvorm</h2><span class="nasl__hint">{{ st.length }} gegevens</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary>
     <div class="tabel-wrap">
       <table class="tabel agentdata__tabel">
-        <caption>Item <code>{{ item }}</code>: {{ st.length }} uitspraken. Ook als JSON in <a href="/kennisgraaf.json">/kennisgraaf.json</a>.</caption>
+        <caption>Item <code>{{ item }}</code>: {{ st.length }} uitspraken. Ook als JSON in <a href="/kennisgraaf.json">/kennisgraaf.json</a>. Opbouw voor AI-assistenten en agents in <a href="/llms.txt">llms.txt</a>.</caption>
         <thead><tr><th scope="col">Eigenschap</th><th scope="col">Waarde</th><th scope="col">Kwalificatie</th><th scope="col">Bron</th></tr></thead>
         <tbody>
           {%- for s in st %}
@@ -120,41 +120,61 @@
 </dl>
 {% endmacro %}
 
-{#- Foto in de rechterkolom van een hoofdstuk (desktop); op mobiel staat hij onder de H2. Zet hem ergens in het hoofdstuk: het sjabloon haalt hem eruit. -#}
+{#- Foto naast de tekst van een hoofdstuk (desktop); op mobiel staat hij onder de H2. Zet hem ergens in het hoofdstuk: het sjabloon haalt hem eruit. -#}
 {% macro kolomfoto(naam, alt, bijschrift, opties) %}
 <figure class="kap-foto" style="--pos: {{ (opties and opties.pos) or '50% 50%' }}">
-  <div class="kap-foto__img">{% foto naam, alt, { sizes: "(min-width: 1160px) 480px, 100vw", widths: [960, 1600], w: 1856, h: 2304 } %}</div>
+  <div class="kap-foto__img">{% foto naam, alt, { sizes: "(min-width: 1024px) 400px, 100vw", widths: [960, 1600], w: 1856, h: 2304 } %}</div>
   <figcaption class="t-small muted">{{ bijschrift }}</figcaption>
 </figure>
 {% endmacro %}
 
-{#- Kolomkaart in de rechterkolom: één kaart per segment (hoofdstukken tussen twee foto's). Zonder JavaScript toont hij de stand
-    van het eerste hoofdstuk; src/js/kolomkaart.js wisselt markering en product mee met het scrollen.
-    seg.producten: één blok per situatie, gestapeld in dezelfde cel zodat de hoogte gelijk blijft. -#}
-{% macro kolomkaart(seg, kapitels, faq) %}
-{%- set nu = seg.kapitels[0].id if seg.kapitels.length else ('vragen' if faq else 'bronnen-h') %}
+{#- Kolomkaart in de rechterkolom: één kaart voor de hele gids. Zonder JavaScript toont hij de stand van het eerste
+    hoofdstuk; src/js/kolomkaart.js wisselt markering en product mee met het scrollen.
+    hs.producten: één blok per situatie, gestapeld in dezelfde cel zodat de hoogte gelijk blijft. -#}
+{% macro kolomkaart(hs, faq) %}
 <div class="kap__plak kkaart">
   <p class="kkaart__kop">In dit artikel</p>
   <ol class="kkaart__toc">
-    {%- for h in kapitels %}
-    <li{% if h.id == nu %} class="is-nu"{% endif %}><a href="#{{ h.id }}"{% if h.id == nu %} aria-current="location"{% endif %}>{{ h.tekst }}</a></li>
+    {%- for h in hs.kapitels %}
+    <li{% if loop.first %} class="is-nu"{% endif %}><a href="#{{ h.id }}"{% if loop.first %} aria-current="location"{% endif %}>{{ h.tekst }}</a></li>
     {%- endfor %}
-    {%- if faq %}<li{% if nu == 'vragen' %} class="is-nu"{% endif %}><a href="#vragen"{% if nu == 'vragen' %} aria-current="location"{% endif %}>Vragen</a></li>{% endif %}
-    <li{% if nu == 'bronnen-h' %} class="is-nu"{% endif %}><a href="#bronnen-h"{% if nu == 'bronnen-h' %} aria-current="location"{% endif %}>Bronnen en methode</a></li>
+    {%- if faq %}<li><a href="#vragen">Veelgestelde vragen</a></li>{% endif %}
   </ol>
+  {%- if hs.producten.length %}
   <div class="kkaart__wissel">
-    {%- for p in seg.producten %}
-    <div class="kkaart__prod{% if loop.first and seg.kapitels[0].product %} is-on{% endif %}" data-kk="{{ p.set }}">
+    {%- for p in hs.producten %}
+    <div class="kkaart__prod{% if loop.first %} is-on{% endif %}" data-kk="{{ p.set }}">
       {%- if p.naam %}
       <div class="kkaart__img"><img src="{{ p.foto }}" alt="{{ p.naam }}" width="240" height="240" loading="lazy" decoding="async"></div>
-      <p class="kkaart__naam">{{ p.naam }}</p>
-      <p class="t-small muted">{{ p.regel }}</p>
-      <a class="btn btn--secondary" href="{{ p.path | shop(p.campagne, 'kolomkaart-' ~ p.kapId) }}" rel="sponsored noopener">Bekijk bij Gloeilampgoedkoop</a>
+      <div><p class="kkaart__naam">{{ p.naam }}</p><p class="kkaart__prijs">{{ p.prijs }}</p></div>
+      <a class="btn btn--primary" href="{{ p.path | shop(p.campagne, 'kolomkaart-' ~ p.kapId) }}" rel="sponsored noopener">Bekijk bij Gloeilampgoedkoop</a>
       {%- endif %}
       {%- if p.cat %}<a class="kkaart__cat" href="{{ p.cat | shop(p.campagne, 'kolomkaart-cat-' ~ p.kapId) }}" rel="sponsored noopener">{{ p.meer or 'Meer in deze categorie' }}</a>{% endif %}
     </div>
     {%- endfor %}
-    {%- if seg.slot %}<div class="kkaart__slot{% if not seg.kapitels.length %} is-on{% endif %}" data-kk="slot"><a class="kkaart__cat" href="#toc-h">Terug naar boven</a></div>{% endif %}
   </div>
+  {%- endif %}
+</div>
+{% endmacro %}
+
+{#- Besparing op nacht: groot bedrag, teller en twee balken op schaal. Front matter van de gids:
+    winst: { sectie: "kosten", oud: { naam: "Halogeen", w: 50 }, nieuw: { naam: "LED", w: 5 }, n: 6, eenheid: "spots" }
+    De wattages staan ook in de tekst van dat hoofdstuk. Rekent in src/js/reken.js; zonder JavaScript staat de beginstand er. -#}
+{% macro winstblok(w) %}
+{%- set ko = w.oud.w * 3 * 365 / 1000 * 0.3 * w.n %}{% set kn = w.nieuw.w * 3 * 365 / 1000 * 0.3 * w.n %}
+<div class="winst" id="winst" data-reken data-rond data-oud="{{ w.oud.w }}" data-nieuw="{{ w.nieuw.w }}" style="--aandeel: {{ (w.nieuw.w / w.oud.w) | round(3) }}">
+  <div class="winst__rij">
+    <p class="winst__bedrag" aria-live="polite"><b data-euro>€ {{ (ko - kn) | round }}</b><span>minder stroomkosten per jaar</span></p>
+    <div class="winst__teller" role="group" aria-label="Aantal {{ w.eenheid }}">
+      <button type="button" data-min aria-label="Eén minder">&minus;</button>
+      <p><b data-aantal>{{ w.n }}</b><span>{{ w.eenheid }}</span></p>
+      <button type="button" data-plus aria-label="Eén meer">+</button>
+    </div>
+  </div>
+  <dl class="winst__balken">
+    <div><dt>{{ w.oud.naam }}, {{ w.oud.w | string | replace(".", ",") }} W</dt><dd><i class="winst__oud" aria-hidden="true"></i><span data-kost-oud>€ {{ ko | euro }}</span></dd></div>
+    <div><dt>{{ w.nieuw.naam }}, {{ w.nieuw.w | string | replace(".", ",") }} W</dt><dd><i class="winst__nieuw" aria-hidden="true"></i><span data-kost-nieuw>€ {{ kn | euro }}</span></dd></div>
+  </dl>
+  <p class="t-small muted">Stroomkosten per jaar bij 3 uur per dag en € 0,30 per kWh.</p>
 </div>
 {% endmacro %}
