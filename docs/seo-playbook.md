@@ -42,3 +42,43 @@ Bronnen: OpenSEO `get_serp_results` (live, Nederland, `nl`, desktop) voor de hoo
 | AI-antwoorden gebruiken de gewone ranking; een pagina moet geïndexeerd zijn en een snippet mogen tonen | [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) | Deels: 28 van 46 URL's geïndexeerd | Indexatie en positie gaan voor losse GEO-trucs |
 | `llms.txt`, aparte markup, opknippen in stukjes of herschrijven voor AI is voor Google Zoeken niet nodig | [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) | `llms.txt` en de kennisgraaf bestaan al, bedoeld voor andere agents | Laten staan, geen extra werk in steken voor Google |
 | Eigen inzicht en ervaring in plaats van algemene kennis, met goede beelden | [Search Central, december 2026](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation) | Deels: rekenvoorbeelden en GLG-aanbod wel, eigen foto's nog weinig | Echte foto's blijven voorgaan (team Creatie) |
+
+## Deelonderwerp 2: antwoordblok, featured snippet en "Mensen vragen ook" (SEO-lab, 25-12-2026)
+
+Bronnen: OpenSEO `get_serp_results` (live, Nederland, `nl`, desktop, eerste pagina) voor de hoofdkeywords van alle 35 live A- en B-pagina's; onze eigen front matter (`kort`, `faq`) en H2's; vier concurrentpagina's op opbouw bekeken. Praxis, Prinos, Budgetlight, Verlichting.nl en Bedrijfsverlichting laten zich niet automatisch lezen (403) en zijn dus niet gemeten.
+
+**Wat er op de eerste pagina staat (35 keywords).** "Mensen vragen ook" op 32, een blok met producten op 29, afbeeldingen op 27, video op 4, AI Overview op 3 (`halogeen`, `tl buis vervangen`, `e14 led lamp`). Een klassieke featured snippet zagen we op geen enkel keyword. Op 23 december gaf dezelfde meting 7 AI Overviews op 27 keywords: dat blok komt en gaat, dus een meting op een dag zegt weinig.
+
+**Waar wij staan.** Voor het eerst een hoofdkeyword in de top 10: `/voorschakelapparaat/` op positie 8. Op de andere 34 niet.
+
+**Onze antwoorden.** 134 vragen op de 35 pagina's: 99 antwoorden van 40 tot 60 woorden, 35 korter, geen langer. Het korte antwoord bovenaan telt per pagina 33 tot 66 woorden, verdeeld over 2 of 3 punten.
+
+**Wat de concurrenten doen.** Gunneman staat in de top 5 op `ip waarde` met ongeveer 300 woorden: definitie in de eerste alinea, daarna een tabel. INTOLED (`ip44 betekenis`) geeft elke deelvraag een eigen kop en sluit af met vragen. TLight (`pl lamp vervangen door led`) heeft een tabel per type en ongeveer 1.400 woorden. Rietveld Licht (`lamp aansluiten`) werkt met genummerde stappen en vragen onderaan. Lengte alleen verklaart de volgorde dus niet.
+
+| Punt | Bron | Status op ledvervanger.nl | Actie |
+| --- | --- | --- | --- |
+| Een featured snippet kun je niet aanvragen of markeren; Google kiest zelf en noemt geen minimale lengte | [Search Central: featured snippets](https://developers.google.com/search/docs/appearance/featured-snippets) | Voldoet: direct antwoord onder de kop | Geen apart werk voor snippets. De 40 tot 60 woorden zijn onze eigen schrijfregel, geen eis van Google |
+| "Mensen vragen ook" staat op bijna elk keyword | Meting 25-12 | Deels: zie de lijst hieronder | Ontbrekende vragen toevoegen (backlog) |
+| Direct antwoord van 40 tot 60 woorden | `AGENTS.md`, regel 5 | Deels: 35 van 134 te kort, vooral op de oudste gidsen | Aanvullen met een reden of voorbeeld, niet met opvulling (backlog) en laten tellen door `npm run check` (backlog) |
+| Uitklapbare FAQ in de zoekresultaten bestaat niet meer sinds 7 mei 2026 | [Search Central: updates](https://developers.google.com/search/updates) | `FAQPage` staat op elke pagina met `faq` | Laten staan, geen extra werk. Vragen schrijven we voor de lezer, niet voor de markup |
+| Pagina net in de top 10 verder helpen | Meting 25-12 | `/voorschakelapparaat/` op 8 | Een vraag toevoegen en twee korte antwoorden aanvullen (backlog) |
+| Merkvragen als "Is Philips Hue zijn geld waard?" | Meting 25-12 | Niet beantwoord | Overslaan: een oordeel zonder eigen test of bron past niet bij regel 4 |
+
+**Vragen uit de SERP die bij ons geen eigen kop hebben.** "Tekst" betekent dat het antwoord al in de lopende tekst staat en alleen een kop nodig heeft. "Bron" betekent dat er eerst een bron nodig is.
+
+| Pagina | Vraag | Wat er nodig is |
+| --- | --- | --- |
+| `/gloeilamp/` | Waarom is de gloeilamp verboden? | Bron: RVO staat al bij de bronnen, de reden nog niet |
+| `/halogeen-lampjes/` | Wat is het nadeel van halogeenlampen? | Bron |
+| `/gu10-led-kiezen/` | Welke maten GU10 zijn er? Hoe lang gaat een GU10 LED mee? | GLG-data voor maat en branduren |
+| `/g4-led/` | Is G4 hetzelfde als G9? Is G4 hetzelfde als GU4? | G9: tekst. GU4: bron |
+| `/gu5-3-led/` | Wat is het verschil tussen GU4 en GU5.3? | Bron, begrip GU4 bestaat al |
+| `/led-trafo/` | Hoeveel LED-lampen op 1 trafo? | Tekst |
+| `/led-tl-buis-kiezen/` | Heeft een LED TL-buis een starter nodig? | Tekst |
+| `/led-tl-armatuur-of-buis/` | Kan er een LED TL in een bestaand armatuur? | Tekst |
+| `/tl-buis-vervangen/` | Kan ik een TL-buis vervangen door een LED-buis zonder starter? | Tekst |
+| `/gloeilamp-vervangen-door-led/` | Hoeveel watt LED is gelijk aan een gloeilamp van 100 W? | Deels tekst (lumen), watt uit GLG-data |
+| `/tl-buis-weggooien/` | Is een TL-buis chemisch afval? | Bron: Afvalscheidingswijzer of Rijksoverheid |
+| `/voorschakelapparaat/` | Hoe vervang ik het voorschakelapparaat van mijn TL-buis? | Bron, en verwijzen naar een installateur |
+
+Eerste kandidaten zijn de rijen met "tekst": geen nieuw feit, dus een kleine wijziging. Let op dubbele vragen: het verschil tussen E14 en E27 staat al op `/fittingen/`, dat tussen GU10 en GU5.3 op `/gu10-fitting/`.
