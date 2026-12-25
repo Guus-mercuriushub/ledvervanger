@@ -30,7 +30,7 @@ const BRON = {
   milieuKwh: { label: "Milieu Centraal: grote energieslurpers (rekenvoorbeeld kWh)", href: "https://www.milieucentraal.nl/energie-besparen/apparaten-in-huis/grote-energieslurpers/" },
   matter: { label: "Wikipedia: Matter (standaard voor slimme apparaten)", href: "https://en.wikipedia.org/wiki/Matter_(standard)" },
   zigbee: { label: "Homey: wat is Zigbee?", href: "https://homey.app/nl-nl/wiki/wat-is-zigbee/" },
-  par: { label: "1000Bulbs: PAR-lampen, vorm en maat (Engels)", href: "https://blog.1000bulbs.com/home/light-bulb-shape-guide-par-shape?format=amp" },
+  par: { label: "1000Bulbs: PAR-lampen, vorm en maat (Engels)", href: "https://blog.1000bulbs.com/home/light-bulb-shape-guide-par-shape" },
   glg: { label: "Productgegevens Gloeilampgoedkoop", href: "https://gloeilampgoedkoop.nl/" }
 };
 
