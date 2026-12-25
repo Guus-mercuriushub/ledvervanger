@@ -10,7 +10,7 @@ const lees = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } cat
 
 // welke situatie bij welke optie van de vervangwijzer hoort
 const WIJZER = {
-  "t8-60": "t8-60", "t8-120": "t8-120", "t5-85": "t5-85", "t5-115": "t5-115",
+  "t8-60": "t8-60", "t8-120": "t8-120", "t5-55": "t5-55", "t5-85": "t5-85", "t5-115": "t5-115",
   "g23-7": "g23-7", "g23-9": "g23-9", "g24d1-10": "g24d1-10", "g24d1-13": "g24d1-13", "g24d2-18": "g24d2-18", "g24d3-26": "g24d3-26",
   "2g11-18": "2g11-18", "2g11-36": "2g11-36",
   "gu10-35": "gu10", "gu10-50": "gu10", "gu53-20": "gu53", "gu53-35": "gu53", "gu53-50": "gu53",

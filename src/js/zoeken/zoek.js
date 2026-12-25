@@ -136,9 +136,9 @@ function situatie(b, cm, w, t) {
     return { 10: "g24d1-10", 13: "g24d1-13", 26: "g24d3-26" }[w] || null;
   }
   if (h("tl")) {
-    if (h("t5")) return (cm && bij(cm, 85)) || w === 21 ? "t5-85" : (cm && bij(cm, 115)) || w === 28 ? "t5-115" : null;
-    if (cm) return bij(cm, 60) ? "t8-60" : bij(cm, 120) ? "t8-120" : bij(cm, 150) ? "t8-150" : bij(cm, 45) ? "t8-45" : bij(cm, 90) ? "t8-90" : bij(cm, 85) ? "t5-85" : bij(cm, 115) ? "t5-115" : null;
-    return w === 18 ? "t8-60" : w === 36 ? "t8-120" : w === 58 ? "t8-150" : w === 15 ? "t8-45" : w === 30 ? "t8-90" : w === 21 ? "t5-85" : w === 28 ? "t5-115" : null;
+    if (h("t5")) return (cm && bij(cm, 55)) || w === 14 ? "t5-55" : (cm && bij(cm, 85)) || w === 21 ? "t5-85" : (cm && bij(cm, 115)) || w === 28 ? "t5-115" : null;
+    if (cm) return bij(cm, 60) ? "t8-60" : bij(cm, 55) ? "t5-55" : bij(cm, 120) ? "t8-120" : bij(cm, 150) ? "t8-150" : bij(cm, 45) ? "t8-45" : bij(cm, 90) ? "t8-90" : bij(cm, 85) ? "t5-85" : bij(cm, 115) ? "t5-115" : null;
+    return w === 18 ? "t8-60" : w === 36 ? "t8-120" : w === 58 ? "t8-150" : w === 15 ? "t8-45" : w === 30 ? "t8-90" : w === 14 ? "t5-55" : w === 21 ? "t5-85" : w === 28 ? "t5-115" : null;
   }
   if (h("gu10")) return w && w <= 40 && w > 12 ? "gu10-35" : w === 50 ? "gu10-50" : null;
   if (h("gu53")) return [20, 35, 50].includes(w) ? "gu53-" + w : null;

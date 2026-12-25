@@ -6,7 +6,7 @@ const T8 = "led-tl/t8-led-tl-buizen.html", E27 = "led-filament/standaardlampen.h
 
 const lampen = [
   { k: "tl", naam: "TL-buis", code: "T8 en T5", m: [97, 525], r: [64, 304], type: "tl", toon: "t8-120", vraag: "Hoe lang is je buis?", gids: "/tl-vervangen-door-led/",
-    opties: [["t8-60", "60 cm"], ["t8-120", "120 cm"], ["t8-150", "150 cm"], ["t5-85", "T5, 85 cm"], ["t5-115", "T5, 115 cm"]],
+    opties: [["t8-60", "60 cm"], ["t8-120", "120 cm"], ["t8-150", "150 cm"], ["t5-55", "T5, 55 cm"], ["t5-85", "T5, 85 cm"], ["t5-115", "T5, 115 cm"]],
     links: [["/tl-buis-vervangen/", "TL-buis vervangen"], ["/led-tl-buis-kiezen/", "LED TL-buis kiezen"], ["/led-tl-buis-maten/", "Maten van TL-buizen"], ["/led-starter/", "Starter en LED-starter"]], shop: [T8, "Bekijk LED TL-buizen"] },
   { k: "e27", naam: "Gloeilamp", code: "E27", m: [148, 246], r: [138, 246], type: "gloeilamp", toon: "e27-40", vraag: "Hoeveel watt staat erop?", gids: "/gloeilamp-vervangen-door-led/",
     opties: [["e27-25", "25 W"], ["e27-40", "40 W"], ["e27-60", "60 W"], ["e27-75", "75 W"]],
