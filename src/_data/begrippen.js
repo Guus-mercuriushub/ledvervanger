@@ -28,6 +28,9 @@ const BRON = {
   signifyVoorraad: { label: "Signify: het einde van de fluorescentielamp in 2023 (Duits, pdf)", href: "https://www.assets.signify.com/is/content/Signify/Assets/signify/germany/20221205-sf-3-pager-legislation-de.pdf" },
   signifyTrafo: { label: "Signify: compatibiliteitslijst trafo's en LED-lampen, oktober 2025 (Engels, pdf)", href: "https://www.assets.signify.com/is/content/PhilipsLighting/Assets/philips-lighting/united-kingdom/20250912-eu-led-lamp-low-voltage-dimmer-compatability-list.pdf" },
   milieuKwh: { label: "Milieu Centraal: grote energieslurpers (rekenvoorbeeld kWh)", href: "https://www.milieucentraal.nl/energie-besparen/apparaten-in-huis/grote-energieslurpers/" },
+  matter: { label: "Wikipedia: Matter (standaard voor slimme apparaten)", href: "https://en.wikipedia.org/wiki/Matter_(standard)" },
+  zigbee: { label: "Homey: wat is Zigbee?", href: "https://homey.app/nl-nl/wiki/wat-is-zigbee/" },
+  par: { label: "1000Bulbs: PAR-lampen, vorm en maat (Engels)", href: "https://blog.1000bulbs.com/home/light-bulb-shape-guide-par-shape?format=amp" },
   glg: { label: "Productgegevens Gloeilampgoedkoop", href: "https://gloeilampgoedkoop.nl/" }
 };
 
@@ -138,6 +141,10 @@ const lijst = [
   { slug: "kooldraadlamp", term: "Kooldraadlamp", cat: "lamptypes", alias: ["kooldraadlamp", "kooldraadlampen", "Edison lamp"], artikel: "/kooldraadlamp/",
     kort: "Een kooldraadlamp of vintage lamp heeft een zichtbare gloeidraad achter helder of goudkleurig glas. Er is ook een LED-versie in dezelfde vorm.",
     gegevens: [], verwant: ["led-filamentlamp", "gloeilamp"] },
+  { slug: "par16", term: "PAR16", cat: "lamptypes", alias: ["PAR16"], artikel: "/gu10-led-kiezen/",
+    kort: "PAR16 is een maat van een reflectorlamp. Het getal is de grootste diameter in achtsten van een inch: 16/8 is 2 inch, ongeveer 5 cm.",
+    gegevens: [{ p: "Diameter", w: "2 inch (16/8 inch), ongeveer 5 cm", bron: "par" }, { p: "PAR", w: "Parabolic Aluminized Reflector", bron: "par" }],
+    verwant: ["gu10", "halogeenspot"] },
 
   // ---------------------------------------------------------------- onderdelen
   { slug: "starter", term: "Starter", cat: "onderdelen", alias: ["LED-starter", "starter", "starters"], artikel: "/led-starter/",
@@ -163,6 +170,14 @@ const lijst = [
   { slug: "ip65", term: "IP65", cat: "onderdelen", alias: ["IP65"],
     kort: "IP65 betekent dat een armatuur beschermd is tegen stof en tegen waterstralen, bijvoorbeeld voor een schuur, stal of parkeergarage.",
     gegevens: [], zie: "/led-tl-armatuur-of-buis/", verwant: ["armatuur"] },
+  { slug: "matter", term: "Matter", cat: "onderdelen", alias: ["Matter"], artikel: "/slimme-inbouwspots/",
+    kort: "Matter is een standaard waarmee slimme lampen en andere apparaten van verschillende merken samenwerken. Je hebt er een Matter-controller voor nodig.",
+    gegevens: [{ p: "Verbinding", w: "wifi, ethernet of Thread", bron: "matter" }, { p: "Nodig", w: "een Matter-controller in je netwerk", bron: "matter" }, { p: "Beheerder", w: "Connectivity Standards Alliance (CSA)", bron: "matter" }],
+    verwant: ["zigbee", "gu10"] },
+  { slug: "zigbee", term: "Zigbee", cat: "onderdelen", alias: ["Zigbee"], artikel: "/hue-gu10-alternatief/",
+    kort: "Zigbee is een draadloze techniek voor slimme apparaten. Lampen met Zigbee geven het signaal aan elkaar door en werken via een hub, zoals de Hue Bridge.",
+    gegevens: [{ p: "Frequentie", w: "2,4 GHz, net als wifi en Bluetooth", bron: "zigbee" }, { p: "Nodig", w: "een hub", bron: "zigbee" }],
+    verwant: ["matter", "gu10"] },
 
   // ---------------------------------------------------------------- licht en verbruik
   { slug: "lumen", updated: "2026-12-23", term: "Lumen", cat: "licht", alias: ["lumen", "lm"],
