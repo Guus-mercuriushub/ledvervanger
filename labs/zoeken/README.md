@@ -1,6 +1,6 @@
 # Bouwopdracht: slimme zoekfunctie
 
-Opdracht Guus, 23 december 2026: een zoekfunctie die begrijpt wat iemand bedoelt, ook zonder precieze match. **Gebouwd op 23 december 2026** in opdracht van Guus, samen met de nieuwe startpagina. Nog open: "Meten" hieronder (taak 116).
+Opdracht Guus, 23 december 2026: een zoekfunctie die begrijpt wat iemand bedoelt, ook zonder precieze match. **Gebouwd op 23 december 2026** in opdracht van Guus, samen met de nieuwe startpagina. "Meten" is gebouwd in taak 116; `migratie.sql` moet zijn uitgevoerd voordat de code naar `main` gaat.
 
 Waar het staat: `src/js/zoeken/` (`zoek.js`, `woorden.js`, `antwoord.js`, `scherm.js`), `src/zoek-index.11ty.js` (wordt `/zoek-index.json`), `src/_includes/menu.njk` en `zoekveld.njk`, stijl in `src/css/kop.css`. `src/js/menu.js` laadt alles pas als iemand gaat zoeken.
 
@@ -35,6 +35,8 @@ Alles draait in de browser: geen externe dienst, geen AI-kosten, geen cookies. S
 - De site mag alleen toevoegen, nooit lezen.
 - Na 90 dagen weg, automatisch. Alleen aantallen van vragen die vaker voorkwamen blijven over.
 - Overzicht voor de teams: meest gezocht, en vragen zonder goed antwoord.
+
+Zo is het gebouwd (migratie `zoekvragen_en_event_zoek`, zie `migratie.sql`): tabel `public.zoekvragen`, overzichten `rapport.zoekvragen_meest` en `rapport.zoekvragen_zonder_antwoord`, versturen via `window.lvZoekvraag` in `src/js/track.js`. Alleen getypte vragen, dus geen aangeklikte voorstellen. Opruimen gaat met een trigger bij elke nieuwe zoekvraag en elke nieuwe rij in `agent_runs`; van verlopen vragen die minstens 3 keer voorkwamen blijft het aantal in `private.zoekvragen_totaal`. Koppel `zoekvragen` nooit aan `events`.
 
 Tekst op `/privacy/`, gaat live samen met het opslaan en niet later:
 
