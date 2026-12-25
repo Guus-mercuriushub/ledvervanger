@@ -99,7 +99,7 @@ ogType: article
   <nav class="cluster" aria-labelledby="cluster-h">
     <h2 id="cluster-h">Meer over de {{ cl.naam }}</h2>
     <ul class="cluster__lijst">
-      {%- if page.url != cl.hub.href %}<li><a href="{{ cl.hub.href }}"><span class="kop-kaart">{{ cl.hub.label }}</span><span class="t-small muted">Het overzicht: past de LED direct of moet je ombouwen?</span></a></li>{% endif %}
+      {%- if page.url != cl.hub.href %}<li><a href="{{ cl.hub.href }}"><span class="kop-kaart">{{ cl.hub.label }}</span><span class="t-small muted">{{ cl.hub.line or 'Het overzicht: past de LED direct of moet je ombouwen?' }}</span></a></li>{% endif %}
       {%- for a in cl.artikelen %}{% if a.href != page.url %}<li><a href="{{ a.href }}"><span class="kop-kaart">{{ a.label }}</span><span class="t-small muted">{{ a.line }}</span></a></li>{% endif %}{% endfor %}
     </ul>
   </nav>

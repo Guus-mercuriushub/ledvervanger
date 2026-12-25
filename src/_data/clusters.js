@@ -56,12 +56,33 @@ export default {
       { label: "R7s LED kiezen", href: "/r7s-led/", line: "78 of 118 mm, en hoe dik", foto: "lampen" },
       { label: "G9 LED dimbaar", href: "/g9-led-dimbaar/", line: "Welk lampje en welke dimmer", foto: "lampen" },
       { label: "G9 halogeen vervangen door LED", href: "/g9-halogeen-vervangen-door-led/", line: "Welk wattage, en past hij in het glas", foto: "mr16" },
-      { label: "G4 halogeen vervangen door LED", href: "/g4-halogeen-vervangen-door-led/", line: "Eerst de trafo controleren", foto: "mr16" }
+      { label: "G4 halogeen vervangen door LED", href: "/g4-halogeen-vervangen-door-led/", line: "Eerst de trafo controleren", foto: "mr16" },
+      { label: "GX53 LED", href: "/gx53-led/", line: "Platte lamp van 75 mm, op 230 V", foto: "keuken-spots" }
     ],
     footer: [
       { label: "G9", href: "/g9-led/" },
       { label: "G4", href: "/g4-led/" }
     ]
+  },
+  // Cluster 4 in de keywordmap: lumen, watt en lichtkleur
+  licht: {
+    naam: "lichtsterkte en lichtkleur",
+    hub: { label: "Lumen en watt", href: "/lumen-en-watt/", line: "Het overzicht: welke LED hoort bij je oude wattage" },
+    artikelen: [
+      { label: "Tabel van lumen naar watt", href: "/watt-naar-lumen-tabel/", line: "Van 136 tot 3.452 lumen, in beide richtingen", foto: "gloeilamp" },
+      { label: "Wat is lumen?", href: "/wat-is-lumen/", line: "Het verschil met watt, lux en kelvin", foto: "eethoek-linnen-hanglamp" },
+      { label: "Hoeveel lumen heb je nodig?", href: "/hoeveel-lumen-nodig/", line: "Per ruimte en per vierkante meter", foto: "woonkamer-spots" },
+      { label: "Kleurtemperatuur", href: "/kleurtemperatuur/", line: "Wat kelvin betekent, met de codes 827 tot 865", foto: "slaapkamer-rotan-hanglampjes" },
+      { label: "Kelvin per ruimte", href: "/kelvin-lichtkleur/", line: "Welke lichtkleur past in welke kamer", foto: "badkamer-spots" }
+    ],
+    footer: []
+  },
+  // Cluster 6 in de keywordmap: LED dimmen en storingen
+  dimmen: {
+    naam: "dimbare LED-lamp",
+    hub: { label: "Dimbare LED-lamp", href: "/led-dimmen/", line: "Het overzicht: welke lamp en welke dimmer" },
+    artikelen: [],
+    footer: []
   },
   // Cluster 9 in de keywordmap; wordt direct na cluster 1 afgewerkt (besluit Guus, 15 dec 2026)
   gloeilamp: {
