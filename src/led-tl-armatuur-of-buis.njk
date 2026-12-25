@@ -5,18 +5,18 @@ cluster: tl
 paginatype: vergelijking
 keyword: "led tl armatuur compleet"
 published: "2026-12-15"
-updated: "2026-12-21"
+updated: "2026-12-25"
 title: "LED TL-armatuur of alleen de buis vervangen? | Ledvervanger"
 description: "Alleen een LED-buis in je oude armatuur, of een compleet nieuw LED TL-armatuur? Wanneer welke keuze slim is, met wat het kost en wat het vraagt."
 h1: "Nieuw LED-armatuur of alleen de buis?"
-lead: "In een armatuur met starter is alleen de buis wisselen het snelst en het goedkoopst. Een nieuw armatuur is slimmer als het oude geen starter heeft, kapot is of in een vochtige ruimte hangt."
+lead: "In een armatuur met starter is alleen de buis wisselen het snelst en het goedkoopst. Een nieuw armatuur is slimmer als je anders moet ombouwen, als het oude kapot is of als het in een vochtige ruimte hangt."
 heroFoto: "led-armatuur-garage"
 heroAlt: "Garage met twee complete LED-armaturen aan het betonnen plafond boven een werkbank"
 heroPos: "50% 40%"
 crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "TL-buis", href: "/tl-vervangen-door-led/" }, { name: "Armatuur of buis", href: "/led-tl-armatuur-of-buis/" }]
 kort:
-  - "<strong>Alleen de buis:</strong> als het armatuur een starter heeft en nog heel is. Starter eruit, LED-starter erin, LED-buis erin."
-  - "<strong>Nieuw armatuur:</strong> als er geen starter in zit en je niet wilt ombouwen, als het armatuur oud of kapot is, of als het vocht en stof moet weerstaan."
+  - "<strong>Alleen de buis:</strong> als het armatuur een starter heeft en nog heel is. Starter eruit, LED-starter erin, LED-buis erin. Bij een T5 zonder starter past een LED-buis voor HF."
+  - "<strong>Nieuw armatuur:</strong> als je een T8 zonder starter hebt en niet wilt ombouwen, als het armatuur oud of kapot is, of als het vocht en stof moet weerstaan."
 faq:
   - v: "Wat betekent IP65?"
     a: "Het armatuur is beschermd tegen stof en tegen waterstralen. Dat maakt het geschikt voor een vochtige of stoffige ruimte, zoals een schuur, stal of parkeergarage."
@@ -25,6 +25,7 @@ faq:
   - v: "Zit bij een LED TL-armatuur een buis?"
     a: "Dat verschilt. Er zijn losse armaturen en sets met buis. Kijk in de productnaam of er een LED-buis bij zit."
 bronnen:
+  - { label: "Gloeilampgoedkoop: Lighto LED TL-buis T5 voor HF, 17 W", href: "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t5-17w-160lm-120cm-840-koel-wit-vervangt-28w-tl-buis-conventioneel-em.html", wat: "werkt direct op een elektronisch voorschakelapparaat, geen aanpassing aan de bedrading, gelezen op 25 december 2026" }
   - { label: "RVO: vervang TL8-buizen door ledbuizen", href: "https://www.rvo.nl/energiemaatregelen/gf2", wat: "CE-markering bij verwijderen voorschakelapparaat, geschiktheid armatuur, lichtverdeling, geïntegreerde LED-armaturen" }
   - { label: "Rijksoverheid: welke fluorescentielampen kan ik niet meer kopen?", href: "https://www.rijksoverheid.nl/vraag-en-antwoord/afval/welke-fluorescentielampen-kan-ik-niet-meer-kopen", wat: "soms moet het armatuur worden aangepast of vervangen voor een ledlamp" }
 verwant:
@@ -38,8 +39,8 @@ scripts: ["/js/kaart.js"]
     <caption>Twee routes naast elkaar</caption>
     <thead><tr><th scope="col"></th><th scope="col">Alleen de LED-buis</th><th scope="col">Nieuw LED-armatuur</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Wanneer</th><td>Armatuur met starter, nog heel</td><td>Geen starter, oud of kapot, of een vochtige ruimte</td></tr>
-      <tr><th scope="row">Werk</th><td>Buis en starter wisselen, geen gereedschap</td><td>Oud armatuur eraf, nieuw aansluiten</td></tr>
+      <tr><th scope="row">Wanneer</th><td>Armatuur met starter, of een T5 op HF, nog heel</td><td>T8 zonder starter, oud of kapot, of een vochtige ruimte</td></tr>
+      <tr><th scope="row">Werk</th><td>Buis wisselen, en de starter als die erin zit</td><td>Oud armatuur eraf, nieuw aansluiten</td></tr>
       <tr><th scope="row">Bedrading</th><td>Blijft zoals hij is</td><td>Opnieuw aansluiten</td></tr>
       <tr><th scope="row">Kosten</th><td>Alleen de buis</td><td>Armatuur, en de buis als die er niet bij zit</td></tr>
     </tbody>
@@ -49,6 +50,7 @@ scripts: ["/js/kaart.js"]
 <div class="prose">
   <h2 id="buis">Alleen de buis: de snelle route</h2>
   <p>Heeft je armatuur een starter, dan past een LED T8-buis direct. Een buis van 120 cm gaat van 36 naar 18 W en scheelt € {{ 36 | besparing(18) | euro }} per jaar bij 3 uur per dag en € 0,30 per kWh. Hoe je kiest staat bij <a href="/led-tl-buis-kiezen/">LED TL-buis kiezen</a>.</p>
+  <p>Heb je een dunne T5-buis van 16 mm, dan zit er geen starter in. Ook dan kan de buis vaak de enige zijn die je wisselt. Kies een LED-buis waar HF bij staat: die werkt direct op het elektronische voorschakelapparaat, zonder aanpassing aan de bedrading.</p>
 </div>
 <div class="producten wide">
   {{ kaart(kaarten.sets["t8-120"], "tl", "armatuur-buis-t8-120", kaarten.datum, "LED TL-buizen T8, 120 cm") }}
@@ -60,11 +62,11 @@ scripts: ["/js/kaart.js"]
   <p>RVO noemt nog twee punten. Een LED-buis straalt vooral naar beneden, terwijl een TL-buis rondom straalt; controleer daarom of er op het werkvlak genoeg licht komt. En het oude armatuur moet geschikt zijn: een installateur beoordeelt ook hoe lang het armatuur nog meekan. Is dat kort, dan stel je de aanschaf van een nieuw armatuur alleen maar uit.</p>
 
   <h2 id="stappen">Zo beslis je in drie vragen</h2>
-  <p>Eerste vraag: zit er een starter in? Zo ja, dan kan alleen de buis vaak blijven. Tweede vraag: is het armatuur nog heel, schoon en droog? Zo nee, dan is het geheel vervangen logischer. Derde vraag: wil je aan de bedrading? Zo nee, dan blijft alleen de buis wisselen over, of een installateur voor het nieuwe armatuur. Kom je er niet uit, kijk dan naar <a href="/t8-of-t5/">T8 of T5</a> om te weten welke buis je hebt.</p>
+  <p>Eerste vraag: zit er een starter in, of heb je een T5? Zo ja, dan hoef je vaak alleen de buis te wisselen. Tweede vraag: is het armatuur nog heel, schoon en droog? Zo nee, dan is het geheel vervangen logischer. Derde vraag: wil je aan de bedrading? Zo nee, dan blijft alleen de buis wisselen over, of een installateur voor het nieuwe armatuur. Kom je er niet uit, kijk dan naar <a href="/t8-of-t5/">T8 of T5</a> om te weten welke buis je hebt.</p>
 
   <h2 id="armatuur">Een nieuw armatuur: wanneer het loont</h2>
   <ul>
-    <li><strong>Geen starter.</strong> Het armatuur heeft een elektronisch <a href="/voorschakelapparaat/">voorschakelapparaat</a>. Ombouwen en een nieuw armatuur aansluiten zijn allebei werk aan de bedrading; met een nieuw armatuur heb je meteen een geheel dat voor LED gemaakt is.</li>
+    <li><strong>T8 zonder starter.</strong> Het armatuur heeft een elektronisch <a href="/voorschakelapparaat/">voorschakelapparaat</a>. Ombouwen en een nieuw armatuur aansluiten zijn allebei werk aan de bedrading; met een nieuw armatuur heb je meteen een geheel dat voor LED gemaakt is.</li>
     <li><strong>Oud of kapot.</strong> Is het armatuur beschadigd of versleten, dan wissel je beter het geheel dan alleen de buis.</li>
     <li><strong>Vocht en stof.</strong> In een schuur, stal of parkeergarage wil je een waterdicht armatuur, zoals een met IP65.</li>
     <li><strong>150 cm.</strong> Een losse LED-buis van 150 cm is nu niet op voorraad; een armatuur van 150 cm voor een LED T8-buis wel.</li>
