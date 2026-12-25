@@ -30,9 +30,33 @@ bronnen:
 verwant:
   - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
   - { label: "PL-lamp vervangen", href: "/pl-lamp-vervangen-door-led/", foto: "pl-c", line: "De insteeklamp met 2 of 4 pinnen" }
-scripts: ["/js/kaart.js"]
+css: ["/css/maatmeter.css"]
+scripts: ["/js/kaart.js", "/js/maatmeter.js"]
 ---
 {%- from "macros.njk" import kaart %}
+{#- TL-maatmeter: alle maten, wattages en bedragen komen uit de tabellen onder #t8 en #t5 (src/js/maatmeter.js). Zonder JavaScript is hij niet zichtbaar. -#}
+<div class="maatmeter" data-maatmeter data-nolink role="group" aria-labelledby="maatmeter-h" data-shop-t8="{{ 'led-tl/t8-led-tl-buizen.html' | shop('tl', 'maatmeter-t8') }}" data-shop-t5="{{ 'led-tl/t5-led-tl-buizen.html' | shop('tl', 'maatmeter-t5') }}">
+  <p class="kop-kaart" id="maatmeter-h">Welke buis zit erin?</p>
+  <div class="maatmeter__keuze">
+    <fieldset><legend>Dikte van de buis</legend><div class="maatmeter__opties" data-dikte></div></fieldset>
+    <fieldset><legend>Lengte van uiteinde tot uiteinde</legend><div class="maatmeter__opties" data-lengte></div></fieldset>
+  </div>
+  <div class="maatmeter__schaal" aria-hidden="true">
+    <div class="maatmeter__buis" data-buis></div>
+    <div class="maatmeter__liniaal"><span>0&nbsp;cm</span><span>30</span><span>60</span><span>90</span><span>120</span><span>150</span></div>
+  </div>
+  <div class="maatmeter__uit">
+    <p class="maatmeter__watt"><b data-watt></b><span>staat er op je TL-buis</span></p>
+    <div>
+      <dl>
+        <div><dt>LED-buis</dt><dd data-led></dd></div>
+        <div data-scheelt-rij><dt>Scheelt per jaar</dt><dd data-scheelt></dd></div>
+      </dl>
+      <p class="maatmeter__acties"><a class="btn btn--primary" data-knop href="#geen-led"></a> <a class="link" data-past href="#t5">Past hij in jouw armatuur?</a></p>
+    </div>
+  </div>
+  <p class="visually-hidden" role="status" data-status></p>
+</div>
 <div class="prose">
   <h2 id="t8">T8: 26 mm dik</h2>
   <p>De meest gangbare buis in garage, schuur en zolder. Fitting G13, en meestal een starter in het armatuur. Bij een T8 hoort bij elke lengte een vast wattage. Lees je 36 W op de buis, dan heb je dus een buis van 120 cm, ook als je er niet bij kunt om te meten. In de tabel zie je welke LED-buis bij welke lengte hoort en wat die per jaar scheelt.</p>

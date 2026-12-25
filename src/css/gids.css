@@ -55,6 +55,7 @@
 .kap__tekst > .prose:first-child > :first-child { margin-top: 0; }
 .gids .prose :is(p, li) > .link { display: inline; min-height: 0; padding: 0; }
 .kap__pre { padding-bottom: var(--hoofdstuk); }
+.kap__pre > * + * { margin-top: 28px; }
 .kap__pre > :first-child { margin-top: 0; }
 .gids .prose .t-small { font-size: 15px; line-height: 1.5; }
 

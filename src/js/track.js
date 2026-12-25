@@ -12,7 +12,9 @@ const productie = host === 'www.ledvervanger.nl' || host === 'ledvervanger.nl';
 const lokaal = host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
 const testmodus = new URLSearchParams(location.search).has('lv-test');
 // De user-agent wordt alleen hier bekeken, nooit bewaard of meegestuurd. Cubot is een telefoonmerk en telt gewoon mee.
-const robot = navigator.webdriver || /bot|crawler|spider|headless/i.test(navigator.userAgent.replace(/\bcubot/gi, ''));
+// Google heeft ook ophalers zonder "bot" in de naam (Google-InspectionTool, GoogleOther, Google-Read-Aloud, Chrome-Lighthouse).
+// Lijst: developers.google.com/search/docs/crawling-indexing/overview-google-crawlers. Toets: node scripts/toets-robotfilter.mjs
+const robot = navigator.webdriver || /bot|crawler|spider|headless|google-|-google\b|googleother|google web preview|google favicon|googleweblight|lighthouse|pageburst/i.test(navigator.userAgent.replace(/\bcubot/gi, ''));
 const weigert = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
 
 // Eigen bezoek niet meten: ?lv-intern=1 zet een vlag in localStorage van deze browser, ?lv-intern=0 haalt hem weg.
@@ -92,7 +94,7 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href]');
   if (!a) return;
   let u; try { u = new URL(a.href, location.href); } catch { return; }
-  const bron = a.closest('[data-wijzer]') ? 'wijzer' : a.closest('[data-oordeel]') ? 'oordeel' : a.closest('.hero') ? 'hero' : a.closest('footer') ? 'footer'
+  const bron = a.closest('[data-wijzer]') ? 'wijzer' : a.closest('[data-maatmeter]') ? 'maatmeter' : a.closest('[data-oordeel]') ? 'oordeel' : a.closest('.hero') ? 'hero' : a.closest('footer') ? 'footer'
     : a.closest('.nav, .kop, [data-menu]') ? 'menu' : a.closest('[data-zoekscherm]') ? 'zoeken' : a.closest('[data-kolomkaart]') ? 'kolomkaart' : a.closest('.prod, .product, [data-product-card]') ? 'productkaart' : a.closest('article, .prose') ? 'tekst' : 'pagina';
   const tekst = kap((a.textContent || '').trim().replace(/\s+/g, ' '), 80);
   if (u.hostname.endsWith('gloeilampgoedkoop.nl')) {
