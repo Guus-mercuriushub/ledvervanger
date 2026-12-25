@@ -115,9 +115,9 @@ faq:
       <h2 id="tl-h">Zo vervang je een TL-buis</h2>
       <ol class="tl__l">
         {%- for t in [
-          ["1. Oude buis eruit", "Zet eerst de stroom eraf. Draai de buis een kwartslag en haal hem recht naar beneden.", "Hand draait een oude TL-buis uit een armatuur aan het plafond"],
-          ["2. Starter wisselen", "Draai de oude starter los, vaak aan de zijkant. Zet daar de LED-starter in die bij de buis zit.", "Hand zet een starter in de zijkant van het armatuur"],
-          ["3. LED-buis erin", "Schuif de pinnen erin, draai een kwartslag en zet de stroom weer aan.", "Hand draait de LED-buis in het armatuur, de buis brandt"]
+          ["1. Oude buis eruit", "Zet eerst de stroom eraf. Draai de buis een kwartslag en haal hem recht naar beneden.", "Hand haalt een oude TL-buis uit een wit armatuur aan het plafond"],
+          ["2. Starter wisselen", "Draai de oude starter los, vaak aan de zijkant. Zet daar de LED-starter in die bij de buis zit.", "Hand houdt een starter met twee pinnen voor de ronde opening in de zijkant van het armatuur"],
+          ["3. LED-buis erin", "Schuif de pinnen erin, draai een kwartslag en zet de stroom weer aan.", "De LED-buis zit in het armatuur en brandt"]
         ] %}
         <li{% if loop.first %} class="is-on"{% endif %}>{% foto "tl-stap-" ~ loop.index, t[2], { widths: [960, 1600], sizes: "(min-width: 900px) 700px, 100vw", w: 1600, h: 1197 } %}<div><h3>{{ t[0] }}</h3><p>{{ t[1] }}</p></div></li>
         {%- endfor %}

@@ -27,7 +27,7 @@ export default {
     naam: "halogeenspot",
     hub: { label: "Halogeen vervangen door LED", href: "/halogeen-vervangen-door-led/" },
     artikelen: [
-      { label: "GU10 fitting", href: "/gu10-fitting/", line: "Herken hem aan de pinnen, 230 V zonder trafo", foto: "spot-erin" },
+      { label: "GU10 fitting", href: "/gu10-fitting/", line: "Herken hem aan de pinnen, 230 V zonder trafo", foto: "wissel" },
       { label: "GU5.3 vervangen door LED", href: "/gu5-3-led/", line: "Eerst de 12V-trafo controleren", foto: "mr16" },
       { label: "GU10 LED kiezen", href: "/gu10-led-kiezen/", line: "Lumen, kleur, dimbaar en maat", foto: "spot-erin" },
       { label: "Halogeen lampjes", href: "/halogeen-lampjes/", line: "G4, GY6.35, G9 en R7s met hun LED", foto: "mr16" },
