@@ -5,18 +5,19 @@ cluster: tl
 paginatype: hub
 keyword: "tl vervangen door led"
 published: "2026-12-14"
-updated: "2026-12-23"
+updated: "2026-12-24"
 title: "TL vervangen door LED: met of zonder starter | Ledvervanger"
-description: "Zo vervang je een TL-buis door een LED-buis: herken T8 of T5, kijk of er een starter in zit en zie wanneer je moet ombouwen. Met maten en wattages."
+description: "Zo vervang je een TL-buis door een LED-buis: herken T8 of T5, kijk of er een starter in zit en zie of je EM/Mains of HF nodig hebt. Met maten en wattages."
 h1: "TL-buis vervangen door LED"
-lead: "Een LED-buis verbruikt ongeveer de helft van een TL-buis. Of je hem zomaar kunt wisselen, hangt af van één onderdeel: de starter."
+lead: "Een LED-buis verbruikt ongeveer de helft van een TL-buis. Of je hem zomaar kunt wisselen, hangt af van het voorschakelapparaat in je armatuur. De starter verraadt welk soort je hebt."
 heroFoto: "garage"
 heroAlt: "Garage met TL-armaturen aan het plafond boven een werkbank"
 heroPos: "50% 35%"
 crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "TL-buis", href: "/tl-vervangen-door-led/" }]
 kort:
   - "<strong>T8 met starter:</strong> starter eruit, LED-starter erin, LED-buis erin. Je armatuur blijft zoals het is."
-  - "<strong>Zonder starter, of een T5:</strong> het armatuur heeft een elektronisch voorschakelapparaat en moet om naar netspanning."
+  - "<strong>T5:</strong> kies een LED-buis voor HF. Die werkt op het elektronische voorschakelapparaat in je armatuur, zonder ombouwen."
+  - "<strong>T8 zonder starter:</strong> daarvoor is er geen LED-buis voor HF in het aanbod. Dan bouw je om naar netspanning of neem je een nieuw armatuur."
 howtoName: "Een T8 TL-buis met starter vervangen door een LED-buis"
 steps:
   - t: "Stroom eraf"
@@ -31,12 +32,17 @@ steps:
     p: "Zet de LED-buis in de houders, draai hem een kwartslag tot hij vastzit en zet de stroom erop."
 faq:
   - v: "Kan ik een LED-buis in een HF-armatuur zetten?"
-    a: "Alleen met een LED-buis die daarvoor gemaakt is. De buizen op deze pagina werken op een armatuur met starter, of op netspanning na ombouwen."
+    a: "Ja, met een LED-buis die voor HF gemaakt is. Voor T5 zijn die er in 55, 85 en 115 cm: buis eruit, LED-buis erin, zonder nieuwe bedrading. Voor T8 staat er geen LED-buis voor HF in het aanbod. Een buis met EM/Mains in de naam hoort niet op een HF-apparaat."
   - v: "Wat betekenen 830, 840 en 865?"
     a: "De lichtkleur. 830 is warm wit, 840 koel wit, 865 daglicht. Voor een garage of werkplaats kiezen veel mensen 840 of 865."
 bronnen:
   - { label: "RVO: vervang TL8-buizen door ledbuizen", href: "https://www.rvo.nl/energiemaatregelen/gf2", wat: "T5-, T8- en T12-buizen sinds 24 augustus 2023 niet meer op de markt" }
   - { label: "Signify: het einde van de fluorescentielamp in 2023 (Duits, pdf)", href: "https://www.assets.signify.com/is/content/Signify/Assets/signify/germany/20221205-sf-3-pager-legislation-de.pdf", wat: "voorraad mag verder verkocht en gebruikt worden" }
+  - { label: "Gloeilampgoedkoop: Lighto LED TL-buis T5 voor HF, 17 W", href: "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t5-17w-160lm-120cm-840-koel-wit-vervangt-28w-tl-buis-conventioneel-em.html", wat: "werkt direct op een elektronisch voorschakelapparaat, geen starter en geen aanpassing aan de bedrading, gelezen op 24 december 2026" }
+  - { label: "Gloeilampgoedkoop: Lighto LED TL-buis T5 EM/Mains, 18 W", href: "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t5-18w-110lm-120cm-830-warm-wit-vervangt-28w-tl-buis-conventioneel-em.html", wat: "niet voor een elektronisch voorschakelapparaat: dat moet eruit, gelezen op 24 december 2026" }
+gegevens:
+  - { p: "LED-buis T5 voor HF", w: "werkt op een elektronisch voorschakelapparaat, zonder ombouwen", bron: { label: "Gloeilampgoedkoop: Lighto T5 voor HF", href: "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t5-17w-160lm-120cm-840-koel-wit-vervangt-28w-tl-buis-conventioneel-em.html" } }
+  - { p: "LED-buis T5 EM/Mains", w: "elektronisch voorschakelapparaat moet eruit", bron: { label: "Gloeilampgoedkoop: Lighto T5 EM/Mains", href: "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t5-18w-110lm-120cm-830-warm-wit-vervangt-28w-tl-buis-conventioneel-em.html" } }
 verwant:
   - { label: "PL-lamp vervangen", href: "/pl-lamp-vervangen-door-led/", foto: "pl-c", line: "2 of 4 pinnen, en welke voet je hebt" }
   - { label: "Per plek in huis", href: "/per-plek-in-huis/", foto: "schuur", line: "Garage, schuur en zolder: wat zit er meestal?" }
@@ -52,13 +58,14 @@ winst: { sectie: "kosten", oud: { naam: "TL", w: 36 }, nieuw: { naam: "LED", w: 
 <div class="tabel-wrap wide">
   <table class="tabel">
     <caption>LED-vervangers bij Gloeilampgoedkoop, per maat</caption>
-    <thead><tr><th scope="col">Buis</th><th scope="col">Lengte</th><th scope="col">TL</th><th scope="col">LED</th><th scope="col">Starter in het armatuur</th></tr></thead>
+    <thead><tr><th scope="col">Buis</th><th scope="col">Lengte</th><th scope="col">TL</th><th scope="col">LED</th><th scope="col">Past direct?</th></tr></thead>
     <tbody>
-      <tr><td>T8</td><td>60 cm</td><td>18 W</td><td>9 W</td><td>Ja, past direct</td></tr>
-      <tr><td>T8</td><td>120 cm</td><td>36 W</td><td>18 W</td><td>Ja, past direct</td></tr>
+      <tr><td>T8</td><td>60 cm</td><td>18 W</td><td>9 W</td><td>Ja, met starter in het armatuur</td></tr>
+      <tr><td>T8</td><td>120 cm</td><td>36 W</td><td>18 W</td><td>Ja, met starter in het armatuur</td></tr>
       <tr><td>T8</td><td>150 cm</td><td>58 W</td><td>Nog niet in het aanbod</td><td></td></tr>
-      <tr id="t5"><td>T5</td><td>85 cm</td><td>21 W</td><td>12 W</td><td>Nee, ombouwen</td></tr>
-      <tr><td>T5</td><td>115 cm</td><td>28 W</td><td>18 W</td><td>Nee, ombouwen</td></tr>
+      <tr id="t5"><td>T5</td><td>55 cm</td><td>14 W</td><td>9 W</td><td>Ja, met de LED-buis voor HF</td></tr>
+      <tr><td>T5</td><td>85 cm</td><td>21 W</td><td>12 W</td><td>Ja, met de LED-buis voor HF</td></tr>
+      <tr><td>T5</td><td>115 cm</td><td>28 W</td><td>17 W</td><td>Ja, met de LED-buis voor HF</td></tr>
     </tbody>
   </table>
 </div>
@@ -69,7 +76,11 @@ winst: { sectie: "kosten", oud: { naam: "TL", w: 36 }, nieuw: { naam: "LED", w: 
     <h3>Met starter</h3>
     <p>Het armatuur heeft een gewoon voorschakelapparaat. De LED-buis past direct; de oude starter maakt plaats voor de <a href="/led-starter/">LED-starter</a>.</p>
     <h3>Zonder starter</h3>
-    <p>Dan zit er meestal een elektronisch <a href="/voorschakelapparaat/">voorschakelapparaat</a> (HF) in. De LED-buizen van Gloeilampgoedkoop werken daar niet op: het armatuur moet om naar netspanning, of je kiest een <a href="/led-tl-armatuur-of-buis/">nieuw LED-armatuur</a>.</p>
+    <p>Dan zit er meestal een elektronisch <a href="/voorschakelapparaat/">voorschakelapparaat</a> (HF) in. Wat dan past, hangt af van de dikte van je buis.</p>
+    <ul>
+      <li><strong>T5:</strong> kies een LED-buis met HF in de naam. Volgens Gloeilampgoedkoop werkt die direct op het elektronische voorschakelapparaat en hoef je niets aan de bedrading te doen.</li>
+      <li><strong>T8:</strong> een LED-buis voor HF staat niet in het aanbod. Het armatuur moet om naar netspanning, of je kiest een <a href="/led-tl-armatuur-of-buis/">nieuw LED-armatuur</a>.</li>
+    </ul>
   {{ kolomfoto("starter", "Hand draait een starter uit een TL-armatuur", "Een starter draai je met een kwartslag uit de houder.") }}
 </div>
 
@@ -82,16 +93,16 @@ winst: { sectie: "kosten", oud: { naam: "TL", w: 36 }, nieuw: { naam: "LED", w: 
   <p>Meer detail, ook voor een armatuur zonder starter, staat bij <a href="/tl-buis-vervangen/">een TL-buis vervangen</a>. De oude buis hoort niet bij het restafval: lees <a href="/tl-buis-weggooien/">waar je een TL-buis inlevert</a>. Nieuwe TL-buizen komen sinds 24 augustus 2023 niet meer op de EU-markt; wat al in de winkel ligt, mag nog verkocht worden.</p>
 
   <h2 id="ombouwen">Ombouwen naar netspanning</h2>
-  <p>Zonder starter, of met een T5-buis, haal je het voorschakelapparaat uit de schakeling en zet je netspanning direct op de buis. Dat is werk aan de bedrading. Doe het alleen als je weet wat je doet.</p>
+  <p>Ombouwen is nodig bij een T8 zonder starter, of als je voor een T5 een LED-buis met EM/Mains in de naam kiest. Je haalt dan het voorschakelapparaat uit de schakeling en zet netspanning direct op de buis. Dat is werk aan de bedrading. Doe het alleen als je weet wat je doet.</p>
   {{ veilig("Twijfel je?", "Laat het een installateur doen. Een verkeerd aangesloten buis kan kortsluiting geven.") }}
 
   <h2 id="kosten">Hoeveel scheelt het?</h2>
   <p>Een T8 van 120 cm gaat van 36 naar 18 W. Bij 3 uur per dag en € 0,30 per kWh is dat € 5,91 per buis per jaar. Reken je eigen situatie uit in de <a href="/#wijzer">vervangwijzer</a>.</p>
 
   <h2 id="kopen">Passende LED-buizen</h2>
-  <p>Lichtkleur 830, 840 of 865. De T8-buizen komen met een LED-starter.</p>
+  <p>Lichtkleur 830, 840 of 865. De T8-buizen komen met een LED-starter. Voor een T5 kies je <a class="link" href="{{ 'led-tl/t5-led-tl-buizen.html' | shop('tl', 'tl-t5-hf') }}" rel="sponsored noopener">een LED-buis T5 met HF in de naam</a>: € 7,85 voor 55 cm, € 8,85 voor 85 cm en € 9,75 voor 115 cm (24 december 2026). De T5 op de kaart hieronder is goedkoper, maar werkt pas na ombouwen naar netspanning.</p>
 </div>
 <div class="producten wide">
   {{ kaart(kaarten.sets["t8-120"], "tl", "tl-t8", kaarten.datum, "LED TL-buizen T8, 120 cm") }}
-  {{ kaart(kaarten.sets["t5-115"], "tl", "tl-t5", kaarten.datum, "LED TL-buizen T5, 115 cm") }}
+  {{ kaart(kaarten.sets["t5-115"], "tl", "tl-t5", kaarten.datum, "LED TL-buizen T5, 115 cm, voor netspanning (na ombouwen)") }}
 </div>

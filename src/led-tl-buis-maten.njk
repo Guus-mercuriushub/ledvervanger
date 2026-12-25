@@ -5,7 +5,7 @@ cluster: tl
 paginatype: keuzegids
 keyword: "led tl buis 120cm"
 published: "2026-12-15"
-updated: "2026-12-22"
+updated: "2026-12-24"
 title: "Maten van TL-buizen met lengte en wattage | Ledvervanger"
 description: "Welke maat TL-buis heb je? De gangbare T8- en T5-lengtes met het wattage erbij, hoe je meet, en welke LED-buis er per maat is."
 h1: "De maten van TL-buizen"
@@ -15,7 +15,7 @@ heroAlt: "Zolder met een TL-armatuur tegen het schuine dak"
 crumbs: [{ name: "Vervangen", href: "/vervangen/" }, { name: "TL-buis", href: "/tl-vervangen-door-led/" }, { name: "Maten", href: "/led-tl-buis-maten/" }]
 kort:
   - "<strong>T8:</strong> 45 cm is 15 W, 60 cm is 18 W, 90 cm is 30 W, 120 cm is 36 W en 150 cm is 58 W."
-  - "<strong>Een LED-buis</strong> is er nu voor T8 van 60 en 120 cm en voor T5 van 85 en 115 cm."
+  - "<strong>Een LED-buis</strong> is er nu voor T8 van 60 en 120 cm en voor T5 van 55, 85 en 115 cm."
 faq:
   - v: "Hoe meet ik een TL-buis?"
     a: "Meet de buis van uiteinde tot uiteinde en lees het wattage op het uiteinde. Komt de lengte in de buurt van een maat in de tabel en klopt het wattage, dan heb je die maat."
@@ -26,6 +26,7 @@ faq:
 bronnen:
   - { label: "Gloeilampgoedkoop: TL-buizen en LED-buizen", href: "https://gloeilampgoedkoop.nl/tl.html", wat: "lengtes en wattages uit de productnamen, 15 december 2026" }
   - { label: "RVO: vervang TL8-buizen door ledbuizen", href: "https://www.rvo.nl/energiemaatregelen/gf2", wat: "T5 is dunner dan T8; T5- en T8-buizen sinds 24 augustus 2023 niet meer op de markt; productinformatie staat op de lampvoet" }
+  - { label: "Gloeilampgoedkoop: Lighto LED TL-buis T5 voor HF, 17 W", href: "https://gloeilampgoedkoop.nl/lighto-led-tl-buis-t5-17w-160lm-120cm-840-koel-wit-vervangt-28w-tl-buis-conventioneel-em.html", wat: "werkt direct op een elektronisch voorschakelapparaat, geen starter en geen aanpassing aan de bedrading, gelezen op 24 december 2026" }
 verwant:
   - { label: "Welke fitting heb ik?", href: "/fittingen/", foto: "lampen", line: "Herken je lamp aan de voet" }
   - { label: "PL-lamp vervangen", href: "/pl-lamp-vervangen-door-led/", foto: "pl-c", line: "De insteeklamp met 2 of 4 pinnen" }
@@ -52,20 +53,23 @@ scripts: ["/js/kaart.js"]
 
 <div class="prose">
   <h2 id="t5">T5: 16 mm dik</h2>
-  <p>Dunner, met een kleinere voet: G5. Een T5 zit in een armatuur zonder starter. Een LED-buis uit het aanbod werkt daar pas na ombouwen naar netspanning; zie <a href="/t8-of-t5/">T8 of T5</a>. De lengtes wijken af van T8. Een T5 van 115 cm past dus niet in een armatuur voor een T8 van 120 cm, en andersom.</p>
+  <p>Dunner, met een kleinere voet: G5. Een T5 zit in een armatuur zonder starter. Kies daarvoor een LED-buis met HF in de naam: die past direct, volgens Gloeilampgoedkoop. Staat er EM/Mains in de naam, dan moet het armatuur eerst om naar netspanning; zie <a href="/t8-of-t5/">T8 of T5</a>. De lengtes wijken af van T8. Een T5 van 115 cm past dus niet in een armatuur voor een T8 van 120 cm, en andersom.</p>
 </div>
 <div class="tabel-wrap wide">
   <table class="tabel">
-    <caption>T5-buizen met een LED-vervanger</caption>
+    <caption>T5-buizen met een LED-vervanger voor HF</caption>
     <thead><tr><th scope="col">Lengte</th><th scope="col">TL-buis</th><th scope="col">LED-buis</th><th scope="col">Scheelt per jaar</th></tr></thead>
     <tbody>
+      <tr><td>55 cm</td><td>14 W</td><td>9 W</td><td>€ {{ 14 | besparing(9) | euro }}</td></tr>
       <tr><td>85 cm</td><td>21 W</td><td>12 W</td><td>€ {{ 21 | besparing(12) | euro }}</td></tr>
-      <tr><td>115 cm</td><td>28 W</td><td>18 W</td><td>€ {{ 28 | besparing(18) | euro }}</td></tr>
+      <tr><td>115 cm</td><td>28 W</td><td>17 W</td><td>€ {{ 28 | besparing(17) | euro }}</td></tr>
     </tbody>
   </table>
 </div>
 <div class="prose">
   <p class="t-small muted">Besparing per buis bij 3 uur per dag en € 0,30 per kWh. Lengtes en wattages komen uit de productgegevens van Gloeilampgoedkoop.</p>
+
+  <p>De T5 van 115 cm heeft volgens de productnaam 17 W als hij voor HF is en 18 W als hij voor netspanning is. De lengte is hetzelfde. Het verschil zit in het voorschakelapparaat waar de buis op werkt, dus let bij het bestellen niet alleen op centimeters.</p>
 
   <h2 id="geen-led">Wat doe je als er geen LED-buis in jouw maat is?</h2>
   <p>Voor 45 en 90 cm T8 staat er geen LED-buis in het aanbod, en die van 150 cm is nu niet op voorraad. Een kortere of langere buis is geen oplossing: de pinnen moeten aan beide kanten in de houders vallen. Je hebt dan drie keuzes.</p>
