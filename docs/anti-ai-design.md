@@ -51,3 +51,10 @@ Het lab voegt hieronder per run toe: datum, thema, bron, wat we overnemen en wat
 - **Getest in de echte pagina's op 320 tot 1440 px:** een langere antwoordkaart rekt de foto ernaast mee, tot ruim 1.000 px hoog tussen 900 en 1160 px. Test een blok dus ook in de gebouwde pagina, niet alleen in het lab.
 - **Doen:** wie afvalt krijgt een link naar de gids die wel past.
 - **Laten:** twee gelijke kaarten naast elkaar met groen en rood, vinkjes en kruisjes; voordelen en nadelen die de lezer niet aan zijn eigen lamp kan zien.
+
+### 2026-12-26, thema: maatmeter voor lampvoeten (prototype labs/meetblad)
+- **Bron: Baymard, In Scale-productbeelden** (https://baymard.com/blog/in-scale-product-images, 2017). 42% van de gebruikers probeert de maat van een product uit het beeld af te lezen; een voorwerp van bekende grootte ernaast helpt. Overgenomen: een munt van € 1 als maatstaf. Kost geen beeld, wel één handeling van de lezer.
+- **Bron: MDN, CSS length** (https://developer.mozilla.org/en-US/docs/Web/CSS/length). `mm` op een scherm is niet altijd een echte millimeter, op papier wel. Overgenomen: alle maten hangen aan één variabele `--mm`, die de lezer zelf instelt; in `@media print` is hij `1mm`.
+- **Bron: Coolblue, fitting kiezen** (https://coolblue.nl/en/advice/choosing-fitting.html). Drie foto's en alleen de maten van E27 en E14, geen tekening of hulpmiddel. Daar ligt dus ruimte. Elektramat is maar deels gelezen en telt niet mee.
+- **Doen:** een tekening die je kunt gebruiken als gereedschap; zeggen welk deel op maat is en welk deel schematisch; een slider mag hier, want de schaal van een scherm is geen vaste reeks.
+- **Laten:** "ware grootte" beloven zonder instelling, en die belofte laten staan nadat iemand zoomt.
