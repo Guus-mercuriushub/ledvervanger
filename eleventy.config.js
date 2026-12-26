@@ -1,5 +1,21 @@
 import fs from "node:fs";
 
+// Breedte en hoogte uit de kop van een webp-bestand (VP8, VP8L of VP8X), zodat de browser ruimte vrijhoudt voor de foto
+const maten = new Map();
+function webpMaat(bestand) {
+  if (!maten.has(bestand)) {
+    let m = null;
+    if (fs.existsSync(bestand)) {
+      const b = fs.readFileSync(bestand), soort = b.toString("latin1", 12, 16);
+      if (soort === "VP8 ") m = { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+      else if (soort === "VP8L") { const n = b.readUInt32LE(21); m = { w: (n & 0x3fff) + 1, h: ((n >>> 14) & 0x3fff) + 1 }; }
+      else if (soort === "VP8X") m = { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
+    }
+    maten.set(bestand, m);
+  }
+  return maten.get(bestand);
+}
+
 export default function (cfg) {
   cfg.addPassthroughCopy({
     "src/css": "css", "src/js": "js", "src/assets": "assets", "src/img": "img", "src/fonts": "fonts",
@@ -154,10 +170,11 @@ export default function (cfg) {
     const sizes = opts.sizes || "100vw";
     const widths = (opts.widths || [960, 1600, 2400]).filter((w) => fs.existsSync(`src/img/${name}-${w}.webp`));
     const srcset = widths.map((w) => `/img/${name}-${w}.webp ${w}w`).join(", ");
+    const maat = opts.w ? opts : webpMaat(`src/img/${name}-1600.webp`);
     const attrs = [
       `src="/img/${name}-1600.webp"`, `srcset="${srcset}"`, `sizes="${sizes}"`, `alt="${alt}"`,
       opts.cls ? `class="${opts.cls}"` : "", opts.eager ? `fetchpriority="high"` : `loading="lazy" decoding="async"`,
-      opts.w ? `width="${opts.w}" height="${opts.h}"` : "", opts.style ? `style="${opts.style}"` : "",
+      maat ? `width="${maat.w}" height="${maat.h}"` : "", opts.style ? `style="${opts.style}"` : "",
       opts.extra || ""
     ].filter(Boolean).join(" ");
     return `<img ${attrs}>`;

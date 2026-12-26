@@ -8,8 +8,9 @@ export default {
       { id: "t8-60", code: "T8", maat: "60 cm", oudW: 18, nieuwW: 9, path: "led-tl/t8-led-tl-buizen.html", nieuw: "LED TL-buis T8, 60 cm, 9 W", starter: true },
       { id: "t8-120", code: "T8", maat: "120 cm", oudW: 36, nieuwW: 18, path: "led-tl/t8-led-tl-buizen.html", nieuw: "LED TL-buis T8, 120 cm, 18 W", starter: true },
       { id: "t8-150", code: "T8", maat: "150 cm", oudW: 58, nieuwW: null, path: "led-tl.html", nieuw: null, starter: true },
-      { id: "t5-85", code: "T5", maat: "85 cm", oudW: 21, nieuwW: 12, path: "led-tl/t5-led-tl-buizen.html", nieuw: "LED TL-buis T5, 85 cm, 12 W", starter: false },
-      { id: "t5-115", code: "T5", maat: "115 cm", oudW: 28, nieuwW: 18, path: "led-tl/t5-led-tl-buizen.html", nieuw: "LED TL-buis T5, 115 cm, 18 W", starter: false }
+      { id: "t5-55", code: "T5", maat: "55 cm", oudW: 14, nieuwW: 9, path: "led-tl/t5-led-tl-buizen.html", nieuw: "LED TL-buis T5 voor HF, 55 cm, 9 W", starter: false },
+      { id: "t5-85", code: "T5", maat: "85 cm", oudW: 21, nieuwW: 12, path: "led-tl/t5-led-tl-buizen.html", nieuw: "LED TL-buis T5 voor HF, 85 cm, 12 W", starter: false },
+      { id: "t5-115", code: "T5", maat: "115 cm", oudW: 28, nieuwW: 17, path: "led-tl/t5-led-tl-buizen.html", nieuw: "LED TL-buis T5 voor HF, 115 cm, 17 W", starter: false }
     ]
   },
   pl: {
